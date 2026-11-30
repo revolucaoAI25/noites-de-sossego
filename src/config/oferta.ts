@@ -18,8 +18,6 @@ export const checkout = process.env.NEXT_PUBLIC_CHECKOUT ?? '';
 export const preco = 19.9;
 /** Soma dos valores de referência (produto + bônus), mostrada riscada. */
 export const precoDe = 97;
-/** Preço depois do lote de lançamento (aparece como "próximo lote"). */
-export const precoProximo = 37;
 export const garantiaDias = 7;
 
 /** Valor em reais no formato brasileiro: 19.9 → "19,90", 97 → "97". */

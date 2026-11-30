@@ -212,7 +212,7 @@ export function Diagnostico({ resp, seguir }: { resp: Respostas; seguir: () => v
 
       {/* 4 · Se nada mudar */}
       <section className="wrap mt-9">
-        <h2 className="titulo text-[22px]">Se nada mudar, as próximas semanas tendem a ser piores</h2>
+        <h2 className="titulo text-[22px]">Se nada mudar, a tendência é o ciclo se fortalecer</h2>
         <div className="mt-4 space-y-3">
           {[
             { t: 'Cada noite repetida deixa o hábito mais automático', d: `Toda vez que ${d.filho} só consegue dormir com ${d.p.muleta}, essa associação fica mais forte. Esperar “passar sozinho” costuma fazer o contrário: o padrão endurece, e mudar depois dá mais trabalho e mais choro.` },
@@ -280,7 +280,6 @@ export function Diagnostico({ resp, seguir }: { resp: Respostas; seguir: () => v
           <p className="mt-3 text-[15px] leading-relaxed text-white/85">
             Você já sabe o que está travando o sono {d.maior ? 'do seu filho' : 'do seu bebê'}. Cada noite sem um plano reforça o ciclo. Com o passo a passo certo, o seu desejo de <b className="text-white">{d.desejo}</b> começa a sair do papel já na primeira noite.
           </p>
-          <Reserva />
           <button type="button" onClick={seguir} className="btn-cta btn-brilho mt-6 animate-pulso">
             <span className="relative z-10">Quero acessar meu plano de 7 noites</span>
             <ArrowRight size={20} strokeWidth={2.6} className="relative z-10 shrink-0" />
@@ -294,31 +293,6 @@ export function Diagnostico({ resp, seguir }: { resp: Respostas; seguir: () => v
 
       <BarraFixa seguir={seguir} />
     </div>
-  );
-}
-
-/** Contagem de 15 minutos: o resultado e a condição de hoje ficam reservados. */
-function Reserva() {
-  const [s, setS] = useState(15 * 60);
-  useEffect(() => {
-    let fim = Date.now() + 15 * 60 * 1000;
-    try {
-      const g = Number(sessionStorage.getItem('nds:reserva'));
-      if (g > Date.now()) fim = g;
-      else sessionStorage.setItem('nds:reserva', String(fim));
-    } catch {
-      /* sem armazenamento */
-    }
-    const t = setInterval(() => setS(Math.max(0, Math.round((fim - Date.now()) / 1000))), 1000);
-    setS(Math.max(0, Math.round((fim - Date.now()) / 1000)));
-    return () => clearInterval(t);
-  }, []);
-  const mm = String(Math.floor(s / 60)).padStart(2, '0');
-  const ss = String(s % 60).padStart(2, '0');
-  return (
-    <p className="mx-auto mt-5 flex w-fit items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] text-white/85">
-      <Clock size={14} className="text-ambar" /> Plano e condição de lançamento reservados por <b className="tabular-nums text-ambar">{mm}:{ss}</b>
-    </p>
   );
 }
 
