@@ -290,9 +290,9 @@ function TelaLimite({ seguir }: { seguir: () => void }) {
         <p className="relative mt-1 text-[13px] uppercase tracking-[.2em] text-white/60">mais uma madrugada acordada</p>
         <p className="relative mt-6 font-display text-[24px] font-black leading-[1.18]">“Não durmo direito há meses. Estou no limite.”</p>
       </div>
-      <p className="mt-6 text-center font-display text-[19px] font-extrabold leading-snug text-noturno">Se essa frase podia ser sua, leia isto com atenção.</p>
+      <p className="mt-6 text-center font-display text-[19px] font-extrabold leading-snug text-noturno">Se você se identificou com essa frase, você está no lugar certo.</p>
       <p className="texto mt-3 text-center">
-        Privação de sono não é “normal de mãe”. Ela desgasta a sua saúde, a sua paciência e o seu casamento, e o padrão do bebê <b className="text-noturno">fica mais difícil de mudar a cada mês</b>. Não é falta de amor nem de esforço: é falta de um <b className="text-noturno">plano na ordem certa</b>.
+        Noites sem dormir não precisam ser “normais de mãe”. Milhares de mães já viveram exatamente isso e descobriram que não era falta de amor, de paciência ou de esforço: era falta de um <b className="text-noturno">plano na ordem certa</b>.
       </p>
       <Botao onClick={seguir} className="mt-7">
         Continuar
@@ -368,7 +368,7 @@ function TelaCiclo({ resp, seguir }: { resp: Respostas; seguir: () => void }) {
         Quando um bebê se acostuma a dormir sempre com <b className="text-noturno">{p.muleta}</b>, essa condição vira parte do adormecer. Ao despertar na madrugada (o que todo bebê faz entre um ciclo de sono e outro), ele procura <b className="text-noturno">a mesma ajuda</b> para voltar a dormir.
       </p>
       <p className="texto mt-3">
-        É por isso que mudar o horário, colocar música ou testar uma técnica isolada não resolve: o ciclo continua se repetindo, noite após noite. É o <b className="text-noturno">Ciclo de Dependência do Sono</b>, e ele não se quebra sozinho: quanto mais tempo passa, mais forte ele fica.
+        É por isso que mudar o horário, colocar música ou testar uma técnica isolada não resolve: o ciclo continua se repetindo, noite após noite. Nós chamamos esse padrão de <b className="text-noturno">Ciclo de Dependência do Sono</b>.
       </p>
       <Botao onClick={seguir} className="mt-7">
         Quero entender como mudar isso

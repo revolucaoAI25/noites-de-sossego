@@ -452,7 +452,7 @@ export function Oferta({ resp }: { resp: Respostas }) {
       <section className="wrap mt-12 text-center">
         <Estrela className="mx-auto h-6 w-6" cor="#8E86C8" />
         <h2 className="titulo mt-3">Daqui a 7 noites você pode estar dormindo. Ou ainda acordando às 3 da manhã.</h2>
-        <p className="texto mt-3">Você já sabe o que está travando o sono dele. A única diferença entre as duas noites é a decisão que você toma agora. Seu filho merece noites tranquilas, e você merece descansar.</p>
+        <p className="texto mt-3">Agora você sabe o que está travando o sono dele e tem um plano organizado para seguir. Seu filho merece noites tranquilas. E você também merece descansar.</p>
         <Comprar className="mt-6">Garantir meu plano por {brl(preco)}</Comprar>
         <Selos />
         <p className="mt-8 text-[11.5px] leading-snug text-noturno/45">

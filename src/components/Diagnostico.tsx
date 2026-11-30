@@ -139,9 +139,9 @@ export function Diagnostico({ resp, seguir }: { resp: Respostas; seguir: () => v
           <Check size={14} strokeWidth={3} /> Avaliação concluída
         </span>
         <h1 className="mt-3 font-display text-[26px] font-black leading-[1.14] tracking-[-.015em] text-noturno">
-          O sono de vocês está em nível <span className="text-alerta">{d.nivel.toLowerCase()}</span>, e o padrão está se fortalecendo
+          Seu resultado está pronto: a rotina de sono de vocês está em nível <span className="text-alerta">{d.nivel.toLowerCase()}</span>
         </h1>
-        <p className="mx-auto mt-2 max-w-[420px] text-[15px] leading-snug text-noturno/70">Leia até o final: abaixo está o que trava o sono {d.maior ? 'do seu filho' : 'do seu bebê'} e o plano para virar esse jogo em 7 noites.</p>
+        <p className="mx-auto mt-2 max-w-[420px] text-[15px] leading-snug text-noturno/70">Veja abaixo o que está travando o sono {d.maior ? 'do seu filho' : 'do seu bebê'} e o plano indicado para mudar isso em 7 noites.</p>
       </section>
 
       <section className="wrap mt-6">
@@ -215,7 +215,7 @@ export function Diagnostico({ resp, seguir }: { resp: Respostas; seguir: () => v
         <h2 className="titulo text-[22px]">Se nada mudar, a tendência é o ciclo se fortalecer</h2>
         <div className="mt-4 space-y-3">
           {[
-            { t: 'Cada noite repetida deixa o hábito mais automático', d: `Toda vez que ${d.filho} só consegue dormir com ${d.p.muleta}, essa associação fica mais forte. Esperar “passar sozinho” costuma fazer o contrário: o padrão endurece, e mudar depois dá mais trabalho e mais choro.` },
+            { t: 'Cada noite repetida deixa o hábito mais automático', d: `Toda vez que ${d.filho} só consegue dormir com ${d.p.muleta}, essa associação fica mais forte. E quanto mais forte, mais trabalhosa é a mudança depois.` },
             { t: 'O cansaço vai se acumulando', d: d.impactos.length ? `Você já sente: ${d.impactos.length} dos efeitos da falta de sono que você marcou aparecem no seu dia a dia, e eles tendem a pesar mais a cada semana.` : 'Noites fragmentadas por semanas e meses deixam a mãe sem energia, sem paciência e sem tempo para si.' },
             { t: 'A família inteira passa a girar em torno da madrugada', d: 'Horários, humor, a relação do casal e até os outros filhos começam a se organizar em volta de uma noite que nunca termina.' },
           ].map((x) => (
