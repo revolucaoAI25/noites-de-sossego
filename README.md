@@ -6,7 +6,7 @@ Quiz → diagnóstico personalizado → página de oferta, num único endereço 
 
 | Etapa | O que acontece |
 |---|---|
-| Quiz (19 telas) | 14 perguntas + 5 telas de transição: prova social com a especialista, "estou no limite", "imagine sua noite", Ciclo de Dependência do Sono (gráfico com a muleta do perfil dela) e Método das 3 Transições. Avança sozinho nas perguntas de uma resposta; nas de múltipla escolha tem botão. Botão voltar do celular volta uma etapa. |
+| Quiz (17 telas) | 12 perguntas + 5 telas de transição: prova social com a especialista, "estou no limite", "imagine sua noite", Ciclo de Dependência do Sono (gráfico com a muleta do perfil dela) e Método das 3 Transições. Avança sozinho nas perguntas de uma resposta; nas de múltipla escolha tem botão. Botão voltar do celular volta uma etapa. |
 | Análise | 3,7 s, com as etapas sendo "conferidas" e a especialista. |
 | Diagnóstico | Uma única página: perfil (Colo, Alimentação, Presença ou Fragmentado), medidor sempre na faixa vermelha (Alto ou Crítico, conforme o índice do briefing), pontos identificados a partir das respostas reais, quanto as noites já custaram (noites, despertares e horas ninando, calculados das respostas), "se nada mudar", plano recomendado, gráfico hoje → noite 7, resposta ao medo dela e alerta de saúde quando for o caso. |
 | Oferta | Personalizada pelo perfil (headline, "por que esse plano", trilha) e pelo medo (primeira objeção). Kit com capas, antes e depois, as 7 noites, plano por dentro, para quem é, entregáveis com valor de referência, depoimentos em conversa, especialista, objeções, oferta final, garantia, FAQ e barra fixa com preço. |
@@ -15,12 +15,31 @@ Nenhum dado é pedido. As respostas ficam só no navegador (sessionStorage) e **
 
 ## Variáveis (Vercel → Settings → Environment Variables)
 
-```
-NEXT_PUBLIC_CHECKOUT=          # link do checkout da Kiwify
-NEXT_PUBLIC_UTMIFY_PIXEL_ID=   # pixel da Utmify (ou NEXT_PUBLIC_META_PIXEL_ID, não os dois)
-NEXT_PUBLIC_SITE_URL=          # endereço público
-NEXT_PUBLIC_SUPORTE_EMAIL=
-```
+A lista completa, comentada, está em `.env.example`. Resumo:
+
+| Variável | Onde pegar |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Endereço público do site, sem barra no final |
+| `NEXT_PUBLIC_CHECKOUT` | Kiwify → produto → link do checkout |
+| `NEXT_PUBLIC_SUPORTE_EMAIL` | Seu e-mail de suporte |
+| `NEXT_PUBLIC_UTMIFY_PIXEL_ID` | Utmify → Pixels (ou `NEXT_PUBLIC_META_PIXEL_ID`, não os dois) |
+| `NEXT_PUBLIC_UTMIFY_UTMS` | `1` |
+| `UTMIFY_API_TOKEN` | Utmify → Integrações → Webhooks → Credenciais de API |
+| `UTMIFY_TEST` | `0` (use `1` só para testar) |
+| `RESEND_API_KEY` | Resend → API Keys → Create API Key |
+| `EMAIL_FROM` | `Noites de Sossego <contato@SEUDOMINIO>` (domínio verificado no Resend) |
+| `KIWIFY_WEBHOOK_TOKEN` | Kiwify → Apps → Webhooks → token do webhook |
+| `ENTREGA_SECRET` | Texto longo aleatório, gerado uma vez e nunca trocado |
+| `ENTREGA_BASE_URL` | Opcional: pasta externa com os PDFs |
+
+## Entrega depois da compra
+
+1. **Resend:** Domains → Add Domain → copie os registros DNS no seu provedor → espere ficar "Verified". Crie a API key.
+2. **Kiwify:** Apps → Webhooks → Criar. URL `https://SEU-SITE/api/kiwify`, evento **Compra aprovada**, produto principal e os 3 order bumps. Copie o token para `KIWIFY_WEBHOOK_TOKEN`.
+3. **Arquivos:** coloque os PDFs na pasta indicada em `src/config/entrega.ts` com os nomes de lá.
+4. **Teste:** na Kiwify, "Enviar teste" do webhook. O e-mail chega com o botão para a área `/acesso`.
+
+A compradora recebe o protocolo + 3 bônus; cada order bump chega num e-mail à parte e também aparece na área de downloads.
 
 ## Utmify (InitiateCheckout)
 

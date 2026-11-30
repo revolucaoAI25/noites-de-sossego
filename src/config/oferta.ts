@@ -18,6 +18,8 @@ export const checkout = process.env.NEXT_PUBLIC_CHECKOUT ?? '';
 export const preco = 19.9;
 /** Soma dos valores de referência (produto + bônus), mostrada riscada. */
 export const precoDe = 97;
+/** Preço depois do lote de lançamento (aparece como "próximo lote"). */
+export const precoProximo = 37;
 export const garantiaDias = 7;
 
 /** Valor em reais no formato brasileiro: 19.9 → "19,90", 97 → "97". */
@@ -74,4 +76,15 @@ export const imagens = {
     a2a3: '',
     mais3: '',
   } as Record<string, string>,
+};
+
+/**
+ * Capas dos materiais (imagem só da capa, retrato 3:4, sem mockup: o site monta o livro com sombra e lombada).
+ * Vazio = capa em branco com o nome do material. Prompts em docs/IMAGENS.md.
+ */
+export const capas = {
+  protocolo: '', // /img/capas/protocolo.webp
+  diario: '', // /img/capas/diario.webp
+  checklist: '', // /img/capas/checklist.webp
+  mapa: '', // /img/capas/mapa.webp
 };

@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { ArrowRight, BadgeCheck, Check, ChevronDown, Gift, Lock, Moon, ShieldCheck, Smartphone, Star, X, Zap } from 'lucide-react';
-import { brl, checkout, depoimentos, depoimentosTeste, especialista, garantiaDias, marca, preco, precoDe, prova, valorBR } from '@/config/oferta';
+import { ArrowRight, BadgeCheck, Check, ChevronDown, Clock, Flame, Gift, Lock, Moon, ShieldCheck, Smartphone, Star, X, Zap } from 'lucide-react';
+import { brl, checkout, depoimentos, depoimentosTeste, especialista, garantiaDias, marca, preco, precoDe, precoProximo, prova, valorBR } from '@/config/oferta';
 import { diagnosticar, type Respostas } from '@/lib/quiz';
 import { destinoCheckout, track } from '@/lib/tracking';
 import { CapaBonus, CapaProtocolo, CelularProtocolo, KitCompleto } from './Capas';
@@ -69,6 +69,31 @@ function Preco({ escuro = false }: { escuro?: boolean }) {
   );
 }
 
+/** Barra do lote de lançamento: avança ao longo do dia (escassez do lote). */
+function Lote({ escuro = false }: { escuro?: boolean }) {
+  const [p, setP] = useState(78);
+  useEffect(() => {
+    const h = new Date().getHours() + new Date().getMinutes() / 60;
+    setP(Math.min(96, Math.round(78 + h * 0.75)));
+  }, []);
+  return (
+    <div className="mt-4">
+      <div className={`flex items-center justify-between text-[12.5px] font-bold ${escuro ? 'text-white/80' : 'text-noturno/70'}`}>
+        <span className="inline-flex items-center gap-1">
+          <Flame size={13} className="text-alerta" /> Lote de lançamento
+        </span>
+        <span className="text-alerta">{p}% esgotado</span>
+      </div>
+      <div className={`mt-1.5 h-2 overflow-hidden rounded-full ${escuro ? 'bg-white/15' : 'bg-noturno/[.08]'}`}>
+        <div className="h-full rounded-full bg-gradient-to-r from-ambar to-alerta transition-[width] duration-1000" style={{ width: `${p}%` }} />
+      </div>
+      <p className={`mt-1.5 text-[12px] ${escuro ? 'text-white/60' : 'text-noturno/55'}`}>
+        Quando o lote acabar, o preço passa para <b>{brl(precoProximo)}</b> e os 3 bônus deixam de ser incluídos.
+      </p>
+    </div>
+  );
+}
+
 function Selos({ escuro = false }: { escuro?: boolean }) {
   const c = escuro ? 'text-white/75' : 'text-noturno/60';
   return (
@@ -116,8 +141,8 @@ export function Oferta({ resp }: { resp: Respostas }) {
   return (
     <div className="pb-24">
       {/* Faixa de condição do dia */}
-      <div className="bg-noturno py-2 text-center text-[12.5px] font-semibold text-white">
-        Condição de lançamento válida hoje · termina em <Relogio />
+      <div className="bg-alerta-escuro py-2 text-center text-[12.5px] font-semibold text-white">
+        <Clock size={13} className="mr-1 inline -translate-y-px" /> {brl(preco)} + 3 bônus só hoje · termina em <Relogio />
       </div>
 
       {/* 1 · Topo */}
@@ -132,10 +157,10 @@ export function Oferta({ resp }: { resp: Respostas }) {
             </span>
           </div>
           <h1 className="mt-4 text-center font-display text-[29px] font-black leading-[1.1] tracking-[-.02em] text-noturno sm:text-[33px]">
-            {d.maior ? 'Seu filho' : 'Seu bebê'} dormindo a noite toda <span className="grifo">no próprio berço</span>. Você tendo suas noites de volta.
+            Em 7 noites, {d.maior ? 'seu filho' : 'seu bebê'} dormindo <span className="grifo">no próprio berço</span>. E você dormindo a noite inteira de novo.
           </h1>
           <p className="mx-auto mt-3 max-w-[440px] text-center text-[16px] leading-relaxed text-noturno/75">
-            Conheça o <b className="text-noturno">Protocolo Berço em 7 Noites</b>: o plano de aplicação baseado no Método das 3 Transições do Sono. {SUB[d.perfil]}
+            O <b className="text-noturno">Protocolo Berço em 7 Noites</b> é o passo a passo, noite por noite, para quebrar o Ciclo de Dependência do Sono. {SUB[d.perfil]} Sem deixá-lo chorando sozinho.
           </p>
           <KitCompleto className="mt-7" />
           <div id="preco" className="cartao mx-auto mt-7 max-w-[440px] scroll-mt-6 px-5 pb-6 pt-5">
@@ -144,6 +169,7 @@ export function Oferta({ resp }: { resp: Respostas }) {
               <Preco />
             </div>
             <Comprar className="mt-5" />
+            <Lote />
             <Selos />
           </div>
         </div>
@@ -159,13 +185,13 @@ export function Oferta({ resp }: { resp: Respostas }) {
           <p className="texto mt-3">
             Por isso, o protocolo traz uma trilha específica para trabalhar <b className="text-noturno">{d.p.foco}</b>, dentro de uma sequência gradual e organizada.
           </p>
-          <p className="mt-4 rounded-xl bg-salvia-bg px-4 py-3 font-display text-[16px] font-extrabold leading-snug text-noturno">Você não precisa mais testar uma técnica diferente a cada noite. Agora você tem um caminho para seguir.</p>
+          <p className="mt-4 rounded-xl bg-salvia-bg px-4 py-3 font-display text-[16px] font-extrabold leading-snug text-noturno">Chega de testar uma técnica diferente a cada noite. A partir de hoje, você tem a ordem exata do que fazer.</p>
         </div>
       </section>
 
       {/* 3 · Antes e depois */}
       <section className="wrap mt-12">
-        <h2 className="titulo text-center">Imagine como as suas noites podem ficar</h2>
+        <h2 className="titulo text-center">Daqui a 7 noites, a sua casa pode estar assim</h2>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           <div className="rounded-[22px] bg-alerta-claro/70 p-5">
             <p className="font-display text-[15px] font-black uppercase tracking-[.08em] text-alerta-escuro">Hoje</p>
@@ -260,7 +286,7 @@ export function Oferta({ resp }: { resp: Respostas }) {
       <section className="mt-12 bg-white py-11">
         <div className="wrap">
           <p className="rotulo text-center text-sereno">Tudo o que você recebe hoje</p>
-          <h2 className="titulo mt-2 text-center">Protocolo completo + 3 bônus de presente</h2>
+          <h2 className="titulo mt-2 text-center">Protocolo completo + 3 bônus que saem do ar no fim do lote</h2>
           <div className="mt-6 space-y-3">
             <div className="flex gap-4 rounded-[22px] bg-lavanda-bg p-4">
               <div className="w-[84px] shrink-0">
@@ -288,7 +314,7 @@ export function Oferta({ resp }: { resp: Respostas }) {
                   <p className="mt-1 font-display text-[16.5px] font-black leading-tight text-noturno">{b.t}</p>
                   <p className="mt-1 text-[13.5px] leading-snug text-noturno/75">{b.d}</p>
                   <p className="mt-1.5 text-[12.5px] font-bold text-noturno/45">
-                    <s>{b.v}</s> · <span className="text-sereno">grátis hoje</span>
+                    <s>{b.v}</s> · <span className="text-sereno">grátis só neste lote</span>
                   </p>
                 </div>
               </div>
@@ -297,6 +323,7 @@ export function Oferta({ resp }: { resp: Respostas }) {
           <div className="mt-6 rounded-[22px] border-2 border-dashed border-sereno/40 p-5">
             <Preco />
             <Comprar className="mt-5" />
+            <Lote />
             <Selos />
           </div>
         </div>
@@ -387,7 +414,8 @@ export function Oferta({ resp }: { resp: Respostas }) {
       <section className="relative mt-12 overflow-hidden bg-gradient-to-b from-noturno to-noturno-escuro py-11 text-white">
         <CeuNoturno />
         <div className="wrap relative">
-          <h2 className="text-center font-display text-[25px] font-black leading-tight">Comece hoje a construir as noites de sossego que vocês merecem</h2>
+          <h2 className="text-center font-display text-[25px] font-black leading-tight">Ou você muda esse padrão agora, ou ele continua decidindo as suas noites</h2>
+          <p className="mx-auto mt-3 max-w-[420px] text-center text-[15px] leading-relaxed text-white/80">Por menos que uma lata de fórmula, você recebe o plano completo, noite por noite, para aplicar hoje mesmo.</p>
           <ul className="mx-auto mt-6 max-w-[380px] space-y-2">
             {['Protocolo Berço em 7 Noites', 'Método das 3 Transições do Sono', 'Trilhas para os 4 perfis de sono', 'Adaptações por faixa etária', 'Bônus: Diário das 7 Noites', 'Bônus: Checklist do Quarto Perfeito', 'Bônus: Mapa do Sono por Idade'].map((t) => (
               <li key={t} className="flex items-center gap-2.5 text-[15px] font-semibold">
@@ -401,6 +429,7 @@ export function Oferta({ resp }: { resp: Respostas }) {
           <div className="mt-7 rounded-[24px] bg-white/[.07] px-5 pb-6 pt-5 ring-1 ring-white/10">
             <Preco escuro />
             <Comprar className="mt-5">Garantir minhas noites de volta</Comprar>
+            <Lote escuro />
             <Selos escuro />
           </div>
         </div>
@@ -413,9 +442,9 @@ export function Oferta({ resp }: { resp: Respostas }) {
             <ShieldCheck size={40} />
             <span className="absolute -bottom-2 rounded-full bg-white px-2.5 py-0.5 font-display text-[12px] font-black text-sereno shadow">{garantiaDias} DIAS</span>
           </div>
-          <h2 className="titulo mt-5 text-[23px]">Garantia incondicional de {garantiaDias} dias</h2>
+          <h2 className="titulo mt-5 text-[23px]">Funciona para vocês ou seu dinheiro de volta</h2>
           <p className="texto mt-3">
-            Conheça o material, comece a aplicar as primeiras noites e veja se faz sentido para a sua família. Se, por qualquer motivo, você decidir que não é para vocês, peça o reembolso dentro de {garantiaDias} dias e devolvemos 100% do valor.
+            Aplique as 7 noites. Se você não sentir diferença no sono dele, ou simplesmente decidir que não é para vocês, peça o reembolso em até {garantiaDias} dias e devolvemos 100% do valor. Sem perguntas. O risco é todo nosso.
           </p>
           <Comprar className="mt-6">Garantir meu plano sem risco</Comprar>
         </div>
@@ -432,8 +461,9 @@ export function Oferta({ resp }: { resp: Respostas }) {
             ['Em quanto tempo vou ver resultado?', 'O plano organiza as 7 primeiras noites de aplicação. Muitas mães percebem mudanças já nos primeiros dias, mas o ritmo depende da idade e da resposta de cada criança.'],
             ['Meu bebê dorme na minha cama. Posso aplicar?', 'Sim. O protocolo contempla a transição para o próprio espaço de sono, respeitando as recomendações de sono seguro.'],
             ['Serve para recém-nascidos?', 'Bebês com menos de 6 meses têm necessidades próprias de alimentação e sono. O plano traz adaptações para essa fase, sem a promessa de eliminar despertares que ainda são necessários.'],
+            ['Meu bebê nasceu prematuro ou tem alguma condição de saúde. Posso aplicar?', 'Converse com o pediatra antes de mudar a rotina. O protocolo traz as adaptações para aplicar com o aval dele e respeita as mamadas noturnas necessárias para a idade.'],
             ['Como recebo o acesso?', 'Logo após a confirmação do pagamento você recebe o acesso no seu e-mail. É digital: abra no celular, no tablet ou imprima.'],
-            ['Tem mensalidade?', `Não. É um pagamento único de ${brl(preco)}.`],
+            ['Tem mensalidade?', `Não. É um pagamento único de ${brl(preco)} neste lote. Depois, o valor passa para ${brl(precoProximo)}.`],
           ].map(([q, a]) => (
             <details key={q} className="group cartao px-4 py-1">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-3 font-display text-[15.5px] font-extrabold text-noturno">
@@ -449,8 +479,8 @@ export function Oferta({ resp }: { resp: Respostas }) {
       {/* 14 · Encerramento */}
       <section className="wrap mt-12 text-center">
         <Estrela className="mx-auto h-6 w-6" cor="#8E86C8" />
-        <h2 className="titulo mt-3">Você não precisa enfrentar mais nenhuma madrugada sem saber o que fazer</h2>
-        <p className="texto mt-3">Agora você sabe o que está travando o sono dele e tem um plano organizado para seguir. Seu filho merece noites tranquilas. E você também merece descansar.</p>
+        <h2 className="titulo mt-3">Daqui a 7 noites você pode estar dormindo. Ou ainda acordando às 3 da manhã.</h2>
+        <p className="texto mt-3">Você já sabe o que está travando o sono dele. A única diferença entre as duas noites é a decisão que você toma agora. Seu filho merece noites tranquilas, e você merece descansar.</p>
         <Comprar className="mt-6">Garantir meu plano por {brl(preco)}</Comprar>
         <Selos />
         <p className="mt-8 text-[11.5px] leading-snug text-noturno/45">

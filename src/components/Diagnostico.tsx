@@ -138,7 +138,10 @@ export function Diagnostico({ resp, seguir }: { resp: Respostas; seguir: () => v
         <span className="inline-flex items-center gap-1.5 rounded-full bg-salvia-bg px-3 py-1 text-[12.5px] font-bold text-sereno">
           <Check size={14} strokeWidth={3} /> Avaliação concluída
         </span>
-        <h1 className="mt-3 font-display text-[26px] font-black leading-[1.14] tracking-[-.015em] text-noturno">Seu resultado está pronto. A rotina de sono de vocês precisa de atenção agora.</h1>
+        <h1 className="mt-3 font-display text-[26px] font-black leading-[1.14] tracking-[-.015em] text-noturno">
+          O sono de vocês está em nível <span className="text-alerta">{d.nivel.toLowerCase()}</span>, e o padrão está se fortalecendo
+        </h1>
+        <p className="mx-auto mt-2 max-w-[420px] text-[15px] leading-snug text-noturno/70">Leia até o final: abaixo está o que trava o sono {d.maior ? 'do seu filho' : 'do seu bebê'} e o plano para virar esse jogo em 7 noites.</p>
       </section>
 
       <section className="wrap mt-6">
@@ -209,10 +212,10 @@ export function Diagnostico({ resp, seguir }: { resp: Respostas; seguir: () => v
 
       {/* 4 · Se nada mudar */}
       <section className="wrap mt-9">
-        <h2 className="titulo text-[22px]">Se nada mudar, a tendência é o ciclo se fortalecer</h2>
+        <h2 className="titulo text-[22px]">Se nada mudar, as próximas semanas tendem a ser piores</h2>
         <div className="mt-4 space-y-3">
           {[
-            { t: 'Cada noite repetida deixa o hábito mais automático', d: `Toda vez que ${d.filho} só consegue dormir com ${d.p.muleta}, essa associação fica mais forte. E quanto mais forte, mais trabalhosa é a mudança depois.` },
+            { t: 'Cada noite repetida deixa o hábito mais automático', d: `Toda vez que ${d.filho} só consegue dormir com ${d.p.muleta}, essa associação fica mais forte. Esperar “passar sozinho” costuma fazer o contrário: o padrão endurece, e mudar depois dá mais trabalho e mais choro.` },
             { t: 'O cansaço vai se acumulando', d: d.impactos.length ? `Você já sente: ${d.impactos.length} dos efeitos da falta de sono que você marcou aparecem no seu dia a dia, e eles tendem a pesar mais a cada semana.` : 'Noites fragmentadas por semanas e meses deixam a mãe sem energia, sem paciência e sem tempo para si.' },
             { t: 'A família inteira passa a girar em torno da madrugada', d: 'Horários, humor, a relação do casal e até os outros filhos começam a se organizar em volta de uma noite que nunca termina.' },
           ].map((x) => (
@@ -273,10 +276,11 @@ export function Diagnostico({ resp, seguir }: { resp: Respostas; seguir: () => v
       <section className="wrap mt-10">
         <div className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-noturno to-noturno-claro px-5 py-7 text-center text-white">
           <Moon className="mx-auto text-lavanda" size={30} />
-          <h2 className="mt-3 font-display text-[23px] font-black leading-tight">Você não precisa esperar mais uma madrugada para começar</h2>
+          <h2 className="mt-3 font-display text-[23px] font-black leading-tight">Hoje à noite pode ser a Noite 1, ou mais uma madrugada igual às outras</h2>
           <p className="mt-3 text-[15px] leading-relaxed text-white/85">
-            Cada noite sem uma estratégia clara é mais uma madrugada de improviso e cansaço. Você já sabe o que está travando o sono {d.maior ? 'do seu filho' : 'do seu bebê'}. Agora falta seguir o plano, e o seu desejo de <b className="text-white">{d.desejo}</b> começa já na primeira noite.
+            Você já sabe o que está travando o sono {d.maior ? 'do seu filho' : 'do seu bebê'}. Cada noite sem um plano reforça o ciclo. Com o passo a passo certo, o seu desejo de <b className="text-white">{d.desejo}</b> começa a sair do papel já na primeira noite.
           </p>
+          <Reserva />
           <button type="button" onClick={seguir} className="btn-cta btn-brilho mt-6 animate-pulso">
             <span className="relative z-10">Quero acessar meu plano de 7 noites</span>
             <ArrowRight size={20} strokeWidth={2.6} className="relative z-10 shrink-0" />
@@ -290,6 +294,31 @@ export function Diagnostico({ resp, seguir }: { resp: Respostas; seguir: () => v
 
       <BarraFixa seguir={seguir} />
     </div>
+  );
+}
+
+/** Contagem de 15 minutos: o resultado e a condição de hoje ficam reservados. */
+function Reserva() {
+  const [s, setS] = useState(15 * 60);
+  useEffect(() => {
+    let fim = Date.now() + 15 * 60 * 1000;
+    try {
+      const g = Number(sessionStorage.getItem('nds:reserva'));
+      if (g > Date.now()) fim = g;
+      else sessionStorage.setItem('nds:reserva', String(fim));
+    } catch {
+      /* sem armazenamento */
+    }
+    const t = setInterval(() => setS(Math.max(0, Math.round((fim - Date.now()) / 1000))), 1000);
+    setS(Math.max(0, Math.round((fim - Date.now()) / 1000)));
+    return () => clearInterval(t);
+  }, []);
+  const mm = String(Math.floor(s / 60)).padStart(2, '0');
+  const ss = String(s % 60).padStart(2, '0');
+  return (
+    <p className="mx-auto mt-5 flex w-fit items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] text-white/85">
+      <Clock size={14} className="text-ambar" /> Plano e condição de lançamento reservados por <b className="tabular-nums text-ambar">{mm}:{ss}</b>
+    </p>
   );
 }
 

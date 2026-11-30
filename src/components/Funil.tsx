@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { ArrowLeft, ArrowRight, Check, Heart, Moon, Star } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Bath, BedDouble, Check, Heart, Lock, Moon, Star, Tv, UtensilsCrossed } from 'lucide-react';
 import { IDADES, P, PASSOS, perfilDe, PERFIS, type Op, type Passo, type Respostas } from '@/lib/quiz';
 import { especialista, imagens, prova } from '@/config/oferta';
 import { track, trackCustom } from '@/lib/tracking';
 import { CeuNoturno, Estrela, LuaBebe, Logo } from './Marca';
+import { Icone } from './Icone';
 import { Diagnostico } from './Diagnostico';
 import { Oferta } from './Oferta';
 
@@ -142,10 +143,10 @@ function Idade({ valor, escolher }: { valor?: string; escolher: (v: string) => v
   return (
     <div className="wrap pb-10 pt-4">
       <h1 className="text-center font-display text-[27px] font-black leading-[1.12] tracking-[-.015em] text-noturno sm:text-[30px]">
-        Descubra como fazer seu bebê <span className="grifo">dormir a noite toda</span> no próprio berço
+        Seu bebê pode <span className="grifo">dormir a noite toda</span> no próprio berço em 7 noites
       </h1>
       <p className="mx-auto mt-3 max-w-[400px] text-center text-[15.5px] leading-snug text-noturno/75">
-        Responda o teste e receba o <b className="text-noturno">plano de 7 noites</b> indicado para a fase e as dificuldades do seu filho.
+        Sem deixá-lo chorando sozinho e sem parar de amamentar. Faça o teste e descubra <b className="text-noturno">o que está impedindo o sono dele</b> e o plano exato para a sua fase.
       </p>
       <p className="mt-6 text-center font-display text-[17px] font-extrabold text-noturno">Qual é a idade do seu filho?</p>
       <div className="mt-3 grid grid-cols-2 gap-3">
@@ -164,8 +165,9 @@ function Idade({ valor, escolher }: { valor?: string; escolher: (v: string) => v
                   <Image src={img} alt="" fill sizes="240px" className="object-cover" />
                 ) : (
                   <>
-                    <Estrela className="absolute right-3 top-3 h-3.5 w-3.5" cor="#FFFFFF" />
-                    <span className="absolute inset-0 grid place-items-center text-[44px] transition group-hover:scale-110">{o.e}</span>
+                    <Estrela className="absolute right-4 top-3.5 h-3 w-3 opacity-80" cor="#FFFFFF" />
+                    <Estrela className="absolute left-5 top-8 h-2 w-2 opacity-60" cor="#FFFFFF" />
+                    <span className="absolute inset-0 grid place-items-center font-display text-[30px] font-black tracking-[-.02em] text-white/95 drop-shadow-[0_2px_10px_rgba(52,59,96,.18)] transition duration-300 group-hover:scale-105">{o.n}</span>
                   </>
                 )}
               </div>
@@ -178,7 +180,7 @@ function Idade({ valor, escolher }: { valor?: string; escolher: (v: string) => v
         })}
       </div>
       <p className="mt-5 flex items-center justify-center gap-1.5 text-center text-[13px] text-noturno/55">
-        <Moon size={14} /> Teste gratuito · leva cerca de 2 minutos
+        <Lock size={13} /> Teste gratuito e anônimo · leva cerca de 2 minutos
       </p>
     </div>
   );
@@ -207,7 +209,9 @@ function PerguntaTela({ id, resp, responder, seguir }: { id: string; resp: Respo
               onClick={() => (multi ? alternar(o) : q.cta ? responder(id, o.v, false) : responder(id, o.v))}
               className={`flex w-full items-center gap-3.5 rounded-2xl border-2 bg-white px-4 py-3.5 text-left shadow-cartao transition active:scale-[.99] ${sel ? 'border-sereno bg-salvia-bg' : 'border-transparent hover:border-lavanda'}`}
             >
-              <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-[20px] ${sel ? 'bg-white' : 'bg-lavanda-bg'}`}>{o.e}</span>
+              <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full transition ${sel ? 'bg-white text-sereno' : 'bg-lavanda-bg text-lavanda-forte'}`}>
+                {o.n ? <span className="font-display text-[14px] font-black tabular-nums">{o.n}</span> : <Icone nome={o.i} size={19} />}
+              </span>
               <span className="flex-1 text-[15.5px] font-semibold leading-snug text-noturno">{o.t}</span>
               {multi ? (
                 <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-md border-2 ${sel ? 'border-sereno bg-sereno text-white' : 'border-noturno/20'}`}>{sel && <Check size={14} strokeWidth={3.5} />}</span>
@@ -286,9 +290,9 @@ function TelaLimite({ seguir }: { seguir: () => void }) {
         <p className="relative mt-1 text-[13px] uppercase tracking-[.2em] text-white/60">mais uma madrugada acordada</p>
         <p className="relative mt-6 font-display text-[24px] font-black leading-[1.18]">“Não durmo direito há meses. Estou no limite.”</p>
       </div>
-      <p className="mt-6 text-center font-display text-[19px] font-extrabold leading-snug text-noturno">Se você se identificou com essa frase, você está no lugar certo.</p>
+      <p className="mt-6 text-center font-display text-[19px] font-extrabold leading-snug text-noturno">Se essa frase podia ser sua, leia isto com atenção.</p>
       <p className="texto mt-3 text-center">
-        Milhares de mães já viveram exatamente isso. E descobriram que não era falta de amor, de paciência ou de esforço: era falta de um <b className="text-noturno">plano na ordem certa</b>.
+        Privação de sono não é “normal de mãe”. Ela desgasta a sua saúde, a sua paciência e o seu casamento, e o padrão do bebê <b className="text-noturno">fica mais difícil de mudar a cada mês</b>. Não é falta de amor nem de esforço: é falta de um <b className="text-noturno">plano na ordem certa</b>.
       </p>
       <Botao onClick={seguir} className="mt-7">
         Continuar
@@ -299,11 +303,11 @@ function TelaLimite({ seguir }: { seguir: () => void }) {
 
 function TelaImagine({ seguir }: { seguir: () => void }) {
   const linha = [
-    { h: '20:30', t: 'Ele dorme no próprio berço', e: '🌙' },
-    { h: '20:45', t: 'Você toma um banho sem pressa', e: '🛁' },
-    { h: '21:15', t: 'Jantar com calma, sem interrupção', e: '🍽️' },
-    { h: '22:00', t: 'Um episódio da sua série', e: '📺' },
-    { h: '23:00', t: 'Você dorme na sua cama. A noite toda.', e: '😴' },
+    { h: '20:30', t: 'Ele dorme no próprio berço', I: Moon },
+    { h: '20:45', t: 'Você toma um banho sem pressa', I: Bath },
+    { h: '21:15', t: 'Jantar com calma, sem interrupção', I: UtensilsCrossed },
+    { h: '22:00', t: 'Um episódio da sua série', I: Tv },
+    { h: '23:00', t: 'Você dorme na sua cama. A noite toda.', I: BedDouble },
   ];
   return (
     <div className="wrap pb-10 pt-5">
@@ -312,7 +316,7 @@ function TelaImagine({ seguir }: { seguir: () => void }) {
       <div className="relative mt-5 space-y-2.5 before:absolute before:bottom-4 before:left-[27px] before:top-4 before:w-[2px] before:bg-lavanda">
         {linha.map((l, k) => (
           <div key={l.h} className="relative flex items-center gap-3 rounded-2xl bg-white px-3 py-3 shadow-cartao animate-entra" style={{ animationDelay: `${k * 0.12}s` }}>
-            <span className="relative z-10 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-lavanda-bg text-[17px] ring-4 ring-white">{l.e}</span>
+            <span className="relative z-10 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-lavanda-bg text-lavanda-forte ring-4 ring-white"><l.I size={17} strokeWidth={1.8} /></span>
             <span className="font-display text-[14px] font-black tabular-nums text-lavanda-forte">{l.h}</span>
             <span className="text-[15px] font-semibold leading-snug text-noturno">{l.t}</span>
           </div>
@@ -339,7 +343,7 @@ function TelaCiclo({ resp, seguir }: { resp: Respostas; seguir: () => void }) {
   return (
     <div className="wrap pb-10 pt-5">
       <p className="rotulo text-center text-alerta">O que está por trás das suas noites</p>
-      <h2 className="titulo mt-2 text-center">O problema pode estar na forma como ele aprendeu a adormecer</h2>
+      <h2 className="titulo mt-2 text-center">O problema não é o seu filho. É a forma como ele aprendeu a adormecer</h2>
       <div className="relative mx-auto mt-6 aspect-square w-full max-w-[330px]">
         <div className="absolute inset-[13%] rounded-full border-[3px] border-dashed border-alerta/40 animate-gira" />
         <div className="absolute inset-[30%] grid place-items-center rounded-full bg-alerta-claro text-center">
@@ -364,7 +368,7 @@ function TelaCiclo({ resp, seguir }: { resp: Respostas; seguir: () => void }) {
         Quando um bebê se acostuma a dormir sempre com <b className="text-noturno">{p.muleta}</b>, essa condição vira parte do adormecer. Ao despertar na madrugada (o que todo bebê faz entre um ciclo de sono e outro), ele procura <b className="text-noturno">a mesma ajuda</b> para voltar a dormir.
       </p>
       <p className="texto mt-3">
-        É por isso que mudar o horário, colocar música ou testar uma técnica isolada não resolve: o ciclo continua se repetindo, noite após noite. Nós chamamos esse padrão de <b className="text-noturno">Ciclo de Dependência do Sono</b>.
+        É por isso que mudar o horário, colocar música ou testar uma técnica isolada não resolve: o ciclo continua se repetindo, noite após noite. É o <b className="text-noturno">Ciclo de Dependência do Sono</b>, e ele não se quebra sozinho: quanto mais tempo passa, mais forte ele fica.
       </p>
       <Botao onClick={seguir} className="mt-7">
         Quero entender como mudar isso
@@ -382,7 +386,7 @@ function TelaTransicoes({ seguir }: { seguir: () => void }) {
   return (
     <div className="wrap pb-10 pt-5">
       <p className="rotulo text-center text-sereno">A boa notícia</p>
-      <h2 className="titulo mt-2 text-center">Seu bebê não precisa aprender a dormir sozinho de uma hora para outra</h2>
+      <h2 className="titulo mt-2 text-center">Dá para quebrar esse ciclo em 7 noites, sem choro sozinho</h2>
       <p className="texto mt-3 text-center">
         O <b className="text-noturno">Método das 3 Transições do Sono</b> divide a mudança em pequenas etapas, na ordem certa:
       </p>

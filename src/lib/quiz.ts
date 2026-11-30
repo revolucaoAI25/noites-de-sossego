@@ -3,167 +3,150 @@
  * Nenhuma resposta sai do navegador (nada vai para plataformas de anúncio).
  */
 
-export type Op = { v: string; t: string; e?: string };
+export type Op = { v: string; t: string; /** ícone (lucide) */ i?: string; /** selo curto no lugar do ícone */ n?: string };
 export type Pergunta = { id: string; titulo: string; sub?: string; ops: Op[]; multi?: boolean; cta?: string };
 
 export const IDADES: Op[] = [
-  { v: 'ate3m', t: 'Até 3 meses', e: '👶' },
-  { v: 'm4a5', t: '4 a 5 meses', e: '🍼' },
-  { v: 'm6a12', t: '6 a 12 meses', e: '🧸' },
-  { v: 'a1a2', t: '1 a 2 anos', e: '🚼' },
-  { v: 'a2a3', t: '2 a 3 anos', e: '🧒' },
-  { v: 'mais3', t: 'Mais de 3 anos', e: '🎒' },
+  { v: 'ate3m', t: 'Até 3 meses', n: '0–3m' },
+  { v: 'm4a5', t: '4 a 5 meses', n: '4–5m' },
+  { v: 'm6a12', t: '6 a 12 meses', n: '6–12m' },
+  { v: 'a1a2', t: '1 a 2 anos', n: '1–2a' },
+  { v: 'a2a3', t: '2 a 3 anos', n: '2–3a' },
+  { v: 'mais3', t: 'Mais de 3 anos', n: '3a+' },
 ];
 
 export const P: Record<string, Pergunta> = {
   noites: {
     id: 'noites', titulo: 'Como estão as noites na sua casa hoje?', sub: 'Escolha a que mais parece com a sua realidade.',
     ops: [
-      { v: 'colo', t: 'Ele só consegue dormir no colo', e: '🤱' },
-      { v: 'acorda', t: 'Acorda várias vezes durante a madrugada', e: '🌙' },
-      { v: 'demora', t: 'Demoro muito para conseguir fazê-lo dormir', e: '⏳' },
-      { v: 'mama', t: 'Ele só consegue dormir mamando', e: '🍼' },
-      { v: 'berco', t: 'Ele não aceita o próprio berço', e: '🛏️' },
-      { v: 'caos', t: 'Cada noite é uma surpresa, não temos rotina', e: '🌀' },
+      { v: 'colo', t: 'Ele só consegue dormir no colo', i: 'HandHeart' },
+      { v: 'acorda', t: 'Acorda várias vezes durante a madrugada', i: 'MoonStar' },
+      { v: 'demora', t: 'Demoro muito para conseguir fazê-lo dormir', i: 'Hourglass' },
+      { v: 'mama', t: 'Ele só consegue dormir mamando', i: 'Milk' },
+      { v: 'berco', t: 'Ele não aceita o próprio berço', i: 'BedSingle' },
+      { v: 'caos', t: 'Cada noite é uma surpresa, não temos rotina', i: 'Shuffle' },
     ],
   },
   adormece: {
     id: 'adormece', titulo: 'Como seu filho costuma pegar no sono?',
     ops: [
-      { v: 'mama', t: 'Mamando no peito ou na mamadeira', e: '🍼' },
-      { v: 'colo', t: 'No colo ou sendo embalado', e: '🤱' },
-      { v: 'lado', t: 'Comigo deitada ao lado', e: '🛌' },
-      { v: 'quarto', t: 'Precisa que eu fique no quarto', e: '🚪' },
-      { v: 'sozinho', t: 'Dorme sozinho, mas acorda várias vezes', e: '🔁' },
-      { v: 'varia', t: 'Varia muito de uma noite para outra', e: '🎲' },
+      { v: 'mama', t: 'Mamando no peito ou na mamadeira', i: 'Milk' },
+      { v: 'colo', t: 'No colo ou sendo embalado', i: 'HandHeart' },
+      { v: 'lado', t: 'Comigo deitada ao lado', i: 'BedDouble' },
+      { v: 'quarto', t: 'Precisa que eu fique no quarto', i: 'DoorOpen' },
+      { v: 'sozinho', t: 'Dorme sozinho, mas acorda várias vezes', i: 'Repeat' },
+      { v: 'varia', t: 'Varia muito de uma noite para outra', i: 'Shuffle' },
     ],
   },
   despertares: {
     id: 'despertares', titulo: 'Quantas vezes ele costuma acordar durante a madrugada?',
     ops: [
-      { v: '0', t: 'Nenhuma ou só uma vez', e: '🌙' },
-      { v: '2', t: 'De 2 a 3 vezes', e: '😪' },
-      { v: '4', t: 'De 4 a 5 vezes', e: '😫' },
-      { v: '6', t: '6 vezes ou mais', e: '🥱' },
-      { v: 'perdi', t: 'Perdi a conta. Parece que acordo a noite inteira', e: '😵‍💫' },
+      { v: '0', t: 'Nenhuma ou só uma vez', n: '0–1' },
+      { v: '2', t: 'De 2 a 3 vezes', n: '2–3' },
+      { v: '4', t: 'De 4 a 5 vezes', n: '4–5' },
+      { v: '6', t: '6 vezes ou mais', n: '6+' },
+      { v: 'perdi', t: 'Perdi a conta. Parece que acordo a noite inteira', n: '∞' },
     ],
   },
   tempo: {
     id: 'tempo', titulo: 'Quanto tempo você leva, em média, para fazê-lo dormir?',
     ops: [
-      { v: '15', t: 'Menos de 15 minutos', e: '⏱️' },
-      { v: '30', t: 'Entre 15 e 30 minutos', e: '⏱️' },
-      { v: '60', t: 'Entre 30 minutos e 1 hora', e: '⏰' },
-      { v: '90', t: 'Mais de 1 hora', e: '😮‍💨' },
-      { v: 'nunca', t: 'Nunca sei quanto tempo vai levar', e: '🤷‍♀️' },
+      { v: '15', t: 'Menos de 15 minutos', i: 'Clock2' },
+      { v: '30', t: 'Entre 15 e 30 minutos', i: 'Clock4' },
+      { v: '60', t: 'Entre 30 minutos e 1 hora', i: 'Clock6' },
+      { v: '90', t: 'Mais de 1 hora', i: 'Clock10' },
+      { v: 'nunca', t: 'Nunca sei quanto tempo vai levar', i: 'CircleHelp' },
     ],
   },
   berco: {
     id: 'berco', titulo: 'O que acontece quando você tenta colocá-lo no berço?',
     ops: [
-      { v: 'encosta', t: 'Acorda assim que encosta no colchão', e: '⚡' },
-      { v: 'chora', t: 'Começa a chorar', e: '😢' },
-      { v: 'minutos', t: 'Dorme alguns minutos e acorda de novo', e: '🔁' },
-      { v: 'lado', t: 'Só aceita se eu ficar do lado', e: '🫶' },
-      { v: 'aceita', t: 'Aceita, mas acorda várias vezes', e: '🌙' },
-      { v: 'cama', t: 'Acabo desistindo e levando para a minha cama', e: '🛏️' },
+      { v: 'encosta', t: 'Acorda assim que encosta no colchão', i: 'Zap' },
+      { v: 'chora', t: 'Começa a chorar', i: 'CloudRain' },
+      { v: 'minutos', t: 'Dorme alguns minutos e acorda de novo', i: 'Repeat' },
+      { v: 'lado', t: 'Só aceita se eu ficar do lado', i: 'HeartHandshake' },
+      { v: 'aceita', t: 'Aceita, mas acorda várias vezes', i: 'MoonStar' },
+      { v: 'cama', t: 'Acabo desistindo e levando para a minha cama', i: 'BedDouble' },
     ],
   },
   duracao: {
     id: 'duracao', titulo: 'Há quanto tempo vocês enfrentam essa dificuldade?',
     ops: [
-      { v: '0', t: 'Há algumas semanas', e: '📅' },
-      { v: '2', t: 'Entre 1 e 3 meses', e: '📅' },
-      { v: '4', t: 'Entre 3 e 6 meses', e: '📆' },
-      { v: '9', t: 'Entre 6 meses e 1 ano', e: '📆' },
-      { v: 'nasc', t: 'Desde que ele nasceu', e: '🗓️' },
+      { v: '0', t: 'Há algumas semanas', i: 'Calendar' },
+      { v: '2', t: 'Entre 1 e 3 meses', i: 'CalendarDays' },
+      { v: '4', t: 'Entre 3 e 6 meses', i: 'CalendarRange' },
+      { v: '9', t: 'Entre 6 meses e 1 ano', i: 'CalendarClock' },
+      { v: 'nasc', t: 'Desde que ele nasceu', i: 'Baby' },
     ],
   },
   impactos: {
     id: 'impactos', titulo: 'O que a falta de sono tem feito com você?', sub: 'Marque tudo o que você sente. Ninguém vai ver suas respostas.', multi: true,
     ops: [
-      { v: 'cansada', t: 'Estou sempre cansada, até durante o dia', e: '😩' },
-      { v: 'paciencia', t: 'Tenho menos paciência do que gostaria', e: '😤' },
-      { v: 'tempo', t: 'Não tenho mais tempo para mim', e: '⌛' },
-      { v: 'relacao', t: 'Meu relacionamento tem sido afetado', e: '💔' },
-      { v: 'foco', t: 'Tenho dificuldade para me concentrar', e: '🌫️' },
-      { v: 'culpa', t: 'Me sinto culpada por estar irritada', e: '😔' },
-      { v: 'sobrecarga', t: 'Estou emocionalmente sobrecarregada', e: '🥀' },
-      { v: 'saudade', t: 'Sinto saudade de simplesmente dormir', e: '🛌' },
-    ],
-  },
-  rotina: {
-    id: 'rotina', titulo: 'Como funciona a rotina antes de dormir?',
-    ops: [
-      { v: 'tem', t: 'Temos horários, mas ele continua dormindo mal', e: '📋' },
-      { v: 'tenta', t: 'Tentamos, mas nem sempre conseguimos manter', e: '🔀' },
-      { v: 'nao', t: 'Não temos uma rotina definida', e: '🌀' },
-      { v: 'cansado', t: 'Ele só dorme quando está exausto', e: '🥱' },
-      { v: 'naosei', t: 'Não sei qual seria a rotina certa para a idade', e: '❓' },
+      { v: 'cansada', t: 'Estou sempre cansada, até durante o dia', i: 'BatteryLow' },
+      { v: 'paciencia', t: 'Tenho menos paciência do que gostaria', i: 'Flame' },
+      { v: 'tempo', t: 'Não tenho mais tempo para mim', i: 'Hourglass' },
+      { v: 'relacao', t: 'Meu relacionamento tem sido afetado', i: 'HeartCrack' },
+      { v: 'foco', t: 'Tenho dificuldade para me concentrar', i: 'CloudFog' },
+      { v: 'culpa', t: 'Me sinto culpada por estar irritada', i: 'CloudRain' },
+      { v: 'sobrecarga', t: 'Estou emocionalmente sobrecarregada', i: 'Weight' },
+      { v: 'saudade', t: 'Sinto saudade de simplesmente dormir', i: 'BedDouble' },
     ],
   },
   sonecas: {
     id: 'sonecas', titulo: 'E as sonecas durante o dia, como são?',
     ops: [
-      { v: 'bem', t: 'Dorme bem durante o dia', e: '☀️' },
-      { v: 'curtas', t: 'Sonecas muito curtas, de 20 a 30 minutos', e: '⏲️' },
-      { v: 'colo', t: 'Só faz soneca no colo', e: '🤱' },
-      { v: 'resiste', t: 'Resiste muito para dormir de dia', e: '🙅' },
-      { v: 'varia', t: 'Cada dia acontece de um jeito', e: '🎲' },
-      { v: 'nao', t: 'Já não faz sonecas', e: '🚫' },
+      { v: 'bem', t: 'Dorme bem durante o dia', i: 'Sun' },
+      { v: 'curtas', t: 'Sonecas muito curtas, de 20 a 30 minutos', i: 'Timer' },
+      { v: 'colo', t: 'Só faz soneca no colo', i: 'HandHeart' },
+      { v: 'resiste', t: 'Resiste muito para dormir de dia', i: 'Hand' },
+      { v: 'varia', t: 'Cada dia acontece de um jeito', i: 'Shuffle' },
+      { v: 'nao', t: 'Já não faz sonecas', i: 'CircleSlash' },
     ],
   },
   tentou: {
     id: 'tentou', titulo: 'O que você já tentou para melhorar o sono dele?', sub: 'Pode marcar mais de uma.', multi: true,
     ops: [
-      { v: 'horarios', t: 'Mudar os horários de dormir', e: '🕘' },
-      { v: 'janelas', t: 'Controlar as janelas de sono', e: '🪟' },
-      { v: 'ruido', t: 'Música ou ruído branco', e: '🎶' },
-      { v: 'internet', t: 'Dicas da internet e das redes', e: '📱' },
-      { v: 'ritual', t: 'Criar uma rotina noturna', e: '🛁' },
-      { v: 'sozinho', t: 'Tentar fazê-lo dormir sozinho', e: '🚪' },
-      { v: 'cursos', t: 'Cursos ou outros materiais', e: '📚' },
-      { v: 'tudo', t: 'Já tentei tanta coisa que não sei mais o que fazer', e: '😮‍💨' },
+      { v: 'horarios', t: 'Mudar os horários de dormir', i: 'AlarmClock' },
+      { v: 'janelas', t: 'Controlar as janelas de sono', i: 'CalendarClock' },
+      { v: 'ruido', t: 'Música ou ruído branco', i: 'Music' },
+      { v: 'internet', t: 'Dicas da internet e das redes', i: 'Smartphone' },
+      { v: 'ritual', t: 'Criar uma rotina noturna', i: 'Bath' },
+      { v: 'sozinho', t: 'Tentar fazê-lo dormir sozinho', i: 'DoorClosed' },
+      { v: 'cursos', t: 'Cursos ou outros materiais', i: 'BookOpen' },
+      { v: 'tudo', t: 'Já tentei tanta coisa que não sei mais o que fazer', i: 'CircleHelp' },
     ],
   },
   medo: {
     id: 'medo', titulo: 'Qual é a sua maior preocupação ao mudar o sono dele?',
     ops: [
-      { v: 'choro', t: 'Que ele chore muito', e: '😢' },
-      { v: 'abandono', t: 'Que ele se sinta abandonado', e: '🫂' },
-      { v: 'amamentar', t: 'Ter que parar de amamentar', e: '🤱' },
-      { v: 'funcionar', t: 'Não funcionar com o meu filho', e: '🤔' },
-      { v: 'dificil', t: 'Ser um processo muito difícil', e: '⛰️' },
-      { v: 'frustrar', t: 'Me frustrar de novo depois de tanto tentar', e: '💭' },
-    ],
-  },
-  saude: {
-    id: 'saude', titulo: 'Existe alguma necessidade especial durante a noite?', sub: 'Isso ajusta o seu plano. Fica só no seu celular.',
-    ops: [
-      { v: 'mamadas', t: 'Ele ainda precisa de mamadas noturnas', e: '🍼' },
-      { v: 'prematuro', t: 'Nasceu prematuro ou tem necessidades de saúde', e: '🩺' },
-      { v: 'doente', t: 'Está passando por algum problema de saúde', e: '🤒' },
-      { v: 'nao', t: 'Não que eu saiba', e: '✅' },
-      { v: 'naosei', t: 'Não tenho certeza', e: '❔' },
+      { v: 'choro', t: 'Que ele chore muito', i: 'CloudRain' },
+      { v: 'abandono', t: 'Que ele se sinta abandonado', i: 'HeartHandshake' },
+      { v: 'amamentar', t: 'Ter que parar de amamentar', i: 'Milk' },
+      { v: 'funcionar', t: 'Não funcionar com o meu filho', i: 'CircleHelp' },
+      { v: 'dificil', t: 'Ser um processo muito difícil', i: 'Mountain' },
+      { v: 'frustrar', t: 'Me frustrar de novo depois de tanto tentar', i: 'RotateCcw' },
     ],
   },
   desejo: {
-    id: 'desejo', titulo: 'Qual dessas mudanças faria mais diferença na sua vida hoje?', cta: 'Ver meu resultado',
+    id: 'desejo', titulo: 'Se você pudesse mudar uma coisa a partir desta semana, qual seria?', cta: 'Ver meu resultado',
     ops: [
-      { v: 'noite', t: 'Conseguir dormir a noite inteira', e: '😴' },
-      { v: 'berco', t: 'Colocar no berço sem que ele acorde', e: '🛏️' },
-      { v: 'rapido', t: 'Não passar horas tentando fazê-lo dormir', e: '⏳' },
-      { v: 'livre', t: 'Ter algumas horas livres depois que ele dorme', e: '🛁' },
-      { v: 'energia', t: 'Acordar com mais disposição e energia', e: '☀️' },
-      { v: 'familia', t: 'Uma rotina mais tranquila para a família toda', e: '🏡' },
+      { v: 'noite', t: 'Conseguir dormir a noite inteira', i: 'Moon' },
+      { v: 'berco', t: 'Colocar no berço sem que ele acorde', i: 'BedSingle' },
+      { v: 'rapido', t: 'Não passar horas tentando fazê-lo dormir', i: 'Timer' },
+      { v: 'livre', t: 'Ter algumas horas livres depois que ele dorme', i: 'Coffee' },
+      { v: 'energia', t: 'Acordar com mais disposição e energia', i: 'Sunrise' },
+      { v: 'familia', t: 'Uma rotina mais tranquila para a família toda', i: 'House' },
     ],
   },
 };
 
-/** Ordem das telas. 'q:' pergunta, 't:' tela de transição (autoridade, emoção, mecanismo, solução). */
+/**
+ * Ordem das telas. 'q:' pergunta, 't:' tela de transição (autoridade, emoção, mecanismo, solução).
+ * 12 perguntas: "rotina" e "saúde" saíram (pouco sinal; a nota de mamadas e saúde agora aparece sempre no diagnóstico e no FAQ).
+ */
 export const PASSOS = [
   'q:idade', 't:prova', 'q:noites', 'q:adormece', 't:limite', 'q:despertares', 'q:tempo', 'q:berco', 'q:duracao',
-  'q:impactos', 't:imagine', 'q:rotina', 'q:sonecas', 'q:tentou', 't:ciclo', 'q:medo', 't:transicoes', 'q:saude', 'q:desejo',
+  'q:impactos', 't:imagine', 'q:sonecas', 'q:tentou', 't:ciclo', 'q:medo', 't:transicoes', 'q:desejo',
 ] as const;
 export type Passo = (typeof PASSOS)[number];
 
@@ -264,7 +247,6 @@ export function diagnosticar(r: Respostas) {
   const despertares = Math.round(noites * despertaresNoite(r));
   const horasNinar = Math.round((noites * minutosNinar(r)) / 60);
   const impactos = varios(r, 'impactos');
-  const saude = um(r, 'saude');
 
   /* Pontos identificados: só o que a mãe de fato respondeu */
   const pontos: { t: string; d: string }[] = [];
@@ -275,8 +257,7 @@ export function diagnosticar(r: Respostas) {
   pontos.push({ t: `Dependência de ${PERFIS[perfil].muleta}`, d: `É assim que ele aprendeu a pegar no sono e é isso que ele procura de novo a cada despertar.` });
   const tp = um(r, 'tempo');
   if (tp === '60' || tp === '90' || tp === 'nunca') pontos.push({ t: tp === 'nunca' ? 'Hora de dormir imprevisível' : tp === '90' ? 'Mais de 1 hora para adormecer' : 'Até 1 hora para adormecer', d: 'Boa parte da sua noite vai embora só tentando fazê-lo dormir.' });
-  const rt = um(r, 'rotina');
-  if (rt && rt !== 'tem') pontos.push({ t: 'Rotina de sono desorganizada', d: 'Sem uma sequência previsível, o corpo dele não reconhece a hora de desligar.' });
+  if (um(r, 'noites') === 'caos' || um(r, 'adormece') === 'varia' || tp === 'nunca') pontos.push({ t: 'Rotina de sono imprevisível', d: 'Sem uma sequência previsível, o corpo dele não reconhece a hora de desligar.' });
   const sn = um(r, 'sonecas');
   if (sn === 'curtas' || sn === 'colo' || sn === 'resiste' || sn === 'varia') pontos.push({ t: sn === 'curtas' ? 'Sonecas curtas durante o dia' : sn === 'colo' ? 'Sonecas só no colo' : 'Sonecas irregulares', d: 'O sono do dia desregulado chega à noite em forma de cansaço e agitação.' });
   if (impactos.length >= 2) pontos.push({ t: 'Sobrecarga física e emocional materna', d: `Você marcou ${impactos.length} efeitos da falta de sono na sua vida.` });
@@ -306,11 +287,9 @@ export function diagnosticar(r: Respostas) {
     livre: 'ter algumas horas livres depois que ele dorme', energia: 'acordar com mais disposição', familia: 'uma rotina mais tranquila para a família',
   } as Record<string, string>)[um(r, 'desejo')] || 'voltar a ter noites tranquilas';
 
-  const alertaSaude = saude === 'prematuro' || saude === 'doente'
-    ? 'Como você indicou uma necessidade de saúde, converse com o pediatra antes de mudar a rotina. O protocolo traz as adaptações para aplicar com o aval dele.'
-    : saude === 'mamadas' || bebeNovo
-      ? 'O plano respeita as mamadas noturnas que ainda são necessárias para a idade dele: o objetivo é mudar a forma de adormecer, não tirar alimento.'
-      : '';
+  const alertaSaude = bebeNovo || perfil === 'mama'
+    ? 'O plano respeita as mamadas noturnas que ainda são necessárias para a idade dele: o objetivo é mudar a forma de adormecer, não tirar alimento. Se ele nasceu prematuro ou tem alguma condição de saúde, aplique com o aval do pediatra.'
+    : 'Se ele nasceu prematuro ou tem alguma condição de saúde, converse com o pediatra antes de mudar a rotina. O protocolo traz as adaptações para aplicar com o aval dele.';
 
   return { perfil, p: PERFIS[perfil], pts, pct, nivel, filho, maior, bebeNovo, meses, noites, despertares, horasNinar, pontos: pontos.slice(0, 6), impactos, resumo, respostaMedo, respostaTentou, desejo, alertaSaude, sonecasRuins: ['curtas', 'colo', 'resiste', 'varia'].includes(sn) };
 }
