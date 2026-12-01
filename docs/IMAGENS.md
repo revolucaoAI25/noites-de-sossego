@@ -1,81 +1,102 @@
 # Instruções para gerar as imagens do Noites de Sossego
 
-> **Para o agente que vai executar.** Siga os passos na ordem. Não pule a etapa 2: é ela que mantém o rosto da Helena igual em todas as fotos.
+> **Para o agente que vai executar.** Siga os passos na ordem. Não pule a etapa 2: é ela que mantém o rosto da Bruna igual em todas as fotos.
 
 ## 0. Objetivo
 
-Gerar **19 imagens** para o site de um produto digital sobre sono infantil (marca "Noites de Sossego"):
+Gerar **20 imagens** para o site de um produto digital sobre sono infantil (marca "Noites de Sossego"):
 
-- 4 fotos da especialista **Helena Prado**, sempre com o **mesmo rosto**;
-- 6 fotos para os cartões de idade;
-- 1 foto emocional;
+- 5 fotos da especialista **Bruna Monteiro**, sempre com o **mesmo rosto**;
+- 4 fotos para os cartões de idade;
+- 3 fotos ilustrativas para as telas de conteúdo do teste;
 - 4 capas de e-book;
 - 4 imagens dos order bumps.
 
-**Estilo geral (vale para todas as fotos):**
-- Têm que parecer **fotografias reais**, de revista de estilo de vida, e não "imagem de IA" nem banco de imagens genérico.
-- Luz natural e quente, pele com textura real, cenários de casa brasileira de classe média, limpos e aconchegantes.
-- Paleta da marca presente nas roupas, mantas e objetos: azul-noite `#343B60`, lavanda `#B8B9DB`, verde-sálvia `#9BB7A7`, creme `#FAF6EF`, verde-escuro `#537D70`.
-- **Proibido:** texto, logotipos, marcas d'água, mãos ou dedos deformados, bebês em posição de sono insegura (de bruços, com travesseiro, protetor de berço, bichos de pelúcia grandes ou cobertores soltos perto do rosto **dentro do berço**).
+**Estilo geral das fotos:**
+- Têm que parecer **fotos reais, tiradas de celular** (iPhone), e não "imagem de IA", estúdio ou banco de imagens.
+- Luz natural da casa, pele com textura real, cenários de casa brasileira de classe média, arrumados mas vividos.
+- Paleta da marca nas roupas, mantas e objetos: azul-noite `#343B60`, lavanda `#B8B9DB`, verde-sálvia `#9BB7A7`, creme `#FAF6EF`, verde-escuro `#537D70`.
+- **Proibido:**
+  - texto, logotipos e marcas d'água;
+  - mãos ou dedos deformados;
+  - pele lisa de plástico e olhar de modelo;
+  - bebês em posição de sono insegura: de bruços, ou com travesseiro, protetor de berço, pelúcias grandes ou cobertores soltos perto do rosto **dentro do berço**.
+
+**Bloco de realismo (cole no FINAL de todo prompt de foto):**
+
+```
+REALISM: candid photo taken with an iPhone 15 Pro main camera, natural indoor light, slight natural grain, true-to-life colors, realistic skin texture with visible pores and small imperfections, natural hair flyaways, no retouching, no beauty filter, no studio lighting, not AI-looking, not stock-photo-looking, authentic everyday moment. No text, no watermark.
+```
 
 ## 1. Preparação
 
 1. Entre na conta Google do usuário (Gmail) já conectada no navegador.
-2. Abra **Gemini** (`gemini.google.com`) e use o modelo de imagem (Nano Banana / "Criar imagem"). Ele aceita **imagem de referência**, o que é essencial para a Helena.
-   - Alternativa, se o Gemini não estiver disponível: ChatGPT (geração de imagem) com upload da referência.
+2. Abra o **Gemini** (`gemini.google.com`) e use a geração de imagem (Nano Banana / "Criar imagem"). Ele aceita **imagem de referência**, o que é essencial para a Bruna.
+   - Se o Gemini não estiver disponível, use o ChatGPT (geração de imagem) com upload da referência.
 3. No Google Drive da mesma conta, crie a pasta **`Noites de Sossego - Imagens`** com as subpastas `especialista`, `idade`, `fotos`, `capas` e `bumps`.
 4. Para cada imagem: gere, escolha a melhor variação, **baixe em PNG na maior resolução** e envie para a subpasta indicada, com **exatamente** o nome de arquivo da tabela.
 
-**Regra de qualidade:** se a imagem tiver mãos estranhas, rosto diferente, texto errado ou aparência artificial, gere de novo (até 4 tentativas). Na dúvida entre duas, prefira a mais natural e menos "perfeita".
+**Regra de qualidade:** se a imagem tiver mãos estranhas, rosto diferente, texto errado ou aparência artificial, gere de novo (até 4 tentativas). Na dúvida entre duas, escolha a mais natural, a que mais parece uma foto que uma mãe postaria.
 
-## 2. Helena Prado: a personagem (consistência)
+## 2. Bruna Monteiro: a personagem (consistência)
 
-**Ficha fixa. Cole este bloco no início de TODO prompt da Helena:**
+**Quem é:** brasileira, 36 anos, mãe de 3, criadora do método. Bonita, mas real: passa confiança e acolhimento, como uma mãe que você seguiria no Instagram.
+
+**Ficha fixa. Cole este bloco no início de TODO prompt da Bruna:**
 
 ```
-HELENA (same woman in every image): Brazilian woman, 36 years old, warm light-tan skin with natural texture and a few faint freckles on the nose, oval face, warm brown eyes, natural thick eyebrows, shoulder-length dark brown wavy hair with soft layers and a slight side part, small mole above the right corner of her lips, genuine closed-lip or soft smile, light natural makeup (tinted lip balm, mascara), thin gold hoop earrings and a delicate gold necklace, slim-average build. Attractive but real: not a model, not retouched, visible pores, tiny expression lines around the eyes.
+BRUNA (same woman in every image): Brazilian woman, 36 years old, warm light-tan skin with natural texture and a few faint freckles on the nose, oval face, warm brown eyes, natural thick eyebrows, shoulder-length dark brown wavy hair with soft layers and a slight side part, small mole above the right corner of her lips, genuine warm smile, light natural makeup (tinted lip balm, mascara), thin gold hoop earrings and a delicate gold necklace, slim-average build. Attractive but real: not a model, visible pores, tiny expression lines around the eyes.
 ```
 
 **Família (aparece em algumas fotos):** Theo, 7 anos (cabelo castanho liso); Alice, 4 anos (cabelo castanho cacheado); Bento, 2 anos (cabelo claro e fino).
 
 ### Passo 2.1: gere a foto-mestre primeiro
 
-| # | Arquivo | Proporção | Prompt (depois do bloco HELENA) |
+| # | Arquivo | Proporção | Prompt (BRUNA + prompt + REALISM) |
 |---|---|---|---|
-| H1 | `especialista/helena-retrato.png` | 1:1 | `Photorealistic close-up portrait of HELENA looking at the camera with a warm, confident and welcoming expression, head and shoulders, wearing a soft lavender knit sweater, sitting in a bright cozy living room with plants and cream linen curtains blurred behind her, soft window light from the left, shot on Canon R5 85mm f/1.8, shallow depth of field, natural color grading, editorial lifestyle photography. No text.` |
+| B1 | `especialista/bruna-retrato.png` | 1:1 | `Close-up portrait of BRUNA looking at the camera with a warm, confident and welcoming smile, head and shoulders, wearing a soft lavender knit sweater, sitting by a window in her living room with plants and cream linen curtains softly blurred behind her, soft daylight from the side, phone portrait mode.` |
 
 Gere 4 variações e **escolha a mais real e bonita**. Ela é a **foto-mestre**: salve-a e não troque mais.
 
-### Passo 2.2: as demais fotos da Helena (sempre com a foto-mestre anexada)
+### Passo 2.2: as demais fotos da Bruna (sempre com a foto-mestre anexada)
 
-Em cada prompt abaixo: **anexe a `helena-retrato.png`** e comece com: `Use the attached photo as the exact face and hair reference. Same woman, same face, same hair. ` + bloco HELENA + prompt.
+Em cada prompt abaixo, **anexe a `bruna-retrato.png`** e comece com:
+
+```
+Use the attached photo as the exact face and hair reference. Same woman, same face, same hair.
+```
+
+Depois vêm o bloco BRUNA, o prompt da tabela e o bloco REALISM.
 
 | # | Arquivo | Proporção | Prompt |
 |---|---|---|---|
-| H2 | `especialista/helena-familia.png` | 4:3 horizontal | `Photorealistic lifestyle photo: HELENA sitting on a cream linen sofa in the evening, holding her sleeping 2-year-old son Bento on her chest, her 4-year-old curly-haired daughter Alice leaning on her shoulder, warm lamp light, sage green throw blanket, lavender cushions, calm and happy, candid moment, 35mm f/2, natural skin. No text.` |
-| H3 | `especialista/helena-berco.png` | 4:5 vertical | `Photorealistic photo: HELENA gently laying her sleeping 9-month-old baby on his back in a white wooden crib with a fitted sheet only (safe sleep: nothing else in the crib), nursery with lavender walls, sage curtains, warm dim night light, tender expression, seen from the side, 35mm, cinematic but natural. No text.` |
-| H4 | `especialista/helena-notebook.png` | 4:3 horizontal | `Photorealistic photo: HELENA at a wooden kitchen table at night writing in a notebook next to an open laptop and a cup of tea, baby monitor on the table showing a sleeping baby, warm pendant light, focused and calm, slight smile, 50mm f/2. No text on screens.` |
+| B2 | `especialista/bruna-destaque.png` | 4:5 vertical | `Half-body photo of BRUNA standing in a bright, cozy nursery holding her 2-year-old son Bento on her hip, both relaxed, she smiles at the camera, white wooden crib and sage curtains in the background, soft afternoon window light. Looks like a photo taken by her husband with an iPhone. This is the main photo of her page: she must look trustworthy, warm and beautiful.` |
+| B3 | `especialista/bruna-familia.png` | 4:3 horizontal | `BRUNA sitting on a cream linen sofa in the evening, holding her sleeping 2-year-old son Bento on her chest, her 4-year-old curly-haired daughter Alice leaning on her shoulder, warm lamp light, sage green throw blanket, lavender cushions, calm and happy, candid moment.` |
+| B4 | `especialista/bruna-berco.png` | 4:5 vertical | `BRUNA gently laying her sleeping 9-month-old baby on his back in a white wooden crib with only a fitted sheet (safe sleep: nothing else in the crib), nursery with lavender walls and sage curtains, warm dim night light, tender expression, seen from the side.` |
+| B5 | `especialista/bruna-notebook.png` | 4:3 horizontal | `BRUNA at a wooden kitchen table at night writing in a notebook next to an open laptop and a cup of tea, baby monitor on the table, warm pendant light, focused and calm, slight smile. No readable text on screens or paper.` |
 
-**Verificação:** coloque H1 ao lado de cada uma. Se o rosto parecer de outra pessoa (formato do rosto, olhos, pinta, cabelo), gere de novo.
+**Verificação:** coloque a B1 ao lado de cada uma. Se o rosto parecer de outra pessoa (formato do rosto, olhos, pinta, cabelo), gere de novo.
 
-## 3. Cartões de idade (6 fotos, `idade/`)
+## 3. Cartões de idade (4 fotos, `idade/`)
 
-Proporção **5:4 horizontal**. O bebê/criança deve estar bem centralizado, com fundo limpo (a parte de baixo do cartão leva o texto, então deixe respiro). Ilustrativas: não precisam ser a família da Helena.
+Proporção **4:3 horizontal**. O bebê ou a criança deve estar no centro, com fundo limpo. Use o bloco REALISM. São ilustrativas: não precisam ser da família da Bruna.
 
 | Arquivo | Prompt |
 |---|---|
-| `idade/ate3m.png` | `Photorealistic photo of a 2-month-old newborn sleeping swaddled in a cream muslin blanket, held in a mother's arms (only arms visible), soft daylight, cream and lavender tones, close-up, gentle, shallow depth of field. No text.` |
-| `idade/m4a5.png` | `Photorealistic photo of a smiling 4-month-old baby lying on his back on a soft lavender blanket, looking up, top-down view, soft natural light, cream background. No text.` |
-| `idade/m6a12.png` | `Photorealistic photo of a happy 9-month-old baby sitting in a white wooden crib holding the crib rail, wearing a sage green onesie, warm evening light, cozy nursery softly blurred. No text.` |
-| `idade/a1a2.png` | `Photorealistic photo of a 18-month-old toddler in lavender pajamas hugging a small plush bunny, sitting on a bed with cream bedding, warm lamp light, sleepy sweet expression. No text.` |
-| `idade/a2a3.png` | `Photorealistic photo of a 2-and-a-half-year-old child sleeping peacefully in a small toddler bed with sage and lavender bedding, soft star night light glow, calm night atmosphere. No text.` |
-| `idade/mais3.png` | `Photorealistic photo of a 4-year-old child in bed listening to a bedtime story, only the mother's hands holding a children's book visible, warm lamp light, cozy and calm. No readable text on the book.` |
+| `idade/m0a5.png` | `A 3-month-old baby sleeping swaddled in a cream muslin blanket in his mother's arms (only arms visible), soft daylight, cream and lavender tones, close-up.` |
+| `idade/m6a12.png` | `A happy 9-month-old baby sitting in a white wooden crib holding the rail, sage green onesie, warm evening light, cozy nursery softly blurred.` |
+| `idade/a1a2.png` | `An 18-month-old toddler in lavender pajamas hugging a small plush bunny, sitting on a bed with cream bedding, warm lamp light, sleepy sweet expression.` |
+| `idade/a2mais.png` | `A 3-year-old child sleeping peacefully in a small toddler bed with sage and lavender bedding, soft star night-light glow, calm night atmosphere.` |
 
-## 4. Foto emocional (`fotos/`)
+## 4. Fotos das telas de conteúdo (`fotos/`)
 
-| Arquivo | Proporção | Prompt |
-|---|---|---|
-| `fotos/madrugada.png` | 4:5 vertical | `Photorealistic photo: exhausted young mother sitting on the edge of her bed at 3 a.m. holding a crying baby, dim warm bedside lamp, deep blue night tones in the room, messy hair, tired eyes, phone on the nightstand glowing, emotional and real, documentary style, 35mm, film grain. No text, no visible clock numbers.` |
+Aparecem entre as perguntas do teste para deixar a experiência mais visual. Use o bloco REALISM.
+
+| Arquivo | Proporção | Onde aparece | Prompt |
+|---|---|---|---|
+| `fotos/madrugada.png` | 4:5 vertical | Tela "Estou no limite" (fica escurecida, com texto por cima) | `Exhausted young mother sitting on the edge of her bed at 3 a.m. holding a fussy baby, dim warm bedside lamp, deep blue night tones in the room, messy hair, tired eyes, emotional and real.` |
+| `fotos/descanso.png` | 16:10 horizontal | Tela "Imagine uma noite assim" | `A relaxed mother in comfortable pajamas on the sofa at night with a cup of tea and a book, smiling softly, baby monitor on the side table showing a sleeping baby, warm lamp light, calm and cozy.` |
+| `fotos/berco.png` | 16:10 horizontal | Tela do método (as 3 transições) | `A 10-month-old baby sleeping peacefully on his back in a white wooden crib with only a fitted sheet, soft lavender night light, calm nursery, seen from above the crib rail.` |
 
 ## 5. Capas dos e-books (`capas/`)
 
@@ -109,10 +130,10 @@ Proporção **1:1**, mesmo BRAND STYLE, capa chapada.
 
 ## 7. Entrega
 
-1. Confira se a pasta tem os **19 arquivos**, com os nomes exatos:
-   - especialista: 4;
-   - idade: 6;
-   - fotos: 1;
+1. Confira se a pasta tem os **20 arquivos**, com os nomes exatos:
+   - especialista: 5;
+   - idade: 4;
+   - fotos: 3;
    - capas: 4 (+ as versões `-sem-texto`, se houver);
    - bumps: 4.
 2. Compartilhe a pasta `Noites de Sossego - Imagens` como "Qualquer pessoa com o link pode ver".
@@ -126,10 +147,13 @@ Converter para WebP (até 200 KB cada) e colocar em `public/img/` mantendo as su
 
 | Imagem | Campo |
 |---|---|
-| `especialista/helena-retrato` | `especialista.foto` |
-| `especialista/helena-familia` | `especialista.fotoFamilia` |
+| `especialista/bruna-retrato` | `especialista.foto` |
+| `especialista/bruna-destaque` | `especialista.fotoDestaque` |
+| `especialista/bruna-familia` | `especialista.fotoFamilia` |
 | `idade/*` | `imagens.idade.<chave>` |
-| `fotos/madrugada` | `imagens.noite` |
+| `fotos/madrugada`, `descanso`, `berco` | `imagens.noite`, `imagens.descanso`, `imagens.berco` |
 | `capas/*` | `capas.<chave>` |
+| Prints das telas do protocolo (9:16) | `telas` (carrossel "Por dentro do plano") |
+| Prints de depoimentos | `depoimentosPrints` (carrossel automático) |
 
-`helena-berco`, `helena-notebook` e `bumps/*` servem para anúncios e para o checkout da Kiwify.
+`bruna-berco`, `bruna-notebook` e `bumps/*` servem para anúncios e para o checkout da Kiwify.

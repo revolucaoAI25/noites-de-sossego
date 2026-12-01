@@ -37,24 +37,9 @@ export function CeuNoturno({ className = '' }: { className?: string }) {
   );
 }
 
-/** Lua crescente com bebê dormindo (desenho da marca, em SVG). */
+/** Símbolo da marca (lua crescente com bebê), a partir do arquivo oficial da logo. */
 export function LuaBebe({ className = '' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 120 120" className={className} aria-hidden>
-      <defs>
-        <linearGradient id="lb" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#C9C4EC" />
-          <stop offset="1" stopColor="#8E86C8" />
-        </linearGradient>
-      </defs>
-      <path d="M78 8a52 52 0 1 0 34 82A44 44 0 0 1 78 8Z" fill="url(#lb)" />
-      <path d="M44 74c0-12 9-21 20-21 9 0 16 5 19 13 2 6-1 12-7 14-6 3-14 3-20 1-8-2-12-4-12-7Z" fill="#FAF6EF" stroke="#343B60" strokeWidth="3" strokeLinejoin="round" />
-      <path d="M55 70c2 2 4 2 6 0M67 70c2 2 4 2 6 0" stroke="#343B60" strokeWidth="2.6" strokeLinecap="round" fill="none" />
-      <path d="M62 54c-2-5 3-8 6-5" stroke="#343B60" strokeWidth="2.6" strokeLinecap="round" fill="none" />
-      <path d="M92 18c.4 4 3.6 7.2 7.6 7.6-4 .4-7.2 3.6-7.6 7.6-.4-4-3.6-7.2-7.6-7.6 4-.4 7.2-3.6 7.6-7.6Z" fill="#8E86C8" />
-      <path d="M104 40c.3 2.6 2.3 4.6 4.9 4.9-2.6.3-4.6 2.3-4.9 4.9-.3-2.6-2.3-4.6-4.9-4.9 2.6-.3 4.6-2.3 4.9-4.9Z" fill="#B8B9DB" />
-    </svg>
-  );
+  return <Image src="/img/logo-simbolo.png" alt="" width={160} height={160} className={`object-contain ${className}`} aria-hidden />;
 }
 
 /** Ícones de linha dos perfis de sono. */

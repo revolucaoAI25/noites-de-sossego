@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { ArrowLeft, ArrowRight, Bath, BedDouble, Check, Heart, Lock, Moon, Star, Tv, UtensilsCrossed } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Bath, BedDouble, Check, ClipboardCheck, Fingerprint, Heart, Lock, Moon, Search, Star, Tv, UtensilsCrossed } from 'lucide-react';
 import { IDADES, P, PASSOS, perfilDe, PERFIS, type Op, type Passo, type Respostas } from '@/lib/quiz';
 import { especialista, imagens, prova } from '@/config/oferta';
 import { track, trackCustom } from '@/lib/tracking';
@@ -139,49 +139,88 @@ function Botao({ children, onClick, disabled, className = '' }: { children: Reac
 /* ============================== PERGUNTAS ============================== */
 
 function Idade({ valor, escolher }: { valor?: string; escolher: (v: string) => void }) {
-  const fundos = ['from-lavanda-claro to-lavanda', 'from-salvia-claro to-salvia', 'from-[#EFE6F7] to-lavanda', 'from-ambar-claro to-[#F3D39B]', 'from-salvia-bg to-salvia', 'from-lavanda-bg to-lavanda-claro'];
+  const fundos = ['from-lavanda-claro to-lavanda', 'from-salvia-claro to-salvia', 'from-[#EFE6F7] to-lavanda-forte/60', 'from-ambar-claro to-[#F3D39B]'];
+  const nPerguntas = PASSOS.filter((x) => x.startsWith('q:')).length;
   return (
-    <div className="wrap pb-10 pt-4">
-      <h1 className="text-center font-display text-[27px] font-black leading-[1.12] tracking-[-.015em] text-noturno sm:text-[30px]">
-        Seu bebê pode <span className="grifo">dormir a noite toda</span> no próprio berço em 7 noites
-      </h1>
-      <p className="mx-auto mt-3 max-w-[400px] text-center text-[15.5px] leading-snug text-noturno/75">
-        Sem deixá-lo chorando sozinho e sem parar de amamentar. Faça o teste e descubra <b className="text-noturno">o que está impedindo o sono dele</b> e o plano exato para a sua fase.
-      </p>
-      <p className="mt-6 text-center font-display text-[17px] font-extrabold text-noturno">Qual é a idade do seu filho?</p>
-      <div className="mt-3 grid grid-cols-2 gap-3">
-        {IDADES.map((o, k) => {
-          const img = imagens.idade[o.v];
-          const sel = valor === o.v;
-          return (
-            <button
-              key={o.v}
-              type="button"
-              onClick={() => escolher(o.v)}
-              className={`group relative overflow-hidden rounded-[20px] text-left shadow-cartao ring-2 transition active:scale-[.98] ${sel ? 'ring-sereno' : 'ring-transparent hover:ring-lavanda'}`}
-            >
-              <div className={`relative aspect-[5/4] bg-gradient-to-br ${fundos[k]}`}>
-                {img ? (
-                  <Image src={img} alt="" fill sizes="240px" className="object-cover" />
-                ) : (
-                  <>
-                    <Estrela className="absolute right-4 top-3.5 h-3 w-3 opacity-80" cor="#FFFFFF" />
-                    <Estrela className="absolute left-5 top-8 h-2 w-2 opacity-60" cor="#FFFFFF" />
-                    <span className="absolute inset-0 grid place-items-center font-display text-[30px] font-black tracking-[-.02em] text-white/95 drop-shadow-[0_2px_10px_rgba(52,59,96,.18)] transition duration-300 group-hover:scale-105">{o.n}</span>
-                  </>
-                )}
-              </div>
-              <div className="flex items-center justify-between gap-2 bg-white px-3.5 py-3">
-                <span className="font-display text-[15.5px] font-extrabold text-noturno">{o.t}</span>
-                <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 ${sel ? 'border-sereno bg-sereno text-white' : 'border-noturno/25'}`}>{sel && <Check size={12} strokeWidth={3.5} />}</span>
-              </div>
-            </button>
-          );
-        })}
-      </div>
-      <p className="mt-5 flex items-center justify-center gap-1.5 text-center text-[13px] text-noturno/55">
-        <Lock size={13} /> Teste gratuito e anônimo · leva cerca de 2 minutos
-      </p>
+    <div className="pb-10">
+      <section className="relative overflow-hidden bg-gradient-to-b from-lavanda-bg to-creme pb-5 pt-3">
+        <Estrela className="absolute left-[8%] top-6 h-3 w-3 animate-cintila" cor="#B8B9DB" />
+        <Estrela className="absolute right-[10%] top-14 h-2.5 w-2.5 animate-cintila [animation-delay:1s]" cor="#B8B9DB" />
+        <div className="wrap relative text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-noturno px-3.5 py-1.5 font-display text-[11.5px] font-extrabold uppercase tracking-[.14em] text-white shadow-suave">
+            <ClipboardCheck size={14} className="text-lavanda" /> Teste do Sono Infantil
+          </span>
+          <h1 className="mt-4 font-display text-[29px] font-black leading-[1.08] tracking-[-.02em] text-noturno sm:text-[33px]">
+            Descubra por que seu bebê <span className="grifo">não dorme a noite toda</span>
+          </h1>
+          <p className="mx-auto mt-3 max-w-[420px] text-[16px] leading-snug text-noturno/75">
+            {nPerguntas} perguntas rápidas. No final, você recebe o seu <b className="text-noturno">diagnóstico do sono</b> com o plano de 7 noites indicado para vocês.
+          </p>
+          <ul className="mx-auto mt-5 grid max-w-[420px] grid-cols-3 gap-2">
+            {[
+              { I: Fingerprint, t: 'O perfil de sono dele' },
+              { I: Search, t: 'O que causa os despertares' },
+              { I: Moon, t: 'Seu plano de 7 noites' },
+            ].map(({ I, t }) => (
+              <li key={t} className="flex flex-col items-center gap-1 rounded-2xl bg-white/80 px-1.5 py-2.5 shadow-cartao ring-1 ring-noturno/[.05]">
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-lavanda-bg text-lavanda-forte">
+                  <I size={16} strokeWidth={1.8} />
+                </span>
+                <span className="text-[11.5px] font-semibold leading-tight text-noturno/80">{t}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="wrap">
+        <p className="text-center font-display text-[18px] font-extrabold text-noturno">
+          <span className="text-lavanda-forte">Para começar:</span> qual é a idade do seu filho?
+        </p>
+        <div className="mt-3 grid grid-cols-2 gap-3">
+          {IDADES.map((o, k) => {
+            const img = imagens.idade[o.v];
+            const sel = valor === o.v;
+            return (
+              <button
+                key={o.v}
+                type="button"
+                onClick={() => escolher(o.v)}
+                className={`group relative overflow-hidden rounded-[20px] text-left shadow-cartao ring-2 transition active:scale-[.98] ${sel ? 'ring-sereno' : 'ring-transparent hover:ring-lavanda'}`}
+              >
+                <div className={`relative aspect-[4/3] bg-gradient-to-br ${fundos[k]}`}>
+                  {img ? (
+                    <Image src={img} alt="" fill sizes="(max-width: 520px) 50vw, 240px" className="object-cover transition duration-500 group-hover:scale-105" priority={k < 2} />
+                  ) : (
+                    <>
+                      <Estrela className="absolute right-4 top-3.5 h-3 w-3 opacity-80" cor="#FFFFFF" />
+                      <Estrela className="absolute left-5 top-8 h-2 w-2 opacity-60" cor="#FFFFFF" />
+                      <span className="absolute inset-0 grid place-items-center font-display text-[30px] font-black tracking-[-.02em] text-white/95 drop-shadow-[0_2px_10px_rgba(52,59,96,.18)] transition duration-300 group-hover:scale-105">{o.n}</span>
+                    </>
+                  )}
+                </div>
+                <div className="flex items-center justify-between gap-2 bg-white px-3.5 py-3">
+                  <span className="font-display text-[15.5px] font-extrabold leading-tight text-noturno">{o.t}</span>
+                  <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 ${sel ? 'border-sereno bg-sereno text-white' : 'border-noturno/25'}`}>{sel && <Check size={12} strokeWidth={3.5} />}</span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+        <div className="mt-5 flex items-center justify-center gap-2 text-[13px] text-noturno/60">
+          <span className="flex text-ambar">
+            {[0, 1, 2, 3, 4].map((k) => (
+              <Star key={k} size={13} fill="currentColor" strokeWidth={0} />
+            ))}
+          </span>
+          <span>
+            <b className="text-noturno/80">{prova.maes}</b> mães já fizeram o teste
+          </span>
+        </div>
+        <p className="mt-1.5 flex items-center justify-center gap-1.5 text-center text-[12.5px] text-noturno/50">
+          <Lock size={12} /> Gratuito e anônimo · cerca de 2 minutos
+        </p>
+      </section>
     </div>
   );
 }
@@ -242,39 +281,54 @@ function Avatar({ tamanho = 64 }: { tamanho?: number }) {
     <Image src={especialista.foto} alt={especialista.nome} width={tamanho} height={tamanho} className="rounded-full object-cover ring-4 ring-white" style={{ width: tamanho, height: tamanho }} />
   ) : (
     <span className="grid place-items-center rounded-full bg-gradient-to-br from-lavanda to-lavanda-forte font-display font-black text-white ring-4 ring-white" style={{ width: tamanho, height: tamanho, fontSize: tamanho * 0.36 }}>
-      HP
+      {especialista.nome.split(' ').map((p) => p[0]).join('')}
     </span>
   );
 }
 
 function TelaProva({ seguir }: { seguir: () => void }) {
   return (
-    <div className="wrap pb-10 pt-6 text-center">
-      <p className="font-display text-[44px] font-black leading-none tracking-[-.03em] text-noturno">+{prova.maes}</p>
-      <p className="mt-2 font-display text-[19px] font-extrabold leading-snug text-noturno">mães já aplicaram o Protocolo Berço em 7 Noites</p>
-      <div className="mt-2 flex items-center justify-center gap-1 text-ambar">
-        {[0, 1, 2, 3, 4].map((k) => (
-          <Star key={k} size={17} fill="currentColor" strokeWidth={0} />
-        ))}
-        <span className="ml-1 text-[13.5px] font-semibold text-noturno/70">
-          {prova.nota} · {prova.avaliacoes} avaliações
-        </span>
-      </div>
-      <div className="relative mt-6 overflow-hidden rounded-[26px] bg-noturno px-5 pb-6 pt-7 text-left text-white">
-        <CeuNoturno />
-        <div className="relative flex items-center gap-3.5">
-          <Avatar tamanho={64} />
-          <div>
-            <p className="font-display text-[18px] font-extrabold leading-tight">{especialista.nome}</p>
-            <p className="text-[13px] text-lavanda">{especialista.papel}</p>
+    <div className="wrap pb-10 pt-5">
+      <p className="text-center font-display text-[15px] font-extrabold text-noturno/70">Você está em boas mãos</p>
+      <div className="relative mt-3 overflow-hidden rounded-[26px] bg-noturno text-white shadow-suave">
+        <div className="relative aspect-[4/3]">
+          {especialista.fotoDestaque || especialista.foto ? (
+            <Image src={especialista.fotoDestaque || especialista.foto} alt={especialista.nome} fill sizes="520px" className="object-cover object-[50%_25%]" priority />
+          ) : (
+            <>
+              <CeuNoturno />
+              <LuaBebe className="absolute left-1/2 top-[38%] h-24 w-24 -translate-x-1/2 -translate-y-1/2 animate-flutua" />
+            </>
+          )}
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-noturno via-noturno/70 to-transparent px-5 pb-4 pt-16">
+            <p className="font-display text-[22px] font-black leading-tight">{especialista.nome}</p>
+            <p className="text-[13.5px] font-semibold text-lavanda">{especialista.papel}</p>
           </div>
         </div>
-        <p className="relative mt-4 text-[15.5px] leading-relaxed text-white/90">
-          “Minha filha só dormia no colo, por 14 meses. Quando entendi que o problema era a <b className="text-white">ordem das mudanças</b>, ela passou a aceitar o berço em uma semana. Esse plano é o caminho que eu queria ter tido naquelas madrugadas.”
-        </p>
+        <div className="relative px-5 pb-6 pt-4">
+          <p className="text-[15.5px] leading-relaxed text-white/90">
+            “Minha filha <b className="text-white">só dormia no colo, por 14 meses</b>. Quando entendi que o problema era a <b className="text-white">ordem das mudanças</b>, ela aceitou o berço em uma semana. É esse caminho que você vai receber no final do teste.”
+          </p>
+          <div className="mt-4 grid grid-cols-3 gap-2 border-t border-white/10 pt-4 text-center">
+            {especialista.credenciais.map((c) => (
+              <div key={c.n}>
+                <p className="font-display text-[18px] font-black leading-none text-lavanda">{c.n}</p>
+                <p className="mt-1 text-[11px] leading-tight text-white/65">{c.t}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
-      <Botao onClick={seguir} className="mt-7">
-        Continuar
+      <div className="mt-4 flex items-center justify-center gap-1.5 text-ambar">
+        {[0, 1, 2, 3, 4].map((k) => (
+          <Star key={k} size={16} fill="currentColor" strokeWidth={0} />
+        ))}
+        <span className="ml-1 text-[13.5px] font-semibold text-noturno/70">
+          {prova.nota} · {prova.avaliacoes} avaliações de mães
+        </span>
+      </div>
+      <Botao onClick={seguir} className="mt-6">
+        Continuar meu teste
       </Botao>
     </div>
   );
@@ -285,7 +339,8 @@ function TelaLimite({ seguir }: { seguir: () => void }) {
     <div className="wrap pb-10 pt-5">
       <div className="relative overflow-hidden rounded-[26px] bg-gradient-to-b from-noturno-escuro to-noturno px-6 pb-7 pt-8 text-center text-white">
         <CeuNoturno />
-        {imagens.noite ? <Image src={imagens.noite} alt="" fill sizes="520px" className="object-cover opacity-40" /> : null}
+        {imagens.noite ? <Image src={imagens.noite} alt="" fill sizes="520px" className="object-cover opacity-50" /> : null}
+        {imagens.noite ? <div className="absolute inset-0 bg-gradient-to-t from-noturno-escuro via-noturno-escuro/60 to-noturno-escuro/20" /> : null}
         <p className="relative font-display text-[52px] font-black tabular-nums tracking-[-.03em] text-lavanda">03:17</p>
         <p className="relative mt-1 text-[13px] uppercase tracking-[.2em] text-white/60">mais uma madrugada acordada</p>
         <p className="relative mt-6 font-display text-[24px] font-black leading-[1.18]">“Não durmo direito há meses. Estou no limite.”</p>
@@ -311,6 +366,11 @@ function TelaImagine({ seguir }: { seguir: () => void }) {
   ];
   return (
     <div className="wrap pb-10 pt-5">
+      {imagens.descanso && (
+        <div className="relative mb-5 aspect-[16/10] overflow-hidden rounded-[24px] shadow-suave">
+          <Image src={imagens.descanso} alt="" fill sizes="520px" className="object-cover" />
+        </div>
+      )}
       <h2 className="titulo text-center">Quando foi a última vez que você dormiu sem olhar o relógio?</h2>
       <p className="texto mt-3 text-center">Agora imagine uma noite assim:</p>
       <div className="relative mt-5 space-y-2.5 before:absolute before:bottom-4 before:left-[27px] before:top-4 before:w-[2px] before:bg-lavanda">
@@ -385,6 +445,11 @@ function TelaTransicoes({ seguir }: { seguir: () => void }) {
   ];
   return (
     <div className="wrap pb-10 pt-5">
+      {imagens.berco && (
+        <div className="relative mb-5 aspect-[16/10] overflow-hidden rounded-[24px] shadow-suave">
+          <Image src={imagens.berco} alt="" fill sizes="520px" className="object-cover" />
+        </div>
+      )}
       <p className="rotulo text-center text-sereno">A boa notícia</p>
       <h2 className="titulo mt-2 text-center">Dá para quebrar esse ciclo em 7 noites, sem choro sozinho</h2>
       <p className="texto mt-3 text-center">

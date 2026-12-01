@@ -7,135 +7,121 @@ export type Op = { v: string; t: string; /** ícone (lucide) */ i?: string; /** 
 export type Pergunta = { id: string; titulo: string; sub?: string; ops: Op[]; multi?: boolean; cta?: string };
 
 export const IDADES: Op[] = [
-  { v: 'ate3m', t: 'Até 3 meses', n: '0–3m' },
-  { v: 'm4a5', t: '4 a 5 meses', n: '4–5m' },
+  { v: 'm0a5', t: 'Até 5 meses', n: '0–5m' },
   { v: 'm6a12', t: '6 a 12 meses', n: '6–12m' },
   { v: 'a1a2', t: '1 a 2 anos', n: '1–2a' },
-  { v: 'a2a3', t: '2 a 3 anos', n: '2–3a' },
-  { v: 'mais3', t: 'Mais de 3 anos', n: '3a+' },
+  { v: 'a2mais', t: '2 anos ou mais', n: '2a+' },
 ];
 
+/** Máximo de 5 opções por pergunta, com texto curto. */
 export const P: Record<string, Pergunta> = {
   noites: {
-    id: 'noites', titulo: 'Como estão as noites na sua casa hoje?', sub: 'Escolha a que mais parece com a sua realidade.',
+    id: 'noites', titulo: 'Qual frase mais parece com as noites na sua casa?',
     ops: [
-      { v: 'colo', t: 'Ele só consegue dormir no colo', i: 'HandHeart' },
-      { v: 'acorda', t: 'Acorda várias vezes durante a madrugada', i: 'MoonStar' },
-      { v: 'demora', t: 'Demoro muito para conseguir fazê-lo dormir', i: 'Hourglass' },
-      { v: 'mama', t: 'Ele só consegue dormir mamando', i: 'Milk' },
-      { v: 'berco', t: 'Ele não aceita o próprio berço', i: 'BedSingle' },
-      { v: 'caos', t: 'Cada noite é uma surpresa, não temos rotina', i: 'Shuffle' },
+      { v: 'colo', t: 'Só dorme no colo', i: 'HandHeart' },
+      { v: 'mama', t: 'Só dorme mamando', i: 'Milk' },
+      { v: 'acorda', t: 'Acorda muitas vezes à noite', i: 'MoonStar' },
+      { v: 'demora', t: 'Demora muito para pegar no sono', i: 'Hourglass' },
+      { v: 'berco', t: 'Não aceita o berço', i: 'BedSingle' },
     ],
   },
   adormece: {
-    id: 'adormece', titulo: 'Como seu filho costuma pegar no sono?',
+    id: 'adormece', titulo: 'Como ele costuma pegar no sono?',
     ops: [
-      { v: 'mama', t: 'Mamando no peito ou na mamadeira', i: 'Milk' },
+      { v: 'mama', t: 'Mamando (peito ou mamadeira)', i: 'Milk' },
       { v: 'colo', t: 'No colo ou sendo embalado', i: 'HandHeart' },
-      { v: 'lado', t: 'Comigo deitada ao lado', i: 'BedDouble' },
-      { v: 'quarto', t: 'Precisa que eu fique no quarto', i: 'DoorOpen' },
-      { v: 'sozinho', t: 'Dorme sozinho, mas acorda várias vezes', i: 'Repeat' },
-      { v: 'varia', t: 'Varia muito de uma noite para outra', i: 'Shuffle' },
+      { v: 'lado', t: 'Comigo ao lado ou no quarto', i: 'BedDouble' },
+      { v: 'sozinho', t: 'Sozinho, mas acorda depois', i: 'Repeat' },
+      { v: 'varia', t: 'Cada noite de um jeito', i: 'Shuffle' },
     ],
   },
   despertares: {
-    id: 'despertares', titulo: 'Quantas vezes ele costuma acordar durante a madrugada?',
+    id: 'despertares', titulo: 'Quantas vezes ele acorda de madrugada?',
     ops: [
-      { v: '0', t: 'Nenhuma ou só uma vez', n: '0–1' },
-      { v: '2', t: 'De 2 a 3 vezes', n: '2–3' },
-      { v: '4', t: 'De 4 a 5 vezes', n: '4–5' },
+      { v: '0', t: 'Nenhuma ou 1 vez', n: '0–1' },
+      { v: '2', t: '2 a 3 vezes', n: '2–3' },
+      { v: '4', t: '4 a 5 vezes', n: '4–5' },
       { v: '6', t: '6 vezes ou mais', n: '6+' },
-      { v: 'perdi', t: 'Perdi a conta. Parece que acordo a noite inteira', n: '∞' },
+      { v: 'perdi', t: 'Já perdi a conta', n: '∞' },
     ],
   },
   tempo: {
-    id: 'tempo', titulo: 'Quanto tempo você leva, em média, para fazê-lo dormir?',
+    id: 'tempo', titulo: 'Quanto tempo você leva para fazê-lo dormir?',
     ops: [
       { v: '15', t: 'Menos de 15 minutos', i: 'Clock2' },
-      { v: '30', t: 'Entre 15 e 30 minutos', i: 'Clock4' },
-      { v: '60', t: 'Entre 30 minutos e 1 hora', i: 'Clock6' },
+      { v: '30', t: '15 a 30 minutos', i: 'Clock4' },
+      { v: '60', t: '30 minutos a 1 hora', i: 'Clock6' },
       { v: '90', t: 'Mais de 1 hora', i: 'Clock10' },
-      { v: 'nunca', t: 'Nunca sei quanto tempo vai levar', i: 'CircleHelp' },
     ],
   },
   berco: {
-    id: 'berco', titulo: 'O que acontece quando você tenta colocá-lo no berço?',
+    id: 'berco', titulo: 'E quando você tenta colocá-lo no berço?',
     ops: [
-      { v: 'encosta', t: 'Acorda assim que encosta no colchão', i: 'Zap' },
+      { v: 'encosta', t: 'Acorda ao encostar no colchão', i: 'Zap' },
       { v: 'chora', t: 'Começa a chorar', i: 'CloudRain' },
-      { v: 'minutos', t: 'Dorme alguns minutos e acorda de novo', i: 'Repeat' },
-      { v: 'lado', t: 'Só aceita se eu ficar do lado', i: 'HeartHandshake' },
-      { v: 'aceita', t: 'Aceita, mas acorda várias vezes', i: 'MoonStar' },
-      { v: 'cama', t: 'Acabo desistindo e levando para a minha cama', i: 'BedDouble' },
+      { v: 'minutos', t: 'Dorme uns minutos e acorda', i: 'Repeat' },
+      { v: 'lado', t: 'Só fica se eu ficar do lado', i: 'HeartHandshake' },
+      { v: 'cama', t: 'Acaba indo para a minha cama', i: 'BedDouble' },
     ],
   },
   duracao: {
-    id: 'duracao', titulo: 'Há quanto tempo vocês enfrentam essa dificuldade?',
+    id: 'duracao', titulo: 'Há quanto tempo as noites estão assim?',
     ops: [
-      { v: '0', t: 'Há algumas semanas', i: 'Calendar' },
-      { v: '2', t: 'Entre 1 e 3 meses', i: 'CalendarDays' },
-      { v: '4', t: 'Entre 3 e 6 meses', i: 'CalendarRange' },
-      { v: '9', t: 'Entre 6 meses e 1 ano', i: 'CalendarClock' },
+      { v: '0', t: 'Algumas semanas', i: 'Calendar' },
+      { v: '2', t: '1 a 3 meses', i: 'CalendarDays' },
+      { v: '4', t: '3 a 6 meses', i: 'CalendarRange' },
+      { v: '9', t: 'Mais de 6 meses', i: 'CalendarClock' },
       { v: 'nasc', t: 'Desde que ele nasceu', i: 'Baby' },
     ],
   },
   impactos: {
-    id: 'impactos', titulo: 'O que a falta de sono tem feito com você?', sub: 'Marque tudo o que você sente. Ninguém vai ver suas respostas.', multi: true,
+    id: 'impactos', titulo: 'O que a falta de sono tem feito com você?', sub: 'Marque tudo o que sente. Ninguém vai ver.', multi: true,
     ops: [
-      { v: 'cansada', t: 'Estou sempre cansada, até durante o dia', i: 'BatteryLow' },
-      { v: 'paciencia', t: 'Tenho menos paciência do que gostaria', i: 'Flame' },
-      { v: 'tempo', t: 'Não tenho mais tempo para mim', i: 'Hourglass' },
-      { v: 'relacao', t: 'Meu relacionamento tem sido afetado', i: 'HeartCrack' },
-      { v: 'foco', t: 'Tenho dificuldade para me concentrar', i: 'CloudFog' },
-      { v: 'culpa', t: 'Me sinto culpada por estar irritada', i: 'CloudRain' },
-      { v: 'sobrecarga', t: 'Estou emocionalmente sobrecarregada', i: 'Weight' },
-      { v: 'saudade', t: 'Sinto saudade de simplesmente dormir', i: 'BedDouble' },
+      { v: 'cansada', t: 'Cansaço o dia inteiro', i: 'BatteryLow' },
+      { v: 'paciencia', t: 'Menos paciência', i: 'Flame' },
+      { v: 'tempo', t: 'Zero tempo para mim', i: 'Hourglass' },
+      { v: 'relacao', t: 'Relacionamento abalado', i: 'HeartCrack' },
+      { v: 'culpa', t: 'Culpa e sobrecarga', i: 'Weight' },
     ],
   },
   sonecas: {
-    id: 'sonecas', titulo: 'E as sonecas durante o dia, como são?',
+    id: 'sonecas', titulo: 'E as sonecas durante o dia?',
     ops: [
-      { v: 'bem', t: 'Dorme bem durante o dia', i: 'Sun' },
-      { v: 'curtas', t: 'Sonecas muito curtas, de 20 a 30 minutos', i: 'Timer' },
-      { v: 'colo', t: 'Só faz soneca no colo', i: 'HandHeart' },
-      { v: 'resiste', t: 'Resiste muito para dormir de dia', i: 'Hand' },
-      { v: 'varia', t: 'Cada dia acontece de um jeito', i: 'Shuffle' },
-      { v: 'nao', t: 'Já não faz sonecas', i: 'CircleSlash' },
+      { v: 'bem', t: 'Dorme bem de dia', i: 'Sun' },
+      { v: 'curtas', t: 'Curtas, de 20 a 30 minutos', i: 'Timer' },
+      { v: 'colo', t: 'Só no colo', i: 'HandHeart' },
+      { v: 'resiste', t: 'Resiste muito para dormir', i: 'Hand' },
+      { v: 'varia', t: 'Cada dia de um jeito', i: 'Shuffle' },
     ],
   },
   tentou: {
-    id: 'tentou', titulo: 'O que você já tentou para melhorar o sono dele?', sub: 'Pode marcar mais de uma.', multi: true,
+    id: 'tentou', titulo: 'O que você já tentou?', sub: 'Pode marcar mais de uma.', multi: true,
     ops: [
-      { v: 'horarios', t: 'Mudar os horários de dormir', i: 'AlarmClock' },
-      { v: 'janelas', t: 'Controlar as janelas de sono', i: 'CalendarClock' },
+      { v: 'horarios', t: 'Mudar os horários', i: 'AlarmClock' },
       { v: 'ruido', t: 'Música ou ruído branco', i: 'Music' },
-      { v: 'internet', t: 'Dicas da internet e das redes', i: 'Smartphone' },
-      { v: 'ritual', t: 'Criar uma rotina noturna', i: 'Bath' },
-      { v: 'sozinho', t: 'Tentar fazê-lo dormir sozinho', i: 'DoorClosed' },
-      { v: 'cursos', t: 'Cursos ou outros materiais', i: 'BookOpen' },
-      { v: 'tudo', t: 'Já tentei tanta coisa que não sei mais o que fazer', i: 'CircleHelp' },
+      { v: 'internet', t: 'Dicas da internet', i: 'Smartphone' },
+      { v: 'ritual', t: 'Rotina antes de dormir', i: 'Bath' },
+      { v: 'tudo', t: 'Já tentei de tudo', i: 'CircleHelp' },
     ],
   },
   medo: {
-    id: 'medo', titulo: 'Qual é a sua maior preocupação ao mudar o sono dele?',
+    id: 'medo', titulo: 'Qual é o seu maior medo ao mudar o sono dele?',
     ops: [
       { v: 'choro', t: 'Que ele chore muito', i: 'CloudRain' },
-      { v: 'abandono', t: 'Que ele se sinta abandonado', i: 'HeartHandshake' },
+      { v: 'abandono', t: 'Que se sinta abandonado', i: 'HeartHandshake' },
       { v: 'amamentar', t: 'Ter que parar de amamentar', i: 'Milk' },
-      { v: 'funcionar', t: 'Não funcionar com o meu filho', i: 'CircleHelp' },
-      { v: 'dificil', t: 'Ser um processo muito difícil', i: 'Mountain' },
-      { v: 'frustrar', t: 'Me frustrar de novo depois de tanto tentar', i: 'RotateCcw' },
+      { v: 'funcionar', t: 'Não funcionar com ele', i: 'CircleHelp' },
+      { v: 'frustrar', t: 'Me frustrar de novo', i: 'RotateCcw' },
     ],
   },
   desejo: {
-    id: 'desejo', titulo: 'Se você pudesse mudar uma coisa a partir desta semana, qual seria?', cta: 'Ver meu resultado',
+    id: 'desejo', titulo: 'O que mais faria diferença para você agora?', cta: 'Ver meu diagnóstico',
     ops: [
-      { v: 'noite', t: 'Conseguir dormir a noite inteira', i: 'Moon' },
-      { v: 'berco', t: 'Colocar no berço sem que ele acorde', i: 'BedSingle' },
-      { v: 'rapido', t: 'Não passar horas tentando fazê-lo dormir', i: 'Timer' },
-      { v: 'livre', t: 'Ter algumas horas livres depois que ele dorme', i: 'Coffee' },
-      { v: 'energia', t: 'Acordar com mais disposição e energia', i: 'Sunrise' },
-      { v: 'familia', t: 'Uma rotina mais tranquila para a família toda', i: 'House' },
+      { v: 'noite', t: 'Dormir a noite inteira', i: 'Moon' },
+      { v: 'berco', t: 'Berço sem ele acordar', i: 'BedSingle' },
+      { v: 'rapido', t: 'Fazê-lo dormir rápido', i: 'Timer' },
+      { v: 'livre', t: 'Ter horas livres à noite', i: 'Coffee' },
+      { v: 'energia', t: 'Acordar com energia', i: 'Sunrise' },
     ],
   },
 };
@@ -156,34 +142,34 @@ export type Respostas = Partial<Record<string, string | string[]>>;
 
 export type Perfil = 'colo' | 'mama' | 'presenca' | 'fragmentado';
 
-export const PERFIS: Record<Perfil, { nome: string; curto: string; problema: string; caminho: string; primeira: string; muleta: string; foco: string }> = {
+export const PERFIS: Record<Perfil, { nome: string; curto: string; problema: string; caminho: string; primeira: string; muleta: string; dep: string; foco: string }> = {
   colo: {
     nome: 'Sono Dependente de Colo', curto: 'dependência de colo',
     problema: 'ele aprendeu a adormecer no colo e no embalo, e precisa dessa mesma condição toda vez que desperta',
     caminho: 'preparar o ambiente, introduzir novas formas de conforto e construir familiaridade com o berço, aos poucos',
     primeira: 'Preparar a rotina e introduzir novas formas de conforto fora do colo',
-    muleta: 'o colo e o embalo', foco: 'a transição do colo para o berço',
+    muleta: 'o colo e o embalo', dep: 'Dependência do colo e do embalo', foco: 'a transição do colo para o berço',
   },
   mama: {
     nome: 'Sono Associado à Alimentação', curto: 'associação com a mamada',
     problema: 'o peito ou a mamadeira viraram o principal sinal de sono, e ele procura a mamada para voltar a dormir',
     caminho: 'criar novos sinais de sono e separar aos poucos a mamada do adormecer, sem precisar desmamar',
     primeira: 'Mudar a ordem da rotina para que a mamada deixe de ser o último passo antes de dormir',
-    muleta: 'a mamada', foco: 'novos sinais de sono, preservando a amamentação',
+    muleta: 'a mamada', dep: 'Dependência da mamada para dormir', foco: 'novos sinais de sono, preservando a amamentação',
   },
   presenca: {
     nome: 'Sono Dependente de Presença', curto: 'dependência de presença',
     problema: 'ele só se sente seguro para adormecer com você deitada ao lado ou dentro do quarto',
     caminho: 'construir autonomia de forma progressiva, mantendo o acolhimento em cada etapa',
     primeira: 'Criar um ritual previsível e reduzir sua participação de forma gradual',
-    muleta: 'a sua presença', foco: 'autonomia gradual, sem abandono',
+    muleta: 'a sua presença', dep: 'Dependência da sua presença', foco: 'autonomia gradual, sem abandono',
   },
   fragmentado: {
     nome: 'Sono Fragmentado', curto: 'sono fragmentado',
     problema: 'ele até adormece, mas não consegue emendar os ciclos de sono e desperta várias vezes na madrugada',
     caminho: 'ajustar a rotina, o ambiente e as associações que fazem os despertares se repetirem',
     primeira: 'Mapear os despertares e ajustar a rotina do dia que interfere na noite',
-    muleta: 'ajuda a cada despertar', foco: 'organizar as madrugadas',
+    muleta: 'ajuda a cada despertar', dep: 'Precisa de ajuda a cada despertar', foco: 'organizar as madrugadas',
   },
 };
 
@@ -195,7 +181,7 @@ export function perfilDe(r: Respostas): Perfil {
   const n = um(r, 'noites');
   if (a === 'mama' || (a === 'varia' && n === 'mama')) return 'mama';
   if (a === 'colo' || (a === 'varia' && n === 'colo')) return 'colo';
-  if (a === 'lado' || a === 'quarto') return 'presenca';
+  if (a === 'lado') return 'presenca';
   if (a === 'sozinho') return 'fragmentado';
   if (n === 'mama') return 'mama';
   if (n === 'colo' || n === 'berco') return 'colo';
@@ -208,13 +194,13 @@ export function despertaresNoite(r: Respostas) {
 }
 /** Minutos para fazer dormir. */
 export function minutosNinar(r: Respostas) {
-  return ({ '15': 12, '30': 25, '60': 45, '90': 75, nunca: 50 } as Record<string, number>)[um(r, 'tempo')] ?? 30;
+  return ({ '15': 12, '30': 25, '60': 45, '90': 75 } as Record<string, number>)[um(r, 'tempo')] ?? 30;
 }
 /** Meses de dificuldade (usa a idade quando é "desde que nasceu"). */
 export function mesesDificuldade(r: Respostas) {
   const d = um(r, 'duracao');
-  if (d === 'nasc') return ({ ate3m: 2, m4a5: 4.5, m6a12: 9, a1a2: 18, a2a3: 30, mais3: 40 } as Record<string, number>)[um(r, 'idade')] ?? 8;
-  return ({ '0': 0.75, '2': 2, '4': 4.5, '9': 9 } as Record<string, number>)[d] ?? 3;
+  if (d === 'nasc') return ({ m0a5: 3, m6a12: 9, a1a2: 18, a2mais: 30 } as Record<string, number>)[um(r, 'idade')] ?? 8;
+  return ({ '0': 0.75, '2': 2, '4': 4.5, '9': 10 } as Record<string, number>)[d] ?? 3;
 }
 
 /**
@@ -223,10 +209,10 @@ export function mesesDificuldade(r: Respostas) {
  */
 export function indice(r: Respostas) {
   const d = ({ '0': 0, '2': 1, '4': 2, '6': 3, perdi: 3 } as Record<string, number>)[um(r, 'despertares')] ?? 1;
-  const t = ({ '15': 0, '30': 1, '60': 2, '90': 3, nunca: 3 } as Record<string, number>)[um(r, 'tempo')] ?? 1;
+  const t = ({ '15': 0, '30': 1, '60': 2, '90': 3 } as Record<string, number>)[um(r, 'tempo')] ?? 1;
   const du = ({ '0': 0, '2': 1, '4': 2, '9': 3, nasc: 3 } as Record<string, number>)[um(r, 'duracao')] ?? 1;
   const n = varios(r, 'impactos').length;
-  const i = n <= 1 ? 0 : n <= 3 ? 1 : n <= 5 ? 2 : 3;
+  const i = n <= 1 ? 0 : n <= 2 ? 1 : n <= 3 ? 2 : 3;
   return d + t + du + i;
 }
 
@@ -239,8 +225,8 @@ export function diagnosticar(r: Respostas) {
   const pct = Math.round(80 + (pts / 12) * 17);
   const nivel = pts >= 5 ? 'Crítico' : 'Alto';
   const idade = um(r, 'idade');
-  const bebeNovo = idade === 'ate3m' || idade === 'm4a5';
-  const maior = idade === 'a2a3' || idade === 'mais3';
+  const bebeNovo = idade === 'm0a5';
+  const maior = idade === 'a2mais';
   const filho = maior ? 'seu filho' : 'seu bebê';
   const meses = mesesDificuldade(r);
   const noites = Math.max(7, Math.round(meses * 30));
@@ -248,48 +234,43 @@ export function diagnosticar(r: Respostas) {
   const horasNinar = Math.round((noites * minutosNinar(r)) / 60);
   const impactos = varios(r, 'impactos');
 
-  /* Pontos identificados: só o que a mãe de fato respondeu */
+  /* Causas identificadas: só o que a mãe de fato respondeu (no máximo 4, curtas) */
   const pontos: { t: string; d: string }[] = [];
+  pontos.push({ t: PERFIS[perfil].dep, d: 'É o que ele procura de novo a cada despertar.' });
   const desp = um(r, 'despertares');
-  if (desp && desp !== '0') pontos.push({ t: desp === 'perdi' ? 'Despertares incontáveis na madrugada' : `${({ '2': '2 a 3', '4': '4 a 5', '6': '6 ou mais' } as Record<string, string>)[desp]} despertares por noite`, d: 'O sono dele (e o seu) é interrompido várias vezes, toda noite.' });
+  if (desp && desp !== '0') pontos.push({ t: desp === 'perdi' ? 'Despertares incontáveis' : `${({ '2': '2 a 3', '4': '4 a 5', '6': '6 ou mais' } as Record<string, string>)[desp]} despertares por noite`, d: 'O sono de vocês dois é interrompido toda noite.' });
   const b = um(r, 'berco');
-  if (b && b !== 'aceita') pontos.push({ t: ({ encosta: 'Acorda ao encostar no berço', chora: 'Rejeita o berço com choro', minutos: 'Não sustenta o sono no berço', lado: 'Só aceita o berço com você ao lado', cama: 'Termina a noite na sua cama' } as Record<string, string>)[b] || 'Dificuldade com o berço', d: 'O berço ainda não é um lugar onde ele sabe adormecer sozinho.' });
-  pontos.push({ t: `Dependência de ${PERFIS[perfil].muleta}`, d: `É assim que ele aprendeu a pegar no sono e é isso que ele procura de novo a cada despertar.` });
+  if (b) pontos.push({ t: ({ encosta: 'Acorda ao encostar no berço', chora: 'Rejeita o berço', minutos: 'Não sustenta o sono no berço', lado: 'Só aceita o berço com você ao lado', cama: 'Termina a noite na sua cama' } as Record<string, string>)[b] || 'Dificuldade com o berço', d: 'O berço ainda não é um lugar onde ele sabe adormecer.' });
   const tp = um(r, 'tempo');
-  if (tp === '60' || tp === '90' || tp === 'nunca') pontos.push({ t: tp === 'nunca' ? 'Hora de dormir imprevisível' : tp === '90' ? 'Mais de 1 hora para adormecer' : 'Até 1 hora para adormecer', d: 'Boa parte da sua noite vai embora só tentando fazê-lo dormir.' });
-  if (um(r, 'noites') === 'caos' || um(r, 'adormece') === 'varia' || tp === 'nunca') pontos.push({ t: 'Rotina de sono imprevisível', d: 'Sem uma sequência previsível, o corpo dele não reconhece a hora de desligar.' });
+  if (tp === '60' || tp === '90') pontos.push({ t: tp === '90' ? 'Mais de 1 hora para adormecer' : 'Até 1 hora para adormecer', d: 'Boa parte da sua noite vai embora só nisso.' });
   const sn = um(r, 'sonecas');
-  if (sn === 'curtas' || sn === 'colo' || sn === 'resiste' || sn === 'varia') pontos.push({ t: sn === 'curtas' ? 'Sonecas curtas durante o dia' : sn === 'colo' ? 'Sonecas só no colo' : 'Sonecas irregulares', d: 'O sono do dia desregulado chega à noite em forma de cansaço e agitação.' });
-  if (impactos.length >= 2) pontos.push({ t: 'Sobrecarga física e emocional materna', d: `Você marcou ${impactos.length} efeitos da falta de sono na sua vida.` });
-  if (meses >= 3) pontos.push({ t: 'Dificuldade persistente há meses', d: 'Não é uma fase ruim: o padrão já se instalou na rotina da família.' });
+  if (['curtas', 'colo', 'resiste', 'varia'].includes(sn)) pontos.push({ t: sn === 'curtas' ? 'Sonecas curtas de dia' : sn === 'colo' ? 'Sonecas só no colo' : 'Sonecas irregulares', d: 'O dia desregulado chega à noite como agitação.' });
+  if (impactos.length >= 2) pontos.push({ t: 'Sobrecarga materna', d: `Você marcou ${impactos.length} efeitos da falta de sono.` });
 
-  /* Textos personalizados */
-  const dur = ({ '0': 'há algumas semanas', '2': 'há 1 a 3 meses', '4': 'há 3 a 6 meses', '9': 'há quase um ano', nasc: 'desde que ele nasceu' } as Record<string, string>)[um(r, 'duracao')] || 'há algum tempo';
-  const resumo = `Pelas suas respostas, ${filho} apresenta um padrão de ${PERFIS[perfil].curto}: ${PERFIS[perfil].problema}. Isso acontece ${dur}, e a falta de descanso já está afetando a sua rotina.`;
+  const dur = ({ '0': 'há algumas semanas', '2': 'há 1 a 3 meses', '4': 'há 3 a 6 meses', '9': 'há mais de 6 meses', nasc: 'desde que ele nasceu' } as Record<string, string>)[um(r, 'duracao')] || 'há algum tempo';
 
   const medo = um(r, 'medo');
   const respostaMedo = ({
-    choro: 'Você disse que tem medo de que ele chore muito. O protocolo trabalha com transições graduais e acolhimento: você não vai precisar deixá-lo chorando sozinho.',
-    abandono: 'Você disse que tem medo de que ele se sinta abandonado. Por isso o método reduz sua participação aos poucos, sem nunca tirar o acolhimento de uma vez.',
-    amamentar: 'Você disse que tem medo de precisar parar de amamentar. O protocolo não exige desmame nem a retirada das mamadas necessárias.',
-    funcionar: 'Você disse que tem medo de que não funcione com o seu filho. Por isso o plano tem trilhas por perfil e por idade, e você repete uma etapa sempre que ele precisar.',
-    dificil: 'Você disse que tem medo de que seja difícil. O plano é dividido em 7 noites, com um passo pequeno por noite e checklist do que fazer.',
-    frustrar: 'Você disse que tem medo de se frustrar de novo. A diferença aqui é a ordem: em vez de uma dica solta por noite, você segue uma sequência com começo, meio e fim.',
-  } as Record<string, string>)[medo] || 'O protocolo trabalha com transições graduais e acolhimento, sem precisar deixá-lo chorando sozinho.';
+    choro: { t: 'Sem deixá-lo chorando sozinho', d: 'As mudanças são graduais e você fica por perto em cada etapa.' },
+    abandono: { t: 'Sem ele se sentir abandonado', d: 'Sua participação diminui aos poucos, nunca de uma vez.' },
+    amamentar: { t: 'Sem parar de amamentar', d: 'O protocolo não exige desmame nem tirar as mamadas necessárias.' },
+    funcionar: { t: 'Feito para o perfil dele', d: 'Trilhas por perfil e por idade, e você repete a etapa quando precisar.' },
+    frustrar: { t: 'Uma sequência, não mais uma dica', d: 'Começo, meio e fim, na ordem certa, em vez de testar algo novo a cada noite.' },
+  } as Record<string, { t: string; d: string }>)[medo] || { t: 'Sem deixá-lo chorando sozinho', d: 'As mudanças são graduais e você fica por perto em cada etapa.' };
 
   const tentou = varios(r, 'tentou');
   const respostaTentou = tentou.length
-    ? `Você já tentou ${tentou.length >= 3 ? 'várias coisas' : tentou.length === 2 ? 'duas abordagens' : 'uma abordagem'} e o sono não se sustentou. Isso não é falha sua: técnica isolada, fora de ordem, não muda um padrão que já se instalou.`
-    : 'Mudar um padrão de sono não depende de uma técnica isolada, e sim da ordem em que as mudanças são feitas.';
+    ? 'Não é falha sua: técnica isolada, fora de ordem, não muda um padrão que já se instalou.'
+    : 'Mudar um padrão de sono não depende de uma técnica isolada, e sim da ordem das mudanças.';
 
   const desejo = ({
-    noite: 'dormir a noite inteira', berco: 'colocá-lo no berço sem que ele acorde', rapido: 'não passar horas tentando fazê-lo dormir',
-    livre: 'ter algumas horas livres depois que ele dorme', energia: 'acordar com mais disposição', familia: 'uma rotina mais tranquila para a família',
+    noite: 'dormir a noite inteira', berco: 'colocá-lo no berço sem que ele acorde', rapido: 'fazê-lo dormir rápido',
+    livre: 'ter horas livres à noite', energia: 'acordar com energia',
   } as Record<string, string>)[um(r, 'desejo')] || 'voltar a ter noites tranquilas';
 
   const alertaSaude = bebeNovo || perfil === 'mama'
-    ? 'O plano respeita as mamadas noturnas que ainda são necessárias para a idade dele: o objetivo é mudar a forma de adormecer, não tirar alimento. Se ele nasceu prematuro ou tem alguma condição de saúde, aplique com o aval do pediatra.'
-    : 'Se ele nasceu prematuro ou tem alguma condição de saúde, converse com o pediatra antes de mudar a rotina. O protocolo traz as adaptações para aplicar com o aval dele.';
+    ? 'Respeita as mamadas noturnas necessárias para a idade. Prematuro ou com condição de saúde? Aplique com o aval do pediatra.'
+    : 'Prematuro ou com alguma condição de saúde? Aplique com o aval do pediatra: o protocolo traz as adaptações.';
 
-  return { perfil, p: PERFIS[perfil], pts, pct, nivel, filho, maior, bebeNovo, meses, noites, despertares, horasNinar, pontos: pontos.slice(0, 6), impactos, resumo, respostaMedo, respostaTentou, desejo, alertaSaude, sonecasRuins: ['curtas', 'colo', 'resiste', 'varia'].includes(sn) };
+  return { perfil, p: PERFIS[perfil], pts, pct, nivel, filho, maior, bebeNovo, meses, noites, despertares, horasNinar, pontos: pontos.slice(0, 4), impactos, dur, respostaMedo, respostaTentou, tentouAlgo: tentou.length > 0, desejo, alertaSaude };
 }

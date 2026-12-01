@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { AlertTriangle, ArrowRight, Check, ClipboardList, Clock, HeartHandshake, Moon, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, Check, Footprints, HeartHandshake, Moon, ShieldCheck, Target } from 'lucide-react';
 import { diagnosticar, type Respostas } from '@/lib/quiz';
-import { IconePerfil, Logo } from './Marca';
+import { CeuNoturno, IconePerfil, Logo } from './Marca';
 
 /** Número que sobe até o valor quando aparece na tela. */
 function Contador({ valor, sufixo = '' }: { valor: number; sufixo?: string }) {
@@ -85,8 +85,8 @@ function Medidor({ pct, nivel }: { pct: number; nivel: string }) {
 /** Gráfico "hoje → em 7 noites" (projeção ilustrativa). */
 function Projecao() {
   return (
-    <div className="cartao p-4">
-      <p className="font-display text-[15px] font-extrabold text-noturno">Como o protocolo organiza as suas próximas noites</p>
+    <div className="px-2 pt-3">
+      <p className="font-display text-[14px] font-extrabold text-noturno">Como as próximas noites evoluem</p>
       <svg viewBox="0 0 320 150" className="mt-3 w-full">
         <defs>
           <linearGradient id="proj" x1="0" x2="1">
@@ -127,6 +127,7 @@ export function Diagnostico({ resp, seguir }: { resp: Respostas; seguir: () => v
   const d = diagnosticar(resp);
   const anos = d.meses >= 12;
   const tempoTxt = anos ? `${(d.meses / 12).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} ano${d.meses >= 24 ? 's' : ''}` : d.meses < 1 ? 'algumas semanas' : `${Math.round(d.meses)} ${Math.round(d.meses) === 1 ? 'mês' : 'meses'}`;
+  const dele = d.maior ? 'do seu filho' : 'do seu bebê';
   return (
     <div className="pb-28">
       <header className="wrap flex justify-center pt-5">
@@ -136,157 +137,139 @@ export function Diagnostico({ resp, seguir }: { resp: Respostas; seguir: () => v
       {/* 1 · Resultado */}
       <section className="wrap pt-5 text-center">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-salvia-bg px-3 py-1 text-[12.5px] font-bold text-sereno">
-          <Check size={14} strokeWidth={3} /> Avaliação concluída
+          <Check size={14} strokeWidth={3} /> Diagnóstico do sono concluído
         </span>
-        <h1 className="mt-3 font-display text-[26px] font-black leading-[1.14] tracking-[-.015em] text-noturno">
-          Seu resultado está pronto: a rotina de sono de vocês está em nível <span className="text-alerta">{d.nivel.toLowerCase()}</span>
+        <h1 className="mt-3 font-display text-[27px] font-black leading-[1.1] tracking-[-.02em] text-noturno">
+          O sono {dele} está em nível <span className="text-alerta">{d.nivel.toLowerCase()}</span>
         </h1>
-        <p className="mx-auto mt-2 max-w-[420px] text-[15px] leading-snug text-noturno/70">Veja abaixo o que está travando o sono {d.maior ? 'do seu filho' : 'do seu bebê'} e o plano indicado para mudar isso em 7 noites.</p>
+        <p className="mx-auto mt-2 max-w-[400px] text-[15px] leading-snug text-noturno/65">Veja o que está por trás disso e o plano indicado para vocês.</p>
       </section>
 
-      <section className="wrap mt-6">
-        <div className="cartao overflow-hidden">
+      <section className="wrap mt-5">
+        <div className="cartao overflow-hidden shadow-suave">
           <div className="flex items-center gap-3.5 bg-noturno px-5 py-4 text-white">
-            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/10 text-lavanda">
-              <IconePerfil perfil={d.perfil} className="h-9 w-9" />
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-lavanda">
+              <IconePerfil perfil={d.perfil} className="h-8 w-8" />
             </span>
             <div>
-              <p className="text-[12px] font-bold uppercase tracking-[.14em] text-lavanda">Perfil identificado</p>
-              <p className="font-display text-[21px] font-black leading-tight">{d.p.nome}</p>
+              <p className="text-[11.5px] font-bold uppercase tracking-[.14em] text-lavanda">Perfil identificado</p>
+              <p className="font-display text-[20px] font-black leading-tight">{d.p.nome}</p>
             </div>
           </div>
           <div className="px-5 pb-5 pt-5">
             <Medidor pct={d.pct} nivel={d.nivel} />
-            <p className="texto mt-4">{d.resumo}</p>
+            <p className="mt-4 rounded-2xl bg-creme px-4 py-3.5 text-[15.5px] leading-relaxed text-noturno/80">
+              {d.maior ? 'Seu filho' : 'Seu bebê'} tem um padrão de <b className="text-noturno">{d.p.curto}</b>: {d.p.problema}. Isso acontece <b className="text-noturno">{d.dur}</b>.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* 2 · Pontos identificados */}
+      {/* 2 · Causas */}
       <section className="wrap mt-8">
-        <h2 className="titulo text-[22px]">O que identificamos nas suas respostas</h2>
-        <div className="mt-4 space-y-2.5">
+        <p className="rotulo text-alerta">O que identificamos</p>
+        <h2 className="titulo mt-1 text-[22px]">As {d.pontos.length} causas das noites difíceis</h2>
+        <ol className="mt-4 overflow-hidden rounded-[22px] bg-white shadow-cartao ring-1 ring-noturno/[.06]">
           {d.pontos.map((p, k) => (
-            <div key={p.t} className="flex gap-3 rounded-2xl border border-alerta/15 bg-white px-4 py-3.5 shadow-cartao animate-entra" style={{ animationDelay: `${k * 0.08}s` }}>
-              <AlertTriangle size={20} className="mt-0.5 shrink-0 text-alerta" />
+            <li key={p.t} className="flex items-start gap-3.5 border-b border-noturno/[.06] px-4 py-3.5 last:border-0">
+              <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-alerta-claro font-display text-[13px] font-black text-alerta-escuro">{k + 1}</span>
               <div>
                 <p className="font-display text-[16px] font-extrabold leading-tight text-noturno">{p.t}</p>
-                <p className="mt-0.5 text-[14px] leading-snug text-noturno/70">{p.d}</p>
+                <p className="mt-0.5 text-[13.5px] leading-snug text-noturno/60">{p.d}</p>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
-      {/* 3 · O custo das noites */}
-      <section className="mt-9 bg-noturno py-9 text-white">
-        <div className="wrap">
-          <p className="rotulo text-center text-lavanda">O que essas noites já custaram</p>
-          <h2 className="mt-2 text-center font-display text-[23px] font-black leading-tight">Nos últimos {tempoTxt}, pelas suas respostas, foram cerca de:</h2>
-          <div className="mt-6 grid grid-cols-3 gap-2.5 text-center">
-            <div className="rounded-2xl bg-white/[.07] px-2 py-4">
-              <p className="font-display text-[26px] font-black leading-none text-lavanda">
-                <Contador valor={d.noites} />
-              </p>
-              <p className="mt-1.5 text-[12px] leading-tight text-white/70">noites sem descanso de verdade</p>
-            </div>
-            <div className="rounded-2xl bg-white/[.07] px-2 py-4">
-              <p className="font-display text-[26px] font-black leading-none text-[#F3A49E]">
-                <Contador valor={d.despertares} />
-              </p>
-              <p className="mt-1.5 text-[12px] leading-tight text-white/70">vezes acordando de madrugada</p>
-            </div>
-            <div className="rounded-2xl bg-white/[.07] px-2 py-4">
-              <p className="font-display text-[26px] font-black leading-none text-ambar">
-                <Contador valor={d.horasNinar} sufixo="h" />
-              </p>
-              <p className="mt-1.5 text-[12px] leading-tight text-white/70">só tentando fazê-lo dormir</p>
-            </div>
-          </div>
-          <p className="mt-5 text-center text-[15px] leading-relaxed text-white/85">
-            Não é falta de amor nem de esforço. É um <b className="text-white">padrão que se repete toda noite</b>, e você está pagando por ele com o seu descanso, a sua paciência e o seu tempo.
-          </p>
-          <p className="mt-3 text-center text-[11px] text-white/40">Estimativa feita a partir das suas próprias respostas.</p>
-        </div>
-      </section>
-
-      {/* 4 · Se nada mudar */}
-      <section className="wrap mt-9">
-        <h2 className="titulo text-[22px]">Se nada mudar, a tendência é o ciclo se fortalecer</h2>
-        <div className="mt-4 space-y-3">
-          {[
-            { t: 'Cada noite repetida deixa o hábito mais automático', d: `Toda vez que ${d.filho} só consegue dormir com ${d.p.muleta}, essa associação fica mais forte. E quanto mais forte, mais trabalhosa é a mudança depois.` },
-            { t: 'O cansaço vai se acumulando', d: d.impactos.length ? `Você já sente: ${d.impactos.length} dos efeitos da falta de sono que você marcou aparecem no seu dia a dia, e eles tendem a pesar mais a cada semana.` : 'Noites fragmentadas por semanas e meses deixam a mãe sem energia, sem paciência e sem tempo para si.' },
-            { t: 'A família inteira passa a girar em torno da madrugada', d: 'Horários, humor, a relação do casal e até os outros filhos começam a se organizar em volta de uma noite que nunca termina.' },
-          ].map((x) => (
-            <div key={x.t} className="flex gap-3">
-              <span className="mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-alerta-claro text-alerta">
-                <Clock size={15} strokeWidth={2.6} />
-              </span>
-              <div>
-                <p className="font-display text-[16.5px] font-extrabold leading-tight text-noturno">{x.t}</p>
-                <p className="mt-1 text-[14.5px] leading-relaxed text-noturno/75">{x.d}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-        <p className="mt-5 rounded-2xl bg-lavanda-bg px-4 py-3.5 text-[15px] leading-relaxed text-noturno/85">{d.respostaTentou}</p>
-      </section>
-
-      {/* 5 · Plano indicado */}
-      <section className="wrap mt-9">
-        <p className="rotulo text-center text-sereno">A boa notícia</p>
-        <h2 className="titulo mt-2 text-center text-[23px]">Identificamos o caminho indicado para a situação que você relatou</h2>
-        <div className="cartao mt-5 overflow-hidden">
-          <div className="flex items-center gap-2 bg-salvia-bg px-5 py-3">
-            <ClipboardList size={18} className="text-sereno" />
-            <p className="font-display text-[14px] font-black uppercase tracking-[.08em] text-sereno">Seu plano recomendado</p>
-          </div>
-          <dl className="divide-y divide-noturno/[.06] px-5">
+      {/* 3 · Custo */}
+      <section className="relative mt-9 overflow-hidden bg-noturno py-8 text-white">
+        <CeuNoturno />
+        <div className="wrap relative">
+          <h2 className="text-center font-display text-[21px] font-black leading-tight">
+            Nos últimos <span className="text-lavanda">{tempoTxt}</span>, essas noites já custaram:
+          </h2>
+          <div className="mt-5 grid grid-cols-3 gap-2.5 text-center">
             {[
-              ['Objetivo', `Ajudar ${d.filho} a ${d.perfil === 'fragmentado' ? 'emendar os ciclos e dormir mais tempo seguido' : 'adormecer e permanecer no próprio berço'}`],
-              ['Trilha', `${d.p.nome} · ${d.p.foco}`],
-              ['Primeira etapa', d.p.primeira],
-              ['Método', 'Método das 3 Transições do Sono: Preparar, Transferir e Consolidar'],
-              ['Duração inicial', '7 noites, com um passo por noite'],
-            ].map(([k, v]) => (
-              <div key={k} className="grid grid-cols-[110px_1fr] gap-3 py-3">
-                <dt className="text-[13px] font-bold uppercase tracking-[.06em] text-noturno/45">{k}</dt>
-                <dd className="text-[14.5px] font-semibold leading-snug text-noturno">{v}</dd>
+              { v: d.noites, s: '', t: 'noites sem descanso', c: 'text-lavanda' },
+              { v: d.despertares, s: '', t: 'despertares de madrugada', c: 'text-[#F3A49E]' },
+              { v: d.horasNinar, s: 'h', t: 'só para fazê-lo dormir', c: 'text-ambar' },
+            ].map((x) => (
+              <div key={x.t} className="rounded-2xl bg-white/[.08] px-2 py-4 ring-1 ring-white/10">
+                <p className={`font-display text-[27px] font-black leading-none ${x.c}`}>
+                  <Contador valor={x.v} sufixo={x.s} />
+                </p>
+                <p className="mt-1.5 text-[11.5px] leading-tight text-white/70">{x.t}</p>
               </div>
             ))}
-          </dl>
-        </div>
-        <div className="mt-4">
-          <Projecao />
-        </div>
-        <div className="mt-4 flex gap-3 rounded-2xl bg-white px-4 py-3.5 shadow-cartao">
-          <HeartHandshake size={22} className="mt-0.5 shrink-0 text-sereno" />
-          <p className="text-[14.5px] leading-relaxed text-noturno/80">{d.respostaMedo}</p>
-        </div>
-        {d.alertaSaude && (
-          <div className="mt-3 flex gap-3 rounded-2xl bg-ambar-claro px-4 py-3.5">
-            <ShieldCheck size={22} className="mt-0.5 shrink-0 text-[#B07A1E]" />
-            <p className="text-[14px] leading-relaxed text-noturno/80">{d.alertaSaude}</p>
           </div>
-        )}
+          <p className="mx-auto mt-5 max-w-[420px] text-center text-[15px] leading-relaxed text-white/85">
+            Não é falta de amor nem de esforço. É um <b className="text-white">padrão que se repete toda noite</b> e, sem um plano, <b className="text-white">tende a se fortalecer</b>.
+          </p>
+          <p className="mt-2 text-center text-[11px] text-white/40">Estimativa feita a partir das suas respostas.</p>
+        </div>
       </section>
 
-      {/* 6 · Urgência + CTA */}
-      <section className="wrap mt-10">
-        <div className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-noturno to-noturno-claro px-5 py-7 text-center text-white">
-          <Moon className="mx-auto text-lavanda" size={30} />
-          <h2 className="mt-3 font-display text-[23px] font-black leading-tight">Hoje à noite pode ser a Noite 1, ou mais uma madrugada igual às outras</h2>
-          <p className="mt-3 text-[15px] leading-relaxed text-white/85">
-            Você já sabe o que está travando o sono {d.maior ? 'do seu filho' : 'do seu bebê'}. Cada noite sem um plano reforça o ciclo. Com o passo a passo certo, o seu desejo de <b className="text-white">{d.desejo}</b> começa a sair do papel já na primeira noite.
+      {/* 4 · Plano */}
+      <section className="wrap mt-9">
+        <p className="rotulo text-center text-sereno">A boa notícia</p>
+        <h2 className="titulo mt-1 text-center text-[23px]">
+          Esse padrão tem solução, e começa <span className="grifo-verde">na ordem certa</span>
+        </h2>
+        <p className="mx-auto mt-2 max-w-[420px] text-center text-[15px] leading-snug text-noturno/70">{d.respostaTentou}</p>
+        <div className="mt-5 overflow-hidden rounded-[24px] bg-white shadow-suave ring-1 ring-sereno/20">
+          <div className="bg-gradient-to-r from-sereno to-sereno-claro px-5 py-4 text-white">
+            <p className="text-[11.5px] font-bold uppercase tracking-[.14em] text-white/80">Seu plano recomendado</p>
+            <p className="font-display text-[20px] font-black leading-tight">Protocolo Berço em 7 Noites</p>
+            <p className="mt-0.5 text-[13.5px] font-semibold text-white/85">Trilha {d.p.nome.replace('Sono ', '')}</p>
+          </div>
+          <ul className="space-y-3 px-5 py-4">
+            {[
+              { I: Target, k: 'Objetivo', v: `${d.maior ? 'Seu filho' : 'Seu bebê'} ${d.perfil === 'fragmentado' ? 'emendando os ciclos e dormindo mais tempo seguido' : 'adormecendo e ficando no próprio berço'}` },
+              { I: Footprints, k: 'Primeira etapa', v: d.p.primeira },
+              { I: Moon, k: 'Duração', v: '7 noites, um passo por noite' },
+            ].map(({ I, k, v }) => (
+              <li key={k} className="flex gap-3">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-salvia-bg text-sereno">
+                  <I size={16} strokeWidth={2} />
+                </span>
+                <div>
+                  <p className="text-[11.5px] font-bold uppercase tracking-[.08em] text-noturno/45">{k}</p>
+                  <p className="text-[15px] font-semibold leading-snug text-noturno">{v}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="border-t border-noturno/[.06] px-3 pb-3 pt-1">
+            <Projecao />
+          </div>
+        </div>
+        <div className="mt-3 flex gap-3 rounded-2xl bg-salvia-bg px-4 py-3.5">
+          <HeartHandshake size={22} className="mt-0.5 shrink-0 text-sereno" />
+          <p className="text-[14.5px] leading-snug text-noturno/80">
+            <b className="text-noturno">{d.respostaMedo.t}.</b> {d.respostaMedo.d}
           </p>
-          <button type="button" onClick={seguir} className="btn-cta btn-brilho mt-6 animate-pulso">
-            <span className="relative z-10">Quero acessar meu plano de 7 noites</span>
-            <ArrowRight size={20} strokeWidth={2.6} className="relative z-10 shrink-0" />
-          </button>
-          <p className="mt-3 flex items-center justify-center gap-1.5 text-[12.5px] text-white/60">
-            <Sparkles size={13} /> Conheça o protocolo indicado para o perfil {d.p.nome.replace('Sono ', '').toLowerCase()}
-          </p>
+        </div>
+        <p className="mt-2.5 flex gap-2 px-1 text-[12.5px] leading-snug text-noturno/55">
+          <ShieldCheck size={15} className="mt-px shrink-0" /> {d.alertaSaude}
+        </p>
+      </section>
+
+      {/* 5 · CTA */}
+      <section className="wrap mt-9">
+        <div className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-noturno to-noturno-claro px-5 py-7 text-center text-white shadow-suave">
+          <CeuNoturno />
+          <div className="relative">
+            <Moon className="mx-auto text-lavanda" size={28} />
+            <h2 className="mt-3 font-display text-[23px] font-black leading-tight">Hoje à noite pode ser a sua Noite 1</h2>
+            <p className="mt-2 text-[15px] leading-relaxed text-white/85">
+              Você já sabe o que trava o sono {dele}. Agora é seguir o plano, e o seu desejo de <b className="text-white">{d.desejo}</b> começa já na primeira noite.
+            </p>
+            <button type="button" onClick={seguir} className="btn-cta btn-brilho mt-6 animate-pulso">
+              <span className="relative z-10">Quero acessar meu plano</span>
+              <ArrowRight size={20} strokeWidth={2.6} className="relative z-10 shrink-0" />
+            </button>
+          </div>
         </div>
         <p className="mt-4 text-center text-[11.5px] leading-snug text-noturno/45">Avaliação educacional baseada nas respostas fornecidas. Não substitui a orientação do pediatra.</p>
       </section>
