@@ -8,6 +8,9 @@ import { protocolo } from './src/protocolo.mjs';
 import { diario } from './src/diario.mjs';
 import { checklist } from './src/checklist.mjs';
 import { mapa } from './src/mapa.mjs';
+import { sos } from './src/sos.mjs';
+import { sonecas } from './src/sonecas.mjs';
+import { kit } from './src/kit.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -20,6 +23,9 @@ const DOCS = {
   diario: ['Bonus 1 - Diario das 7 Noites', diario],
   checklist: ['Bonus 2 - Checklist do Quarto Perfeito', checklist],
   mapa: ['Bonus 3 - Mapa do Sono por Idade', mapa],
+  sos: ['Extra - SOS Bebe Acordou', sos],
+  sonecas: ['Extra - Sonecas Longas', sonecas],
+  kit: ['Extra - Kit Dorme Mais Rapido', kit],
 };
 
 const args = process.argv.slice(2);

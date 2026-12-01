@@ -179,3 +179,14 @@ export const trilha = (atual) =>
 
 /** Foto que ocupa o espaço que sobrar na página. */
 export const fotoFlex = (nome, pos = '50% 50%', min = 22) => `<img src="${img(nome)}" class="foto" style="flex:1;min-height:${min}mm;object-position:${pos}"/>`;
+
+/** Capa dos materiais extras: arte quadrada sobre fundo da cor da arte, com faixa de identificação. */
+export const capaExtra = (arquivo, fundo, faixa, claro = false) => `<section class="pg" style="background:${fundo}">
+  <img src="${img(arquivo)}" style="position:absolute;left:0;top:14mm;width:148mm;height:148mm;object-fit:cover"/>
+  <div style="position:absolute;left:0;right:0;top:0;height:16mm;background:linear-gradient(${fundo},transparent)"></div>
+  <div style="position:absolute;left:0;right:0;top:158mm;height:12mm;background:linear-gradient(transparent,${fundo})"></div>
+  <div style="position:absolute;left:14mm;right:14mm;bottom:15mm;text-align:center">
+    <p style="display:inline-block;font-family:Nunito;font-weight:900;font-size:7pt;letter-spacing:.24em;text-transform:uppercase;padding:1.6mm 4mm;border-radius:10mm;background:${claro ? '#ffffff22' : C.noite};color:${claro ? '#fff' : '#fff'}">Material extra</p>
+    <p style="margin-top:3mm;font-size:8pt;color:${claro ? '#ffffffcc' : C.noite + 'bb'}">${faixa}</p>
+  </div>
+</section>`;

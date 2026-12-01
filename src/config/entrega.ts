@@ -24,10 +24,11 @@ export const ARQUIVOS: Arquivo[] = [
   { id: 'diario', grupo: 'bonus', titulo: 'Bônus 1 · Diário das 7 Noites', desc: 'Para imprimir ou preencher no celular.', arquivo: 'Bonus 1 - Diario das 7 Noites.pdf' },
   { id: 'checklist', grupo: 'bonus', titulo: 'Bônus 2 · Checklist do Quarto Perfeito', desc: 'Revise o quarto em 5 minutos, antes da Noite 2.', arquivo: 'Bonus 2 - Checklist do Quarto Perfeito.pdf' },
   { id: 'mapa', grupo: 'bonus', titulo: 'Bônus 3 · Mapa do Sono por Idade', desc: 'Consulta rápida por fase.', arquivo: 'Bonus 3 - Mapa do Sono por Idade.pdf' },
-  { id: 'x-sos', grupo: 'extra', bump: 'sos', titulo: 'SOS Bebê Acordou', desc: 'Manual de consulta rápida + 20 cartões para salvar no celular.', arquivo: 'Extra - SOS Bebe Acordou.pdf' },
-  { id: 'x-sonecas', grupo: 'extra', bump: 'sonecas', titulo: 'Sonecas Longas', desc: 'Janelas de sono, rotinas prontas e planejador semanal.', arquivo: 'Extra - Sonecas Longas.pdf' },
-  { id: 'x-kit', grupo: 'extra', bump: 'kit', titulo: 'Kit Dorme Mais Rápido · Guia e histórias', desc: 'Histórias de boa-noite, rituais por idade e cartões de rotina.', arquivo: 'Extra - Kit Dorme Mais Rapido.pdf' },
-  { id: 'x-kit-audios', grupo: 'extra', bump: 'kit', titulo: 'Kit Dorme Mais Rápido · Áudios', desc: 'Histórias narradas, músicas suaves e sons para a hora de dormir.', arquivo: 'Extra - Kit Dorme Mais Rapido - Audios.zip' },
+  { id: 'x-sos', grupo: 'extra', bump: 'sos', titulo: 'SOS Bebê Acordou', desc: 'Manual de consulta rápida (PDF)', arquivo: 'Extra - SOS Bebe Acordou.pdf' },
+  { id: 'x-sos-cartoes', grupo: 'extra', bump: 'sos', titulo: 'SOS Bebê Acordou', desc: '20 cartões para o celular (.zip)', arquivo: 'Extra - SOS Bebe Acordou - Cartoes.zip' },
+  { id: 'x-sonecas', grupo: 'extra', bump: 'sonecas', titulo: 'Sonecas Longas', desc: 'Guia, rotinas prontas e planejador (PDF)', arquivo: 'Extra - Sonecas Longas.pdf' },
+  { id: 'x-kit', grupo: 'extra', bump: 'kit', titulo: 'Kit Dorme Mais Rápido', desc: 'Guia, histórias e playlists (PDF)', arquivo: 'Extra - Kit Dorme Mais Rapido.pdf' },
+  { id: 'x-kit-audios', grupo: 'extra', bump: 'kit', titulo: 'Kit Dorme Mais Rápido', desc: '8 áudios para dormir (.zip)', arquivo: 'Extra - Kit Dorme Mais Rapido - Audios.zip' },
 ];
 
 /**
