@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { ArrowRight, BadgeCheck, Check, ChevronDown, Gift, GraduationCap, Heart, Lock, Mail, Moon, Quote, ShieldCheck, Smartphone, Star, X, Zap } from 'lucide-react';
+import { ArrowRight, BadgeCheck, Check, ChevronDown, Gift, Heart, Lock, Mail, Moon, Quote, ShieldCheck, Smartphone, Star, X, Zap } from 'lucide-react';
 import { brl, checkout, depoimentos, depoimentosPrints, depoimentosTeste, especialista, telas, garantiaDias, marca, preco, precoDe, prova, valorBR } from '@/config/oferta';
 import { diagnosticar, type Respostas } from '@/lib/quiz';
 import { destinoCheckout, track } from '@/lib/tracking';
@@ -420,30 +420,6 @@ export function Oferta({ resp }: { resp: Respostas }) {
                 <p className="mt-1 text-[11px] leading-tight text-noturno/60">{c.t}</p>
               </div>
             ))}
-          </div>
-          <div className="mt-6 rounded-[22px] bg-white p-5 shadow-cartao ring-1 ring-noturno/[.06]">
-            <p className="rotulo text-sereno">Por que ela é especialista</p>
-            <ul className="mt-3 space-y-3">
-              {especialista.especialidade.map((t) => (
-                <li key={t.slice(0, 24)} className="flex gap-3 text-[14.5px] leading-snug text-noturno/75">
-                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-salvia-bg text-sereno">
-                    <BadgeCheck size={15} />
-                  </span>
-                  <span>
-                    <Rico t={t} />
-                  </span>
-                </li>
-              ))}
-            </ul>
-            {especialista.formacoes.length > 0 && (
-              <div className="mt-4 flex flex-wrap gap-2 border-t border-noturno/[.06] pt-4">
-                {especialista.formacoes.map((f) => (
-                  <span key={f} className="inline-flex items-center gap-1.5 rounded-full bg-lavanda-bg px-3 py-1 text-[12.5px] font-semibold text-noturno">
-                    <GraduationCap size={14} className="text-lavanda-forte" /> {f}
-                  </span>
-                ))}
-              </div>
-            )}
           </div>
           <blockquote className="mt-6 rounded-[22px] bg-noturno px-5 py-5 text-white">
             <Quote size={22} className="text-lavanda" />

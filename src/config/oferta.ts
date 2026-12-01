@@ -42,23 +42,11 @@ export const especialista = {
     { n: '3 filhos', t: 'perfis de sono diferentes' },
   ],
   citacao: 'O problema quase nunca é o bebê. É a ordem em que as mudanças são feitas.',
-  /** Por que ela é especialista: experiência e método (aparece na seção dela). */
-  especialidade: [
-    '**7 anos estudando o sono infantil**: ciclos de sono, associações, janelas de sono e o desenvolvimento de cada fase.',
-    '**Acompanhou de perto centenas de famílias** antes de transformar o método em protocolo, ajustando cada etapa aos 4 perfis de sono.',
-    '**Método alinhado às recomendações oficiais de sono seguro**, sem deixar o bebê chorando sozinho e respeitando a amamentação.',
-    '**Viveu os 3 perfis em casa**: a Alice só dormia no colo, o Theo acordava a noite toda e o Bento dependia da mamada.',
-  ],
-  /**
-   * Formações e certificações REAIS (cursos, especializações, registros). Aparecem como selos na seção dela.
-   * Ex.: 'Formação em Consultoria do Sono Infantil · Instituto X (2021)'. Vazio = não mostra.
-   */
-  formacoes: [] as string[],
   historia: [
     'Quando a Alice nasceu, ela **só dormia no colo**. Foram 14 meses sentada no sofá de madrugada, com medo de me mexer, vendo ela acordar no segundo em que encostava no berço.',
-    'Eu tentei de tudo o que via na internet: uma dica diferente por noite. Nada se sustentava. Então decidi **estudar o sono infantil a fundo**: ciclos de sono, associações, janelas, ambiente. Li tudo o que encontrei e fui testando, com calma, em casa.',
-    'Foi aí que entendi: **o problema era a ordem das mudanças**. Quando organizei tudo em três etapas, preparar, transferir e consolidar, a Alice aceitou o berço em uma semana. Com o Bento, apliquei desde o início.',
-    'Depois vieram as amigas, as amigas das amigas, os grupos de mães. Hoje, **mais de 8,6 mil famílias** já seguiram o mesmo caminho. O Protocolo Berço em 7 Noites é o plano que eu queria ter tido naquelas madrugadas.',
+    'Tentei tudo o que via na internet, uma dica diferente por noite, e nada se sustentava. Então decidi **estudar o sono infantil a fundo**: ciclos de sono, associações, janelas de sono e o que muda em cada fase do desenvolvimento. Há 7 anos isso virou o meu trabalho.',
+    'Foi aí que entendi: **o problema era a ordem das mudanças**. Quando organizei tudo em três etapas, preparar, transferir e consolidar, a Alice aceitou o berço em uma semana. Depois vieram o Theo, que acordava a noite toda, e o Bento, que só dormia mamando. Cada um com um perfil diferente, e o mesmo caminho funcionou.',
+    'Antes de virar protocolo, **acompanhei de perto centenas de famílias** e ajustei cada etapa aos 4 perfis de sono, sempre dentro das recomendações de sono seguro e sem deixar nenhum bebê chorando sozinho. Hoje, **mais de 8,6 mil famílias** já seguiram esse caminho. O Protocolo Berço em 7 Noites é o plano que eu queria ter tido naquelas madrugadas.',
   ],
 };
 
