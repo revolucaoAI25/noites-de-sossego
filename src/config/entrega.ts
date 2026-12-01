@@ -25,7 +25,7 @@ export const ARQUIVOS: Arquivo[] = [
   { id: 'checklist', grupo: 'bonus', titulo: 'Bônus 2 · Checklist do Quarto Perfeito', desc: 'Revise o quarto em 5 minutos, antes da Noite 2.', arquivo: 'Bonus 2 - Checklist do Quarto Perfeito.pdf' },
   { id: 'mapa', grupo: 'bonus', titulo: 'Bônus 3 · Mapa do Sono por Idade', desc: 'Consulta rápida por fase.', arquivo: 'Bonus 3 - Mapa do Sono por Idade.pdf' },
   { id: 'x-sos', grupo: 'extra', bump: 'sos', titulo: 'SOS Bebê Acordou', desc: 'Manual de consulta rápida (PDF)', arquivo: 'Extra - SOS Bebe Acordou.pdf' },
-  { id: 'x-sos-cartoes', grupo: 'extra', bump: 'sos', titulo: 'SOS Bebê Acordou', desc: '20 cartões para o celular (.zip)', arquivo: 'Extra - SOS Bebe Acordou - Cartoes.zip' },
+  { id: 'x-sos-cartoes', grupo: 'extra', bump: 'sos', titulo: 'SOS Bebê Acordou', desc: '20 cartões para o celular (pasta no Google Drive)', arquivo: 'Extra - SOS Bebe Acordou - Cartoes.zip', url: 'https://drive.google.com/drive/folders/1VHS8KeUOoA4tu-ZEAdFSkcOgNV0EN0Ex' },
   { id: 'x-sonecas', grupo: 'extra', bump: 'sonecas', titulo: 'Sonecas Longas', desc: 'Guia, rotinas prontas e planejador (PDF)', arquivo: 'Extra - Sonecas Longas.pdf' },
   { id: 'x-kit', grupo: 'extra', bump: 'kit', titulo: 'Kit Dorme Mais Rápido', desc: 'Guia, histórias e playlists (PDF)', arquivo: 'Extra - Kit Dorme Mais Rapido.pdf' },
   { id: 'x-kit-audios', grupo: 'extra', bump: 'kit', titulo: 'Kit Dorme Mais Rápido', desc: '8 áudios para dormir (.zip)', arquivo: 'Extra - Kit Dorme Mais Rapido - Audios.zip' },

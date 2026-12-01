@@ -1,4 +1,4 @@
-// Gera os 20 cartões do SOS Bebê Acordou (PNG 1080x1920, tema escuro para usar de madrugada) e o .zip.
+// Gera os 20 cartões do SOS Bebê Acordou (JPG 1080x1920, tema escuro para usar de madrugada). Entrega: pasta do Google Drive.
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { execSync } from 'node:child_process';
@@ -82,6 +82,7 @@ for (let i = 0; i < cartoes.length; i++) {
   await page.screenshot({ path: join(OUT, `SOS ${String(i + 1).padStart(2, '0')}.jpg`), type: 'jpeg', quality: 90 });
 }
 await browser.close();
-execSync(`cd "${OUT}" && rm -f *.html && rm -f "${join(SAIDA, 'Extra - SOS Bebe Acordou - Cartoes.zip')}" && zip -q -9 "${join(SAIDA, 'Extra - SOS Bebe Acordou - Cartoes.zip')}" *.jpg`);
+// Os cartões são entregues numa pasta compartilhada do Google Drive (link em src/config/entrega.ts).
+execSync(`cd "${OUT}" && rm -f *.html`);
 console.log(`✓ ${cartoes.length} cartões`);
 process.exit(erros ? 1 : 0);

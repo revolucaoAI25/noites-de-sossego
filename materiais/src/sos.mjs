@@ -199,7 +199,7 @@ export function sos() {
 
   pg(`
     ${cabeca('Como usar', 'Para abrir às 3 da manhã', 'Este manual foi feito para ser consultado no escuro, com o bebê chorando e você cansada. Sem teoria longa: **o que está acontecendo e o que fazer agora**.')}
-    ${lista(['Salve os **20 cartões** no celular (arquivo que veio junto) e deixe uma pasta "SOS" na galeria.', 'Siga o **fluxograma** da próxima página: ele leva você ao cartão certo em segundos.', 'Cada situação tem o porquê, o passo a passo, o que evitar e **o que ajustar no dia seguinte**.', 'Use com o **Protocolo Berço em 7 Noites**: o SOS resolve a madrugada, o protocolo muda o padrão.'])}
+    ${lista(['Abra a pasta dos **20 cartões** (link no seu e-mail de acesso) e salve as imagens no celular, numa pasta "SOS" da galeria.', 'Siga o **fluxograma** da próxima página: ele leva você ao cartão certo em segundos.', 'Cada situação tem o porquê, o passo a passo, o que evitar e **o que ajustar no dia seguinte**.', 'Use com o **Protocolo Berço em 7 Noites**: o SOS resolve a madrugada, o protocolo muda o padrão.'])}
     <div class="box b-lav"><p class="eb" style="margin-bottom:1.6mm">Índice das situações</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:1.1mm 3mm;font-size:7.7pt">${SITUACOES.map((s, i) => `<p style="display:flex;gap:1.6mm"><b style="color:${C.lavForte};font-family:Nunito;width:4.4mm">${String(i + 1).padStart(2, '0')}</b>${s.curto}</p>`).join('')}</div></div>
     ${callout('bruna', 'Antes de qualquer coisa: **respire**. A sua calma chega até ele antes de você chegar ao berço.')}`);
 
