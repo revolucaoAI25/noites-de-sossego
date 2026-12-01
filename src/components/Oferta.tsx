@@ -365,15 +365,30 @@ export function Oferta({ resp }: { resp: Respostas }) {
           <div className="mt-6">
             <Carrossel
               rotulo="Telas do protocolo"
-              duracao={telas.length * 6}
+              duracao={telas.length * 5}
               itens={telas.map((src, i) => (
-                <div key={src} className="w-[200px] rounded-[30px] bg-noturno-escuro p-[6px] shadow-livro">
-                  <div className="relative aspect-[9/19] overflow-hidden rounded-[25px] bg-creme">
-                    <Image src={src} alt={`Página ${i + 1} do protocolo`} fill sizes="200px" className="object-cover object-top" />
+                <div key={src} className="w-[214px] rounded-[30px] bg-noturno-escuro p-[6px] shadow-livro">
+                  <div className="overflow-hidden rounded-[25px] bg-[#E9E7F0]">
+                    <div className="flex items-center justify-between bg-noturno px-3.5 pb-2 pt-3 text-white">
+                      <span className="truncate font-display text-[10px] font-extrabold tracking-[.04em]">Protocolo Berço em 7 Noites</span>
+                      <span className="text-[9px] text-white/60">PDF</span>
+                    </div>
+                    <div className="px-2.5 py-3">
+                      <div className="relative aspect-[148/210] overflow-hidden rounded-[4px] bg-white shadow-[0_4px_14px_-6px_rgba(38,43,73,.35)]">
+                        <Image src={src} alt={`Página ${i + 1} do material`} fill sizes="214px" className="object-cover" />
+                      </div>
+                    </div>
                   </div>
                 </div>
               ))}
             />
+            <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-2">
+              {['O objetivo de cada noite', 'Passo a passo prático', 'Checklist de aplicação', 'Adaptações para o perfil dele', 'O que fazer se ele chorar', 'Base científica e referências'].map((t) => (
+                <li key={t} className="flex gap-2 text-[13.5px] font-semibold leading-snug text-noturno">
+                  <Check size={15} className="mt-0.5 shrink-0 text-sereno" strokeWidth={3} /> {t}
+                </li>
+              ))}
+            </ul>
           </div>
         ) : (
           <div className="mt-6 grid grid-cols-[42%_1fr] items-center gap-4">

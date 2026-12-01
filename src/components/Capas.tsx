@@ -80,16 +80,16 @@ export function KitCompleto({ className = '' }: { className?: string }) {
   return (
     <div className={`relative mx-auto aspect-[10/7] w-full max-w-[420px] ${className}`}>
       <div className="absolute inset-x-[8%] bottom-[2%] h-[16%] rounded-[50%] bg-noturno/15 blur-xl" />
-      <div className="absolute left-[3%] top-[24%] w-[24%] -rotate-[9deg]">
+      <div className="absolute left-[1%] top-[25%] w-[24%] -rotate-[10deg]">
         <CapaBonus tipo="mapa" />
       </div>
-      <div className="absolute right-[3%] top-[24%] w-[24%] rotate-[9deg]">
-        <CapaBonus tipo="checklist" />
-      </div>
-      <div className="absolute left-[17%] top-[12%] w-[25%] -rotate-[4deg]">
+      <div className="absolute left-[13%] top-[13%] w-[26%] -rotate-[5deg]">
         <CapaBonus tipo="diario" />
       </div>
-      <div className="absolute left-1/2 top-0 w-[42%] -translate-x-1/2">
+      <div className="absolute right-[5%] top-[15%] w-[26%] rotate-[6deg]">
+        <CapaBonus tipo="checklist" />
+      </div>
+      <div className="absolute left-[30%] top-0 z-10 w-[43%]">
         <CapaProtocolo prioridade />
       </div>
     </div>

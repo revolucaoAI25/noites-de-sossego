@@ -72,10 +72,10 @@ export const depoimentos = [
 ];
 
 /**
- * Prints das telas do protocolo (carrossel "Por dentro do plano"). Vertical 9:16, ex.: '/img/telas/noite-1.webp'.
+ * Prints das páginas dos materiais (carrossel "Por dentro do plano"), gerados de materiais/ (página A5, 840x1191).
  * Vazio = mostra a página de exemplo desenhada no celular.
  */
-export const telas: string[] = [];
+export const telas: string[] = ['/img/telas/02.webp', '/img/telas/03.webp', '/img/telas/04.webp', '/img/telas/05.webp', '/img/telas/06.webp', '/img/telas/07.webp', '/img/telas/08.webp', '/img/telas/09.webp', '/img/telas/10.webp', '/img/telas/11.webp', '/img/telas/12.webp', '/img/telas/13.webp'];
 
 /**
  * Prints reais de depoimentos (carrossel automático). Ex.: { img: '/img/depoimentos/1.webp', w: 1080, h: 1600 }.
