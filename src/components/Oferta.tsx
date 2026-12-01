@@ -210,7 +210,7 @@ export function Oferta({ resp }: { resp: Respostas }) {
               rotulo="Prints de depoimentos de mães"
               duracao={depoimentosPrints.length * 7}
               itens={depoimentosPrints.map((d, i) => (
-                <Image key={d.img} src={d.img} alt={`Depoimento ${i + 1}`} width={d.w} height={d.h} sizes="260px" className="h-[400px] w-auto rounded-2xl shadow-suave ring-1 ring-noturno/[.06]" />
+                <Image key={d.img} src={d.img} alt={`Depoimento ${i + 1}`} width={d.w} height={d.h} sizes="(max-width: 640px) 230px, 252px" className="h-[420px] w-auto rounded-[22px] shadow-suave ring-1 ring-noturno/[.06] sm:h-[460px]" />
               ))}
             />
           ) : (
@@ -244,7 +244,7 @@ export function Oferta({ resp }: { resp: Respostas }) {
           )}
         </div>
         <div className="wrap">
-          {depoimentosTeste && !depoimentosPrints.length && <p className="text-center text-[11px] text-noturno/40">Mensagens ilustrativas de aplicação do protocolo.</p>}
+          {depoimentosTeste && <p className="text-center text-[11px] text-noturno/40">Mensagens ilustrativas de aplicação do protocolo.</p>}
         </div>
       </section>
 

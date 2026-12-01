@@ -20,7 +20,7 @@ export function Capa({ tipo, className = '', prioridade = false }: { tipo: Tipo;
   const src = capas[tipo];
   const n = NOME[tipo];
   return (
-    <div className={`relative aspect-[3/4] overflow-hidden rounded-[3px_9px_9px_3px] bg-gradient-to-br ${n.fundo} shadow-livro ring-1 ring-noturno/10 ${className}`} style={{ containerType: 'inline-size' }}>
+    <div className={`relative aspect-[3/4] overflow-hidden rounded-[3px_10px_10px_3px] bg-gradient-to-br ${n.fundo} shadow-livro ring-1 ring-noturno/10 ${className}`} style={{ containerType: 'inline-size' }}>
       {src ? (
         <Image src={src} alt={n.t} fill sizes="(max-width: 520px) 45vw, 220px" className="object-cover" priority={prioridade} />
       ) : (
@@ -30,10 +30,14 @@ export function Capa({ tipo, className = '', prioridade = false }: { tipo: Tipo;
           <p className="mt-[4%] font-display text-[clamp(8px,8cqw,30px)] font-black leading-[1.08] tracking-[-.01em] text-noturno">{n.t}</p>
         </div>
       )}
-      {/* lombada + brilho do mockup */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-[6%] bg-gradient-to-r from-noturno/30 via-noturno/10 to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 left-[6%] w-px bg-white/40" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-noturno/10" />
+      {/* lombada (só na capa vazia: a arte gerada já traz a dela) + brilho do mockup */}
+      {!src && (
+        <>
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-[6%] bg-gradient-to-r from-noturno/30 via-noturno/10 to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 left-[6%] w-px bg-white/40" />
+        </>
+      )}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/15 via-transparent to-noturno/10" />
     </div>
   );
 }

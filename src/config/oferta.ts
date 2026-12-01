@@ -33,9 +33,9 @@ export const especialista = {
   nome: 'Bruna Monteiro',
   papel: 'Criadora do Método das 3 Transições do Sono',
   curto: 'Mãe de 3 · 7 anos dedicada ao sono infantil',
-  foto: '', // '/img/especialista/bruna-retrato.webp' (rosto, 1:1)
-  fotoDestaque: '', // '/img/especialista/bruna-destaque.webp' (vertical 4:5, foto grande da página)
-  fotoFamilia: '', // '/img/especialista/bruna-familia.webp' (horizontal 4:3)
+  foto: '/img/especialista/bruna-retrato.webp', // rosto 1:1
+  fotoDestaque: '/img/especialista/bruna-destaque.webp', // vertical 4:5, foto grande da página
+  fotoFamilia: '/img/especialista/bruna-familia.webp', // horizontal 4:3
   credenciais: [
     { n: '7 anos', t: 'dedicada ao sono infantil' },
     { n: '+8,6 mil', t: 'famílias ajudadas' },
@@ -80,18 +80,29 @@ export const telas: string[] = [];
  * Prints reais de depoimentos (carrossel automático). Ex.: { img: '/img/depoimentos/1.webp', w: 1080, h: 1600 }.
  * Vazio = mostra os balões de `depoimentos`.
  */
-export const depoimentosPrints: { img: string; w: number; h: number }[] = [];
+export const depoimentosPrints: { img: string; w: number; h: number }[] = [
+  { img: '/img/depoimentos/1.webp', w: 506, h: 924 },
+  { img: '/img/depoimentos/2.webp', w: 505, h: 924 },
+  { img: '/img/depoimentos/3.webp', w: 501, h: 1008 },
+  { img: '/img/depoimentos/4.webp', w: 504, h: 1009 },
+  { img: '/img/depoimentos/5.webp', w: 501, h: 1007 },
+  { img: '/img/depoimentos/6.webp', w: 502, h: 1004 },
+  { img: '/img/depoimentos/7.webp', w: 504, h: 1004 },
+  { img: '/img/depoimentos/8.webp', w: 502, h: 1004 },
+  { img: '/img/depoimentos/9.webp', w: 508, h: 918 },
+  { img: '/img/depoimentos/10.webp', w: 518, h: 914 },
+];
 
 /** Fotos ilustrativas (geradas). Vazio = ilustração da marca. Prompts em docs/IMAGENS.md. */
 export const imagens = {
-  noite: '', // '/img/fotos/madrugada.webp' · tela "estou no limite" (4:5)
-  descanso: '', // '/img/fotos/descanso.webp' · tela "imagine sua noite" (16:10)
-  berco: '', // '/img/fotos/berco.webp' · tela do método (16:10)
+  noite: '/img/fotos/madrugada.webp', // tela "estou no limite" (4:5)
+  descanso: '/img/fotos/descanso.webp', // tela "imagine sua noite" (16:10)
+  berco: '/img/fotos/berco.webp', // tela do método (16:10)
   idade: {
-    m0a5: '', // '/img/idade/m0a5.webp'
-    m6a12: '',
-    a1a2: '',
-    a2mais: '',
+    m0a5: '/img/idade/m0a5.webp',
+    m6a12: '/img/idade/m6a12.webp',
+    a1a2: '/img/idade/a1a2.webp',
+    a2mais: '/img/idade/a2mais.webp',
   } as Record<string, string>,
 };
 
@@ -100,8 +111,8 @@ export const imagens = {
  * Vazio = capa em branco com o nome do material. Prompts em docs/IMAGENS.md.
  */
 export const capas = {
-  protocolo: '', // /img/capas/protocolo.webp
-  diario: '', // /img/capas/diario.webp
-  checklist: '', // /img/capas/checklist.webp
-  mapa: '', // /img/capas/mapa.webp
+  protocolo: '/img/capas/protocolo.webp',
+  diario: '/img/capas/diario.webp',
+  checklist: '/img/capas/checklist.webp',
+  mapa: '/img/capas/mapa.webp',
 };
