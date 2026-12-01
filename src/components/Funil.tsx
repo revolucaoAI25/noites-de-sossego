@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { ArrowLeft, ArrowRight, Bath, BedDouble, Check, ClipboardCheck, Fingerprint, Heart, Lock, Moon, Search, Star, Tv, UtensilsCrossed } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Bath, BedDouble, Check, ClipboardCheck, Heart, Lock, Moon, Star, Tv, UtensilsCrossed } from 'lucide-react';
 import { IDADES, P, PASSOS, perfilDe, PERFIS, type Op, type Passo, type Respostas } from '@/lib/quiz';
 import { especialista, imagens, prova } from '@/config/oferta';
 import { track, trackCustom } from '@/lib/tracking';
@@ -104,11 +104,11 @@ export function Funil() {
 
 function Topo({ progresso, voltar }: { progresso: number; voltar?: () => void }) {
   return (
-    <header className="sticky top-0 z-30 bg-creme/90 backdrop-blur-md">
-      <div className="wrap flex h-[58px] items-center">
-        <div className="w-10">
+    <header className="sticky top-0 z-30 border-b border-noturno/[.04] bg-creme/85 backdrop-blur-xl">
+      <div className="wrap flex h-[56px] items-center">
+        <div className="w-12">
           {voltar && (
-            <button type="button" aria-label="Voltar" onClick={voltar} className="-ml-2 grid h-10 w-10 place-items-center rounded-full text-noturno/70 transition hover:bg-noturno/5">
+            <button type="button" aria-label="Voltar" onClick={voltar} className="-ml-2 grid h-10 w-10 place-items-center rounded-full text-noturno/70 transition hover:bg-noturno/5 active:scale-90">
               <ArrowLeft size={21} />
             </button>
           )}
@@ -116,11 +116,11 @@ function Topo({ progresso, voltar }: { progresso: number; voltar?: () => void })
         <div className="flex flex-1 justify-center">
           <Logo tamanho={30} />
         </div>
-        <div className="w-10" />
+        <div className="w-12 text-right font-display text-[12.5px] font-black tabular-nums text-lavanda-forte">{progresso > 8 ? `${progresso}%` : ''}</div>
       </div>
-      <div className="wrap pb-2">
-        <div className="h-[5px] overflow-hidden rounded-full bg-noturno/[.08]">
-          <div className="h-full rounded-full bg-gradient-to-r from-lavanda-forte to-sereno transition-[width] duration-700 ease-out" style={{ width: `${progresso}%` }} />
+      <div className="h-[4px] bg-noturno/[.06]">
+        <div className="relative h-full bg-gradient-to-r from-lavanda-forte via-[#9C9AD6] to-sereno transition-[width] duration-700 ease-out" style={{ width: `${progresso}%` }}>
+          <span className="absolute -right-1 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-sereno shadow-[0_0_0_4px_rgba(83,125,112,.18)]" />
         </div>
       </div>
     </header>
@@ -139,45 +139,40 @@ function Botao({ children, onClick, disabled, className = '' }: { children: Reac
 /* ============================== PERGUNTAS ============================== */
 
 function Idade({ valor, escolher }: { valor?: string; escolher: (v: string) => void }) {
-  const fundos = ['from-lavanda-claro to-lavanda', 'from-salvia-claro to-salvia', 'from-[#EFE6F7] to-lavanda-forte/60', 'from-ambar-claro to-[#F3D39B]'];
-  const nPerguntas = PASSOS.filter((x) => x.startsWith('q:')).length;
   return (
     <div className="pb-10">
-      <section className="relative overflow-hidden bg-gradient-to-b from-lavanda-bg to-creme pb-5 pt-3">
-        <Estrela className="absolute left-[8%] top-6 h-3 w-3 animate-cintila" cor="#B8B9DB" />
-        <Estrela className="absolute right-[10%] top-14 h-2.5 w-2.5 animate-cintila [animation-delay:1s]" cor="#B8B9DB" />
+      <section className="relative overflow-hidden bg-gradient-to-b from-lavanda-bg via-lavanda-bg/60 to-creme pb-6 pt-5">
+        <Estrela className="absolute left-[6%] top-5 h-3 w-3 animate-cintila" cor="#B8B9DB" />
+        <Estrela className="absolute right-[6%] top-6 h-2.5 w-2.5 animate-cintila [animation-delay:1s]" cor="#B8B9DB" />
         <div className="wrap relative text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-noturno px-3.5 py-1.5 font-display text-[11.5px] font-extrabold uppercase tracking-[.14em] text-white shadow-suave">
-            <ClipboardCheck size={14} className="text-lavanda" /> Teste do Sono Infantil
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1 text-[12px] font-bold text-sereno ring-1 ring-sereno/20">
+            <ClipboardCheck size={13} /> Teste gratuito do sono · 2 minutos
           </span>
-          <h1 className="mt-4 font-display text-[29px] font-black leading-[1.08] tracking-[-.02em] text-noturno sm:text-[33px]">
-            Descubra por que seu bebê <span className="grifo">não dorme a noite toda</span>
+          <h1 className="mt-3.5 font-display text-[30px] font-black leading-[1.06] tracking-[-.025em] text-noturno sm:text-[35px]">
+            Seu bebê dormindo <span className="grifo whitespace-nowrap">a noite inteira</span> no próprio berço em <span className="whitespace-nowrap text-lavanda-forte">7 noites</span>
           </h1>
-          <p className="mx-auto mt-3 max-w-[420px] text-[16px] leading-snug text-noturno/75">
-            {nPerguntas} perguntas rápidas. No final, você recebe o seu <b className="text-noturno">diagnóstico do sono</b> com o plano de 7 noites indicado para vocês.
+          <p className="mx-auto mt-3 max-w-[410px] text-[15.5px] leading-snug text-noturno/70">
+            Responda o teste e descubra <b className="text-noturno">o que está impedindo o sono dele</b> e o plano exato para vocês. Sem deixá-lo chorando sozinho.
           </p>
-          <ul className="mx-auto mt-5 grid max-w-[420px] grid-cols-3 gap-2">
-            {[
-              { I: Fingerprint, t: 'O perfil de sono dele' },
-              { I: Search, t: 'O que causa os despertares' },
-              { I: Moon, t: 'Seu plano de 7 noites' },
-            ].map(({ I, t }) => (
-              <li key={t} className="flex flex-col items-center gap-1 rounded-2xl bg-white/80 px-1.5 py-2.5 shadow-cartao ring-1 ring-noturno/[.05]">
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-lavanda-bg text-lavanda-forte">
-                  <I size={16} strokeWidth={1.8} />
-                </span>
-                <span className="text-[11.5px] font-semibold leading-tight text-noturno/80">{t}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="mx-auto mt-4 flex w-fit items-center gap-2.5 rounded-full bg-white py-1.5 pl-1.5 pr-3.5 shadow-cartao">
+            {especialista.foto ? (
+              <Image src={especialista.foto} alt="" width={30} height={30} className="h-[30px] w-[30px] rounded-full object-cover" priority />
+            ) : null}
+            <span className="text-left text-[12px] leading-tight text-noturno/65">
+              Método de <b className="text-noturno">{especialista.nome}</b>
+              <span className="flex items-center gap-1">
+                <Star size={11} className="text-ambar" fill="currentColor" strokeWidth={0} /> {prova.nota} · {prova.maes} mães
+              </span>
+            </span>
+          </div>
         </div>
       </section>
 
       <section className="wrap">
-        <p className="text-center font-display text-[18px] font-extrabold text-noturno">
-          <span className="text-lavanda-forte">Para começar:</span> qual é a idade do seu filho?
+        <p className="flex items-center justify-center gap-2 font-display text-[17.5px] font-extrabold text-noturno">
+          <span className="h-px w-6 bg-noturno/15" /> Qual é a idade do seu filho? <span className="h-px w-6 bg-noturno/15" />
         </p>
-        <div className="mt-3 grid grid-cols-2 gap-3">
+        <div className="mt-3.5 grid grid-cols-2 gap-3">
           {IDADES.map((o, k) => {
             const img = imagens.idade[o.v];
             const sel = valor === o.v;
@@ -186,77 +181,74 @@ function Idade({ valor, escolher }: { valor?: string; escolher: (v: string) => v
                 key={o.v}
                 type="button"
                 onClick={() => escolher(o.v)}
-                className={`group relative overflow-hidden rounded-[20px] text-left shadow-cartao ring-2 transition active:scale-[.98] ${sel ? 'ring-sereno' : 'ring-transparent hover:ring-lavanda'}`}
+                className={`group relative aspect-[4/3.6] overflow-hidden rounded-[20px] text-left shadow-suave ring-2 transition duration-200 animate-entra active:scale-[.97] ${sel ? 'ring-sereno' : 'ring-white hover:ring-lavanda'}`}
+                style={{ animationDelay: `${k * 70}ms` }}
               >
-                <div className={`relative aspect-[4/3] bg-gradient-to-br ${fundos[k]}`}>
-                  {img ? (
-                    <Image src={img} alt="" fill sizes="(max-width: 520px) 50vw, 240px" className="object-cover transition duration-500 group-hover:scale-105" priority={k < 2} />
-                  ) : (
-                    <>
-                      <Estrela className="absolute right-4 top-3.5 h-3 w-3 opacity-80" cor="#FFFFFF" />
-                      <Estrela className="absolute left-5 top-8 h-2 w-2 opacity-60" cor="#FFFFFF" />
-                      <span className="absolute inset-0 grid place-items-center font-display text-[30px] font-black tracking-[-.02em] text-white/95 drop-shadow-[0_2px_10px_rgba(52,59,96,.18)] transition duration-300 group-hover:scale-105">{o.n}</span>
-                    </>
-                  )}
-                </div>
-                <div className="flex items-center justify-between gap-2 bg-white px-3.5 py-3">
-                  <span className="font-display text-[15.5px] font-extrabold leading-tight text-noturno">{o.t}</span>
-                  <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 ${sel ? 'border-sereno bg-sereno text-white' : 'border-noturno/25'}`}>{sel && <Check size={12} strokeWidth={3.5} />}</span>
-                </div>
+                {img ? (
+                  <Image src={img} alt="" fill sizes="(max-width: 520px) 50vw, 250px" className="object-cover transition duration-700 group-hover:scale-105" priority />
+                ) : (
+                  <span className="absolute inset-0 bg-gradient-to-br from-lavanda-claro to-lavanda" />
+                )}
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-noturno/85 via-noturno/40 to-transparent px-3.5 pb-3 pt-10">
+                  <span className="block font-display text-[16.5px] font-black leading-tight text-white">{o.t}</span>
+                </span>
+                <span className={`absolute right-2.5 top-2.5 grid h-6 w-6 place-items-center rounded-full border-2 transition ${sel ? 'border-sereno bg-sereno text-white animate-pop' : 'border-white/90 bg-white/30 backdrop-blur-sm'}`}>
+                  {sel && <Check size={13} strokeWidth={3.5} />}
+                </span>
               </button>
             );
           })}
         </div>
-        <div className="mt-5 flex items-center justify-center gap-2 text-[13px] text-noturno/60">
-          <span className="flex text-ambar">
-            {[0, 1, 2, 3, 4].map((k) => (
-              <Star key={k} size={13} fill="currentColor" strokeWidth={0} />
-            ))}
-          </span>
-          <span>
-            <b className="text-noturno/80">{prova.maes}</b> mães já fizeram o teste
-          </span>
-        </div>
-        <p className="mt-1.5 flex items-center justify-center gap-1.5 text-center text-[12.5px] text-noturno/50">
-          <Lock size={12} /> Gratuito e anônimo · cerca de 2 minutos
+        <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[12.5px] text-noturno/50">
+          <Lock size={12} /> Gratuito e anônimo · resultado na hora
         </p>
       </section>
     </div>
   );
 }
 
+/** Tons suaves por posição da opção (só no ícone), para dar ritmo visual sem poluir. */
+const TONS = ['bg-lavanda-bg text-lavanda-forte', 'bg-salvia-bg text-sereno', 'bg-ambar-claro text-[#B07A1E]', 'bg-[#F6E9EE] text-[#B4677F]'];
+
 function PerguntaTela({ id, resp, responder, seguir }: { id: string; resp: Respostas; responder: (id: string, v: string | string[], avancar?: boolean) => void; seguir: () => void }) {
   const q = P[id];
   const multi = !!q.multi;
   const atual = resp[id];
   const marcados = Array.isArray(atual) ? atual : [];
+  const perguntas = PASSOS.filter((x) => x.startsWith('q:'));
+  const n = perguntas.indexOf(`q:${id}` as Passo) + 1;
+  const total = perguntas.length;
+  const animo = n >= total - 1 ? 'última etapa' : n >= total - 3 ? 'quase lá' : n > total / 2 ? 'já passou da metade' : '';
   const alternar = (o: Op) => {
     const novo = marcados.includes(o.v) ? marcados.filter((x) => x !== o.v) : [...marcados, o.v];
     responder(id, novo, false);
   };
   return (
-    <div className="wrap pb-28 pt-5">
-      <h2 className="titulo text-center">{q.titulo}</h2>
-      {q.sub && <p className="mt-2 text-center text-[14.5px] text-noturno/60">{q.sub}</p>}
+    <div className="wrap pb-28 pt-6">
+      <p className="text-center text-[12px] font-bold uppercase tracking-[.14em] text-noturno/45">
+        Pergunta {n} de {total}
+        {animo && <span className="text-sereno"> · {animo}</span>}
+      </p>
+      <h2 className="mt-2 text-center font-display text-[25px] font-black leading-[1.15] tracking-[-.015em] text-noturno sm:text-[28px]">{q.titulo}</h2>
+      {q.sub && <p className="mt-2 text-center text-[14.5px] text-noturno/55">{q.sub}</p>}
       <div className="mt-6 space-y-2.5">
-        {q.ops.map((o) => {
+        {q.ops.map((o, k) => {
           const sel = multi ? marcados.includes(o.v) : atual === o.v;
           return (
             <button
               key={o.v}
               type="button"
               onClick={() => (multi ? alternar(o) : q.cta ? responder(id, o.v, false) : responder(id, o.v))}
-              className={`flex w-full items-center gap-3.5 rounded-2xl border-2 bg-white px-4 py-3.5 text-left shadow-cartao transition active:scale-[.99] ${sel ? 'border-sereno bg-salvia-bg' : 'border-transparent hover:border-lavanda'}`}
+              className={`group flex w-full items-center gap-3.5 rounded-[18px] border-[1.5px] bg-white px-3.5 py-3 text-left transition duration-200 animate-entra active:scale-[.985] ${sel ? 'border-sereno shadow-[0_8px_22px_-12px_rgba(83,125,112,.55)] ring-4 ring-sereno/10' : 'border-noturno/[.07] shadow-cartao hover:-translate-y-px hover:border-lavanda'}`}
+              style={{ animationDelay: `${k * 55}ms` }}
             >
-              <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full transition ${sel ? 'bg-white text-sereno' : 'bg-lavanda-bg text-lavanda-forte'}`}>
-                {o.n ? <span className="font-display text-[14px] font-black tabular-nums">{o.n}</span> : <Icone nome={o.i} size={19} />}
+              <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-[14px] transition duration-200 ${sel ? 'bg-sereno text-white' : TONS[k % TONS.length]}`}>
+                {o.n ? <span className="font-display text-[14px] font-black tabular-nums">{o.n}</span> : <Icone nome={o.i} size={20} />}
               </span>
-              <span className="flex-1 text-[15.5px] font-semibold leading-snug text-noturno">{o.t}</span>
-              {multi ? (
-                <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-md border-2 ${sel ? 'border-sereno bg-sereno text-white' : 'border-noturno/20'}`}>{sel && <Check size={14} strokeWidth={3.5} />}</span>
-              ) : (
-                <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 ${sel ? 'border-sereno bg-sereno text-white' : 'border-noturno/20'}`}>{sel && <Check size={13} strokeWidth={3.5} />}</span>
-              )}
+              <span className="flex-1 text-[16px] font-semibold leading-snug text-noturno">{o.t}</span>
+              <span className={`grid h-6 w-6 shrink-0 place-items-center border-2 transition ${multi ? 'rounded-[7px]' : 'rounded-full'} ${sel ? 'border-sereno bg-sereno text-white animate-pop' : 'border-noturno/15'}`}>
+                {sel && <Check size={13} strokeWidth={3.5} />}
+              </span>
             </button>
           );
         })}
@@ -336,22 +328,27 @@ function TelaProva({ seguir }: { seguir: () => void }) {
 
 function TelaLimite({ seguir }: { seguir: () => void }) {
   return (
-    <div className="wrap pb-10 pt-5">
-      <div className="relative overflow-hidden rounded-[26px] bg-gradient-to-b from-noturno-escuro to-noturno px-6 pb-7 pt-8 text-center text-white">
-        <CeuNoturno />
-        {imagens.noite ? <Image src={imagens.noite} alt="" fill sizes="520px" className="object-cover opacity-50" /> : null}
-        {imagens.noite ? <div className="absolute inset-0 bg-gradient-to-t from-noturno-escuro via-noturno-escuro/60 to-noturno-escuro/20" /> : null}
-        <p className="relative font-display text-[52px] font-black tabular-nums tracking-[-.03em] text-lavanda">03:17</p>
-        <p className="relative mt-1 text-[13px] uppercase tracking-[.2em] text-white/60">mais uma madrugada acordada</p>
-        <p className="relative mt-6 font-display text-[24px] font-black leading-[1.18]">“Não durmo direito há meses. Estou no limite.”</p>
+    <div className="pb-10">
+      <div className="relative overflow-hidden bg-noturno-escuro text-center text-white">
+        <div className="relative aspect-[4/4.4] max-h-[480px] w-full">
+          {imagens.noite ? <Image src={imagens.noite} alt="" fill sizes="(max-width: 520px) 100vw, 520px" className="object-cover object-[50%_35%] opacity-70" priority /> : <CeuNoturno />}
+          <div className="absolute inset-0 bg-gradient-to-t from-noturno-escuro via-noturno-escuro/50 to-noturno-escuro/10" />
+          <div className="absolute inset-x-0 bottom-0 px-6 pb-7">
+            <p className="font-display text-[54px] font-black tabular-nums leading-none tracking-[-.03em] text-lavanda drop-shadow">03:17</p>
+            <p className="mt-1.5 text-[12px] uppercase tracking-[.22em] text-white/65">mais uma madrugada acordada</p>
+            <p className="mx-auto mt-4 max-w-[380px] font-display text-[23px] font-black leading-[1.2]">“Não durmo direito há meses. Estou no limite.”</p>
+          </div>
+        </div>
       </div>
-      <p className="mt-6 text-center font-display text-[19px] font-extrabold leading-snug text-noturno">Se você se identificou com essa frase, você está no lugar certo.</p>
-      <p className="texto mt-3 text-center">
-        Noites sem dormir não precisam ser “normais de mãe”. Milhares de mães já viveram exatamente isso e descobriram que não era falta de amor, de paciência ou de esforço: era falta de um <b className="text-noturno">plano na ordem certa</b>.
-      </p>
-      <Botao onClick={seguir} className="mt-7">
-        Continuar
-      </Botao>
+      <div className="wrap pt-6">
+        <p className="text-center font-display text-[19px] font-extrabold leading-snug text-noturno">Se você se identificou com essa frase, você está no lugar certo.</p>
+        <p className="texto mt-3 text-center">
+          Milhares de mães já viveram exatamente isso e descobriram que não era falta de amor, de paciência ou de esforço: era falta de um <b className="text-noturno">plano na ordem certa</b>.
+        </p>
+        <Botao onClick={seguir} className="mt-7">
+          Continuar
+        </Botao>
+      </div>
     </div>
   );
 }
@@ -485,26 +482,57 @@ function TelaTransicoes({ seguir }: { seguir: () => void }) {
 
 function Analise({ fim }: { fim: () => void }) {
   const etapas = ['Fase e idade do seu filho', 'Forma de adormecer', 'Padrão de despertares', 'Impacto na sua rotina', 'Montando seu plano de 7 noites'];
+  const passo = 640;
+  const totalMs = passo * (etapas.length + 1);
   const [n, setN] = useState(0);
+  const [pct, setPct] = useState(0);
   useEffect(() => {
-    const t = setInterval(() => setN((x) => x + 1), 620);
-    const f = setTimeout(fim, 620 * (etapas.length + 1));
+    const t = setInterval(() => setN((x) => x + 1), passo);
+    const f = setTimeout(fim, totalMs);
+    const t0 = performance.now();
+    let raf = 0;
+    const anima = (agora: number) => {
+      const p = Math.min(1, (agora - t0) / (totalMs - 250));
+      setPct(Math.round(100 * (1 - Math.pow(1 - p, 2))));
+      if (p < 1) raf = requestAnimationFrame(anima);
+    };
+    raf = requestAnimationFrame(anima);
     return () => {
       clearInterval(t);
       clearTimeout(f);
+      cancelAnimationFrame(raf);
     };
-  }, [fim, etapas.length]);
+  }, [fim, totalMs]);
+  const r = 54;
+  const c = 2 * Math.PI * r;
   return (
     <div className="wrap flex min-h-dvh flex-col justify-center pb-10 pt-8">
-      <LuaBebe className="mx-auto h-20 w-20 animate-flutua" />
-      <p className="mt-4 text-center font-display text-[22px] font-black text-noturno">Analisando o sono do seu filho…</p>
-      <div className="mt-6 space-y-2.5">
+      <div className="relative mx-auto h-[150px] w-[150px]">
+        <svg viewBox="0 0 128 128" className="h-full w-full -rotate-90">
+          <defs>
+            <linearGradient id="anel" x1="0" x2="1">
+              <stop offset="0" stopColor="#8E86C8" />
+              <stop offset="1" stopColor="#537D70" />
+            </linearGradient>
+          </defs>
+          <circle cx="64" cy="64" r={r} fill="none" stroke="#343B60" strokeOpacity=".07" strokeWidth="9" />
+          <circle cx="64" cy="64" r={r} fill="none" stroke="url(#anel)" strokeWidth="9" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - pct / 100)} />
+        </svg>
+        <div className="absolute inset-0 grid place-items-center">
+          <div className="text-center">
+            <LuaBebe className="mx-auto h-11 w-11 animate-flutua" />
+            <p className="font-display text-[22px] font-black tabular-nums leading-none text-noturno">{pct}%</p>
+          </div>
+        </div>
+      </div>
+      <p className="mt-5 text-center font-display text-[22px] font-black text-noturno">Analisando o sono do seu filho…</p>
+      <div className="mt-6 space-y-2">
         {etapas.map((e, k) => {
           const ok = n > k;
           const ativo = n === k;
           return (
-            <div key={e} className={`flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-cartao transition ${ok || ativo ? 'opacity-100' : 'opacity-40'}`}>
-              <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full ${ok ? 'bg-sereno text-white' : 'border-2 border-noturno/20'}`}>
+            <div key={e} className={`flex items-center gap-3 rounded-[16px] border-[1.5px] bg-white px-4 py-3 transition duration-300 ${ok ? 'border-sereno/30' : 'border-noturno/[.06]'} ${ok || ativo ? 'opacity-100' : 'opacity-40'}`}>
+              <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full ${ok ? 'bg-sereno text-white animate-pop' : 'border-2 border-noturno/20'}`}>
                 {ok ? <Check size={14} strokeWidth={3.5} /> : ativo ? <span className="h-3 w-3 animate-ping rounded-full bg-lavanda-forte" /> : null}
               </span>
               <span className="text-[15px] font-semibold text-noturno">{e}</span>
@@ -512,7 +540,7 @@ function Analise({ fim }: { fim: () => void }) {
           );
         })}
       </div>
-      <div className="mt-6 flex items-center gap-3 rounded-2xl bg-lavanda-bg p-3.5">
+      <div className="mt-6 flex items-center gap-3 rounded-[16px] bg-lavanda-bg p-3.5">
         <Avatar tamanho={46} />
         <p className="text-[13px] leading-snug text-noturno/80">
           Plano criado por <b className="text-noturno">{especialista.nome}</b>, já aplicado por mais de {prova.maes} mães.
@@ -521,3 +549,4 @@ function Analise({ fim }: { fim: () => void }) {
     </div>
   );
 }
+

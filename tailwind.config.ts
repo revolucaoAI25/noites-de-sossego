@@ -29,6 +29,7 @@ export default {
         flutua: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-8px)' } },
         cintila: { '0%,100%': { opacity: '.35', transform: 'scale(.85)' }, '50%': { opacity: '1', transform: 'scale(1)' } },
         gira: { to: { transform: 'rotate(360deg)' } },
+        pop: { '0%': { transform: 'scale(.4)' }, '60%': { transform: 'scale(1.18)' }, '100%': { transform: 'scale(1)' } },
       },
       animation: {
         entra: 'entra .55s cubic-bezier(.2,.7,.2,1) both',
@@ -37,6 +38,8 @@ export default {
         flutua: 'flutua 5s ease-in-out infinite',
         cintila: 'cintila 2.6s ease-in-out infinite',
         gira: 'gira 18s linear infinite',
+        pop: 'pop .32s cubic-bezier(.2,.9,.3,1.2) both',
+        'gira-lento': 'gira 40s linear infinite',
       },
     },
   },

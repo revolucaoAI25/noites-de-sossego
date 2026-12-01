@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { ArrowRight, BadgeCheck, Check, ChevronDown, Gift, Lock, Moon, Quote, ShieldCheck, Smartphone, Star, X, Zap } from 'lucide-react';
+import { ArrowRight, BadgeCheck, Check, ChevronDown, Gift, Heart, Lock, Mail, Moon, Quote, ShieldCheck, Smartphone, Star, X, Zap } from 'lucide-react';
 import { brl, checkout, depoimentos, depoimentosPrints, depoimentosTeste, especialista, telas, garantiaDias, marca, preco, precoDe, prova, valorBR } from '@/config/oferta';
 import { diagnosticar, type Respostas } from '@/lib/quiz';
 import { destinoCheckout, track } from '@/lib/tracking';
@@ -101,6 +101,29 @@ function CaixaPreco({ escuro = false, botao, id }: { escuro?: boolean; botao?: R
       </div>
       <Comprar className="mt-5">{botao}</Comprar>
       <Selos escuro={escuro} />
+    </div>
+  );
+}
+
+/** Selo circular de garantia com texto girando devagar em volta. */
+function SeloGarantia({ dias }: { dias: number }) {
+  return (
+    <div className="relative h-[132px] w-[132px]">
+      <svg viewBox="0 0 132 132" className="absolute inset-0 h-full w-full animate-gira-lento" aria-hidden>
+        <defs>
+          <path id="selo-circ" d="M66 66m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0" />
+        </defs>
+        <text fontFamily="var(--font-nunito)" fontWeight="900" fontSize="9.6" letterSpacing="2.1" fill="#537D70">
+          <textPath href="#selo-circ">GARANTIA INCONDICIONAL • RISCO ZERO • </textPath>
+        </text>
+      </svg>
+      <div className="absolute inset-[22px] grid place-items-center rounded-full bg-gradient-to-br from-sereno to-sereno-escuro text-white shadow-[0_12px_28px_-10px_rgba(63,100,87,.7)] ring-4 ring-white">
+        <div className="text-center leading-none">
+          <ShieldCheck size={18} className="mx-auto opacity-80" />
+          <p className="mt-0.5 font-display text-[34px] font-black">{dias}</p>
+          <p className="font-display text-[10px] font-black tracking-[.2em]">DIAS</p>
+        </div>
+      </div>
     </div>
   );
 }
@@ -481,38 +504,52 @@ export function Oferta({ resp }: { resp: Respostas }) {
         <p className="mt-3 text-center text-[13px] text-noturno/55">Indicado de 6 meses a 3 anos, com adaptações para os menores.</p>
       </section>
 
-      {/* 10 · Garantia */}
-      <section className="wrap mt-14">
-        <div className="flex flex-col items-center rounded-[28px] bg-salvia-bg px-5 py-8 text-center ring-1 ring-sereno/15">
-          <div className="relative grid h-24 w-24 place-items-center rounded-full bg-sereno text-white shadow-suave">
-            <ShieldCheck size={40} />
-            <span className="absolute -bottom-2 rounded-full bg-white px-2.5 py-0.5 font-display text-[12px] font-black text-sereno shadow">{garantiaDias} DIAS</span>
+      {/* 10 · Oferta final */}
+      <section className="relative mt-14 overflow-hidden bg-gradient-to-b from-noturno to-noturno-escuro pb-12 pt-12 text-white">
+        <CeuNoturno />
+        <div className="wrap relative">
+          <Titulo rotulo="Sua decisão de hoje" claro>
+            Comece hoje a construir as <span className="text-lavanda">noites de sossego</span> que vocês merecem
+          </Titulo>
+          <KitCompleto className="mt-7" />
+          <div className="mx-auto mt-6 grid max-w-[440px] grid-cols-2 gap-x-4 gap-y-2.5">
+            {['Protocolo em 7 noites', 'Trilha do perfil dele', 'Adaptações por idade', 'Diário das 7 Noites', 'Checklist do Quarto', 'Mapa do Sono'].map((t, k) => (
+              <p key={t} className="flex items-center gap-2 text-[14px] font-semibold leading-tight">
+                <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full ${k < 3 ? 'bg-lavanda text-noturno' : 'bg-salvia text-noturno'}`}>
+                  {k < 3 ? <Check size={12} strokeWidth={3.5} /> : <Gift size={11} strokeWidth={2.6} />}
+                </span>
+                {t}
+              </p>
+            ))}
           </div>
-          <h2 className="mt-5 font-display text-[24px] font-black leading-tight text-noturno">Funciona para vocês ou seu dinheiro de volta</h2>
-          <p className="texto mt-3">
-            Aplique as 7 noites. Se não sentir diferença, ou decidir que não é para vocês, peça o reembolso em até <b className="text-noturno">{garantiaDias} dias</b> e devolvemos <b className="text-noturno">100% do valor</b>. Sem perguntas.
-          </p>
-          <Comprar className="mt-6">Garantir meu plano sem risco</Comprar>
+          <div className="mt-10">
+            <CaixaPreco escuro botao="Garantir minhas noites de volta" />
+          </div>
         </div>
       </section>
 
-      {/* 11 · Oferta final */}
-      <section className="relative mt-14 overflow-hidden bg-gradient-to-b from-noturno to-noturno-escuro py-12 text-white">
-        <CeuNoturno />
-        <div className="wrap relative">
-          <Titulo claro>Comece hoje a construir as noites de sossego que vocês merecem</Titulo>
-          <ul className="mx-auto mt-6 max-w-[380px] space-y-2">
-            {['Protocolo Berço em 7 Noites', 'Trilha para o perfil dele', 'Adaptações por idade', 'Bônus: Diário das 7 Noites', 'Bônus: Checklist do Quarto Perfeito', 'Bônus: Mapa do Sono por Idade'].map((t) => (
-              <li key={t} className="flex items-center gap-2.5 text-[15px] font-semibold">
-                <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-salvia text-noturno">
-                  <Check size={13} strokeWidth={3.5} />
-                </span>
-                {t}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-9">
-            <CaixaPreco escuro botao="Garantir minhas noites de volta" />
+      {/* 11 · Garantia */}
+      <section className="wrap mt-14">
+        <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-white via-white to-salvia-bg px-5 pb-7 pt-8 shadow-suave ring-1 ring-sereno/15">
+          <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-salvia/20 blur-2xl" />
+          <div className="relative flex flex-col items-center text-center">
+            <SeloGarantia dias={garantiaDias} />
+            <p className="rotulo mt-5 text-sereno">Risco zero para você</p>
+            <h2 className="mt-2 font-display text-[25px] font-black leading-[1.14] tracking-[-.015em] text-noturno">
+              Aplique as 7 noites. <span className="grifo-verde">Se não funcionar, seu dinheiro volta.</span>
+            </h2>
+            <div className="mt-6 grid w-full gap-2 text-left sm:grid-cols-3">
+              {[
+                { I: BadgeCheck, t: '100% do valor de volta' },
+                { I: Heart, t: 'Sem perguntas nem burocracia' },
+                { I: Mail, t: `Basta um e-mail em até ${garantiaDias} dias` },
+              ].map(({ I, t }) => (
+                <p key={t} className="flex items-center gap-2.5 rounded-[14px] bg-white/80 px-3.5 py-3 text-[14.5px] font-semibold leading-snug text-noturno ring-1 ring-noturno/[.06]">
+                  <I size={18} className="shrink-0 text-sereno" /> {t}
+                </p>
+              ))}
+            </div>
+            <Comprar className="mt-6">Garantir meu plano sem risco</Comprar>
           </div>
         </div>
       </section>

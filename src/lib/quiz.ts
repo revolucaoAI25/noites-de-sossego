@@ -13,7 +13,7 @@ export const IDADES: Op[] = [
   { v: 'a2mais', t: '2 anos ou mais', n: '2a+' },
 ];
 
-/** Máximo de 5 opções por pergunta, com texto curto. */
+/** 4 opções por pergunta, com texto curto. */
 export const P: Record<string, Pergunta> = {
   noites: {
     id: 'noites', titulo: 'Qual frase mais parece com as noites na sua casa?',
@@ -21,7 +21,6 @@ export const P: Record<string, Pergunta> = {
       { v: 'colo', t: 'Só dorme no colo', i: 'HandHeart' },
       { v: 'mama', t: 'Só dorme mamando', i: 'Milk' },
       { v: 'acorda', t: 'Acorda muitas vezes à noite', i: 'MoonStar' },
-      { v: 'demora', t: 'Demora muito para pegar no sono', i: 'Hourglass' },
       { v: 'berco', t: 'Não aceita o berço', i: 'BedSingle' },
     ],
   },
@@ -32,7 +31,6 @@ export const P: Record<string, Pergunta> = {
       { v: 'colo', t: 'No colo ou sendo embalado', i: 'HandHeart' },
       { v: 'lado', t: 'Comigo ao lado ou no quarto', i: 'BedDouble' },
       { v: 'sozinho', t: 'Sozinho, mas acorda depois', i: 'Repeat' },
-      { v: 'varia', t: 'Cada noite de um jeito', i: 'Shuffle' },
     ],
   },
   despertares: {
@@ -41,8 +39,7 @@ export const P: Record<string, Pergunta> = {
       { v: '0', t: 'Nenhuma ou 1 vez', n: '0–1' },
       { v: '2', t: '2 a 3 vezes', n: '2–3' },
       { v: '4', t: '4 a 5 vezes', n: '4–5' },
-      { v: '6', t: '6 vezes ou mais', n: '6+' },
-      { v: 'perdi', t: 'Já perdi a conta', n: '∞' },
+      { v: '6', t: '6 ou mais (perdi a conta)', n: '6+' },
     ],
   },
   tempo: {
@@ -59,7 +56,6 @@ export const P: Record<string, Pergunta> = {
     ops: [
       { v: 'encosta', t: 'Acorda ao encostar no colchão', i: 'Zap' },
       { v: 'chora', t: 'Começa a chorar', i: 'CloudRain' },
-      { v: 'minutos', t: 'Dorme uns minutos e acorda', i: 'Repeat' },
       { v: 'lado', t: 'Só fica se eu ficar do lado', i: 'HeartHandshake' },
       { v: 'cama', t: 'Acaba indo para a minha cama', i: 'BedDouble' },
     ],
@@ -69,8 +65,7 @@ export const P: Record<string, Pergunta> = {
     ops: [
       { v: '0', t: 'Algumas semanas', i: 'Calendar' },
       { v: '2', t: '1 a 3 meses', i: 'CalendarDays' },
-      { v: '4', t: '3 a 6 meses', i: 'CalendarRange' },
-      { v: '9', t: 'Mais de 6 meses', i: 'CalendarClock' },
+      { v: '9', t: 'Mais de 3 meses', i: 'CalendarClock' },
       { v: 'nasc', t: 'Desde que ele nasceu', i: 'Baby' },
     ],
   },
@@ -79,7 +74,6 @@ export const P: Record<string, Pergunta> = {
     ops: [
       { v: 'cansada', t: 'Cansaço o dia inteiro', i: 'BatteryLow' },
       { v: 'paciencia', t: 'Menos paciência', i: 'Flame' },
-      { v: 'tempo', t: 'Zero tempo para mim', i: 'Hourglass' },
       { v: 'relacao', t: 'Relacionamento abalado', i: 'HeartCrack' },
       { v: 'culpa', t: 'Culpa e sobrecarga', i: 'Weight' },
     ],
@@ -91,7 +85,6 @@ export const P: Record<string, Pergunta> = {
       { v: 'curtas', t: 'Curtas, de 20 a 30 minutos', i: 'Timer' },
       { v: 'colo', t: 'Só no colo', i: 'HandHeart' },
       { v: 'resiste', t: 'Resiste muito para dormir', i: 'Hand' },
-      { v: 'varia', t: 'Cada dia de um jeito', i: 'Shuffle' },
     ],
   },
   tentou: {
@@ -100,7 +93,6 @@ export const P: Record<string, Pergunta> = {
       { v: 'horarios', t: 'Mudar os horários', i: 'AlarmClock' },
       { v: 'ruido', t: 'Música ou ruído branco', i: 'Music' },
       { v: 'internet', t: 'Dicas da internet', i: 'Smartphone' },
-      { v: 'ritual', t: 'Rotina antes de dormir', i: 'Bath' },
       { v: 'tudo', t: 'Já tentei de tudo', i: 'CircleHelp' },
     ],
   },
@@ -111,7 +103,6 @@ export const P: Record<string, Pergunta> = {
       { v: 'abandono', t: 'Que se sinta abandonado', i: 'HeartHandshake' },
       { v: 'amamentar', t: 'Ter que parar de amamentar', i: 'Milk' },
       { v: 'funcionar', t: 'Não funcionar com ele', i: 'CircleHelp' },
-      { v: 'frustrar', t: 'Me frustrar de novo', i: 'RotateCcw' },
     ],
   },
   desejo: {
@@ -119,7 +110,6 @@ export const P: Record<string, Pergunta> = {
     ops: [
       { v: 'noite', t: 'Dormir a noite inteira', i: 'Moon' },
       { v: 'berco', t: 'Berço sem ele acordar', i: 'BedSingle' },
-      { v: 'rapido', t: 'Fazê-lo dormir rápido', i: 'Timer' },
       { v: 'livre', t: 'Ter horas livres à noite', i: 'Coffee' },
       { v: 'energia', t: 'Acordar com energia', i: 'Sunrise' },
     ],
@@ -200,7 +190,7 @@ export function minutosNinar(r: Respostas) {
 export function mesesDificuldade(r: Respostas) {
   const d = um(r, 'duracao');
   if (d === 'nasc') return ({ m0a5: 3, m6a12: 9, a1a2: 18, a2mais: 30 } as Record<string, number>)[um(r, 'idade')] ?? 8;
-  return ({ '0': 0.75, '2': 2, '4': 4.5, '9': 10 } as Record<string, number>)[d] ?? 3;
+  return ({ '0': 0.75, '2': 2, '4': 4.5, '9': 6 } as Record<string, number>)[d] ?? 3;
 }
 
 /**
@@ -247,7 +237,7 @@ export function diagnosticar(r: Respostas) {
   if (['curtas', 'colo', 'resiste', 'varia'].includes(sn)) pontos.push({ t: sn === 'curtas' ? 'Sonecas curtas de dia' : sn === 'colo' ? 'Sonecas só no colo' : 'Sonecas irregulares', d: 'O dia desregulado chega à noite como agitação.' });
   if (impactos.length >= 2) pontos.push({ t: 'Sobrecarga materna', d: `Você marcou ${impactos.length} efeitos da falta de sono.` });
 
-  const dur = ({ '0': 'há algumas semanas', '2': 'há 1 a 3 meses', '4': 'há 3 a 6 meses', '9': 'há mais de 6 meses', nasc: 'desde que ele nasceu' } as Record<string, string>)[um(r, 'duracao')] || 'há algum tempo';
+  const dur = ({ '0': 'há algumas semanas', '2': 'há 1 a 3 meses', '4': 'há 3 a 6 meses', '9': 'há mais de 3 meses', nasc: 'desde que ele nasceu' } as Record<string, string>)[um(r, 'duracao')] || 'há algum tempo';
 
   const medo = um(r, 'medo');
   const respostaMedo = ({
