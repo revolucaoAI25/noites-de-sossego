@@ -11,7 +11,8 @@ from scipy import signal
 SR = 22050
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(RAIZ, '.build', 'audios')
-SAIDA = os.path.join(RAIZ, '..', 'public', 'a-6212b2dea9344925d82659aa', 'Extra - Kit Dorme Mais Rapido - Audios.zip')
+# Entrega: pasta compartilhada no Google Drive (link em src/config/entrega.ts). O .zip fica só em .build.
+SAIDA = os.path.join(OUT, 'Extra - Kit Dorme Mais Rapido - Audios.zip')
 os.makedirs(OUT, exist_ok=True)
 rng = np.random.default_rng(7)
 

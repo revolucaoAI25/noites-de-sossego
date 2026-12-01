@@ -311,7 +311,7 @@ export function kit() {
     ['08', 'Piano suave · Brahms', 'versão lenta e grave, para os maiores'],
   ];
   pg(`
-    ${cabeca('Sons', 'Seu pacote de sons, sem internet', 'Os 8 áudios vêm no .zip junto com este guia. Salve no celular e use em modo avião: sem anúncios e sem tela acesa.')}
+    ${cabeca('Sons', 'Seu pacote de sons, sem internet', 'Os 8 áudios estão numa pasta do Google Drive (link no seu e-mail de acesso). Baixe para o celular e use em modo avião: sem anúncios e sem tela acesa.')}
     ${AUDIOS.map(([k, t, d], i) => `<div style="display:flex;gap:3mm;align-items:center;border-bottom:.3mm solid ${C.cremeEsc};padding-bottom:1mm"><span style="flex-shrink:0;display:grid;place-items:center;width:7mm;height:7mm;border-radius:50%;background:${i < 5 ? C.lavBg : C.salviaBg};color:${i < 5 ? C.lavForte : C.sereno};font-family:Nunito;font-weight:900;font-size:8pt">${k}</span><div><p style="font-family:Nunito;font-weight:900;font-size:9.4pt">${t}</p><p style="font-size:7.8pt">${d}</p></div></div>`).join('')}
     ${callout('seguro', 'Coloque o aparelho a **pelo menos 2 metros do berço**, em volume de conversa baixa (até 50 decibéis), e use o modo **repetir** para tocar a noite toda. Nunca coloque o celular dentro do berço.')}`);
 

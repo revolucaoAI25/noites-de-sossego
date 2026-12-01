@@ -28,7 +28,7 @@ export const ARQUIVOS: Arquivo[] = [
   { id: 'x-sos-cartoes', grupo: 'extra', bump: 'sos', titulo: 'SOS Bebê Acordou', desc: '20 cartões para o celular (pasta no Google Drive)', arquivo: 'Extra - SOS Bebe Acordou - Cartoes.zip', url: 'https://drive.google.com/drive/folders/1VHS8KeUOoA4tu-ZEAdFSkcOgNV0EN0Ex' },
   { id: 'x-sonecas', grupo: 'extra', bump: 'sonecas', titulo: 'Sonecas Longas', desc: 'Guia, rotinas prontas e planejador (PDF)', arquivo: 'Extra - Sonecas Longas.pdf' },
   { id: 'x-kit', grupo: 'extra', bump: 'kit', titulo: 'Kit Dorme Mais Rápido', desc: 'Guia, histórias e playlists (PDF)', arquivo: 'Extra - Kit Dorme Mais Rapido.pdf' },
-  { id: 'x-kit-audios', grupo: 'extra', bump: 'kit', titulo: 'Kit Dorme Mais Rápido', desc: '8 áudios para dormir (.zip)', arquivo: 'Extra - Kit Dorme Mais Rapido - Audios.zip' },
+  { id: 'x-kit-audios', grupo: 'extra', bump: 'kit', titulo: 'Kit Dorme Mais Rápido', desc: '8 áudios para dormir (pasta no Google Drive)', arquivo: 'Extra - Kit Dorme Mais Rapido - Audios.zip', url: 'https://drive.google.com/drive/folders/1Qcc0WNRXbJ0eQ3VfzMmCmrA-yZ_NF_Kx' },
 ];
 
 /**
