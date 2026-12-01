@@ -9,7 +9,7 @@ import { track, trackCustom } from '@/lib/tracking';
 import { CeuNoturno, Estrela, LuaBebe, Logo } from './Marca';
 import { Icone } from './Icone';
 import { Diagnostico } from './Diagnostico';
-import { Oferta } from './Oferta';
+import { Oferta, PopupSaida } from './Oferta';
 
 type Tela = Passo | 'analise' | 'resultado' | 'oferta';
 const TELAS: Tela[] = [...PASSOS, 'analise', 'resultado', 'oferta'];
@@ -32,8 +32,17 @@ const gravar = (k: string, v: string) => {
 export function Funil() {
   const [tela, setTela] = useState<Tela>('q:idade');
   const [resp, setResp] = useState<Respostas>({});
+  const [saida, setSaida] = useState(false);
   const telaRef = useRef(tela);
   telaRef.current = tela;
+
+  /** Pop-up de saída: uma vez por sessão, só na oferta. */
+  const tentarSaida = useCallback(() => {
+    if (ler('nds:saida')) return false;
+    gravar('nds:saida', '1');
+    setSaida(true);
+    return true;
+  }, []);
 
   useEffect(() => {
     const r = ler('nds:resp');
@@ -45,12 +54,25 @@ export function Funil() {
     };
     if (location.hash) setTela(doEndereco());
     const voltar = () => {
+      // Na oferta, o primeiro "voltar" do celular abre o pop-up em vez de sair.
+      if (telaRef.current === 'oferta' && tentarSaida()) {
+        history.pushState(history.state, '', '#oferta');
+        return;
+      }
       setTela(doEndereco());
       scrollTo({ top: 0 });
     };
+    // No computador: mouse saindo pelo topo da janela (indo para as abas ou o X).
+    const fora = (e: MouseEvent) => {
+      if (telaRef.current === 'oferta' && !e.relatedTarget && e.clientY <= 0) tentarSaida();
+    };
     addEventListener('popstate', voltar);
-    return () => removeEventListener('popstate', voltar);
-  }, []);
+    document.addEventListener('mouseout', fora);
+    return () => {
+      removeEventListener('popstate', voltar);
+      document.removeEventListener('mouseout', fora);
+    };
+  }, [tentarSaida]);
 
   const ir = useCallback((t: Tela, substituir = false) => {
     setTela(t);
@@ -96,6 +118,7 @@ export function Funil() {
         {tela === 'resultado' && <Diagnostico resp={resp} seguir={() => ir('oferta')} />}
         {tela === 'oferta' && <Oferta resp={resp} />}
       </main>
+      {saida && tela === 'oferta' && <PopupSaida fechar={() => setSaida(false)} />}
     </div>
   );
 }

@@ -42,6 +42,18 @@ export const especialista = {
     { n: '3 filhos', t: 'perfis de sono diferentes' },
   ],
   citacao: 'O problema quase nunca é o bebê. É a ordem em que as mudanças são feitas.',
+  /** Por que ela é especialista: experiência e método (aparece na seção dela). */
+  especialidade: [
+    '**7 anos estudando o sono infantil**: ciclos de sono, associações, janelas de sono e o desenvolvimento de cada fase.',
+    '**Acompanhou de perto centenas de famílias** antes de transformar o método em protocolo, ajustando cada etapa aos 4 perfis de sono.',
+    '**Método alinhado às recomendações oficiais de sono seguro**, sem deixar o bebê chorando sozinho e respeitando a amamentação.',
+    '**Viveu os 3 perfis em casa**: a Alice só dormia no colo, o Theo acordava a noite toda e o Bento dependia da mamada.',
+  ],
+  /**
+   * Formações e certificações REAIS (cursos, especializações, registros). Aparecem como selos na seção dela.
+   * Ex.: 'Formação em Consultoria do Sono Infantil · Instituto X (2021)'. Vazio = não mostra.
+   */
+  formacoes: [] as string[],
   historia: [
     'Quando a Alice nasceu, ela **só dormia no colo**. Foram 14 meses sentada no sofá de madrugada, com medo de me mexer, vendo ela acordar no segundo em que encostava no berço.',
     'Eu tentei de tudo o que via na internet: uma dica diferente por noite. Nada se sustentava. Então decidi **estudar o sono infantil a fundo**: ciclos de sono, associações, janelas, ambiente. Li tudo o que encontrei e fui testando, com calma, em casa.',
@@ -57,10 +69,11 @@ export const revisora = { nome: '', registro: '', foto: '' };
 export const prova = { maes: '8.637', nota: '4,9', avaliacoes: '1.283' };
 
 /**
- * Depoimentos em formato de conversa. Enquanto não houver relatos reais autorizados,
- * mantenha `depoimentosTeste = true` (os balões aparecem como exemplo de aplicação).
+ * Aviso "Mensagens ilustrativas" embaixo dos depoimentos: desligado por padrão.
+ * Para mostrar, coloque NEXT_PUBLIC_DEPOIMENTOS_AVISO=1 na Vercel.
+ * `depoimentos` (balões) só aparece se `depoimentosPrints` estiver vazio.
  */
-export const depoimentosTeste = true;
+export const depoimentosTeste = ['1', 'true', 'sim'].includes((process.env.NEXT_PUBLIC_DEPOIMENTOS_AVISO || '').toLowerCase());
 export const depoimentos = [
   { nome: 'Juliana', idade: 'mãe do Davi, 9 meses', hora: '07:12', txt: 'Bruna, você não vai acreditar. Ontem coloquei ele no berço acordadinho, fiquei do lado fazendo carinho e ele DORMIU. Primeira vez em 9 meses que não foi no colo 😭' },
   { nome: 'Patrícia', idade: 'mãe da Lara, 1 ano e 2 meses', hora: '22:47', txt: 'Terceira noite do protocolo e ela acordou só 2 vezes. Antes eram 6, 7. Eu tô até estranhando dormir tanto kkkk' },

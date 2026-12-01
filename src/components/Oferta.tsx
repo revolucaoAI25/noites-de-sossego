@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { ArrowRight, BadgeCheck, Check, ChevronDown, Gift, Heart, Lock, Mail, Moon, Quote, ShieldCheck, Smartphone, Star, X, Zap } from 'lucide-react';
+import { ArrowRight, BadgeCheck, Check, ChevronDown, Gift, GraduationCap, Heart, Lock, Mail, Moon, Quote, ShieldCheck, Smartphone, Star, X, Zap } from 'lucide-react';
 import { brl, checkout, depoimentos, depoimentosPrints, depoimentosTeste, especialista, telas, garantiaDias, marca, preco, precoDe, prova, valorBR } from '@/config/oferta';
 import { diagnosticar, type Respostas } from '@/lib/quiz';
 import { destinoCheckout, track } from '@/lib/tracking';
@@ -421,6 +421,30 @@ export function Oferta({ resp }: { resp: Respostas }) {
               </div>
             ))}
           </div>
+          <div className="mt-6 rounded-[22px] bg-white p-5 shadow-cartao ring-1 ring-noturno/[.06]">
+            <p className="rotulo text-sereno">Por que ela é especialista</p>
+            <ul className="mt-3 space-y-3">
+              {especialista.especialidade.map((t) => (
+                <li key={t.slice(0, 24)} className="flex gap-3 text-[14.5px] leading-snug text-noturno/75">
+                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-salvia-bg text-sereno">
+                    <BadgeCheck size={15} />
+                  </span>
+                  <span>
+                    <Rico t={t} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+            {especialista.formacoes.length > 0 && (
+              <div className="mt-4 flex flex-wrap gap-2 border-t border-noturno/[.06] pt-4">
+                {especialista.formacoes.map((f) => (
+                  <span key={f} className="inline-flex items-center gap-1.5 rounded-full bg-lavanda-bg px-3 py-1 text-[12.5px] font-semibold text-noturno">
+                    <GraduationCap size={14} className="text-lavanda-forte" /> {f}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
           <blockquote className="mt-6 rounded-[22px] bg-noturno px-5 py-5 text-white">
             <Quote size={22} className="text-lavanda" />
             <p className="mt-2 font-display text-[19px] font-extrabold leading-snug">{especialista.citacao}</p>
@@ -594,6 +618,57 @@ export function Oferta({ resp }: { resp: Respostas }) {
       </section>
 
       <BarraPreco />
+    </div>
+  );
+}
+
+/** Pop-up de saída (aberto pelo Funil): última chamada com a oferta. */
+export function PopupSaida({ fechar }: { fechar: () => void }) {
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && fechar();
+    document.addEventListener('keydown', esc);
+    const antes = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', esc);
+      document.body.style.overflow = antes;
+    };
+  }, [fechar]);
+  return (
+    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-noturno-escuro/60 p-3 backdrop-blur-[2px] sm:items-center" onClick={fechar}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="saida-titulo"
+        className="relative max-h-[94dvh] w-full max-w-[420px] animate-entra overflow-y-auto rounded-[28px] bg-creme shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="relative overflow-hidden bg-gradient-to-b from-noturno to-noturno-claro px-5 pb-6 pt-6 text-center text-white">
+          <CeuNoturno />
+          <button type="button" aria-label="Fechar" onClick={fechar} className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full text-white/70 hover:bg-white/10">
+            <X size={20} />
+          </button>
+          <p className="relative rotulo text-lavanda">Espera!</p>
+          <h3 id="saida-titulo" className="relative mt-1.5 font-display text-[23px] font-black leading-tight tracking-[-.015em]">
+            Não deixe para outra madrugada o que pode começar <span className="text-lavanda">hoje à noite</span>
+          </h3>
+        </div>
+        <div className="px-5 pb-6">
+          <div className="mx-auto max-w-[300px]">
+            <KitCompleto className="-mt-1" />
+          </div>
+          <p className="mt-3 text-center text-[15px] leading-relaxed text-noturno/75">
+            O protocolo completo + 3 bônus sai de <s>{brl(precoDe)}</s> por <b className="text-sereno">{brl(preco)}</b> na condição de lançamento, com <b className="text-noturno">{garantiaDias} dias de garantia</b>.
+          </p>
+          <p className="mt-3 text-center text-[12.5px] font-semibold text-noturno/55">
+            Condição de hoje termina em <Relogio />
+          </p>
+          <Comprar className="mt-4">Quero garantir meu plano agora</Comprar>
+          <button type="button" onClick={fechar} className="mt-3 w-full py-2 text-center text-[13.5px] text-noturno/50 underline underline-offset-2">
+            Não, prefiro continuar sem dormir
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

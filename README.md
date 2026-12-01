@@ -31,6 +31,8 @@ A lista completa, comentada, está em `.env.example`. Resumo:
 | `KIWIFY_WEBHOOK_TOKEN` | Kiwify → Apps → Webhooks → token do webhook |
 | `ENTREGA_SECRET` | Texto longo aleatório, gerado uma vez e nunca trocado |
 | `ENTREGA_BASE_URL` | Opcional: pasta externa com os PDFs |
+| `ADMIN_PASSWORD` | Senha do painel `/admin` (status e reenvio de acesso) |
+| `NEXT_PUBLIC_DEPOIMENTOS_AVISO` | `1` mostra "Mensagens ilustrativas" sob os depoimentos (padrão: desligado) |
 
 ## Entrega depois da compra
 

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Noites de Sossego',
     description: 'Seu bebê dormindo a noite toda. Você tendo suas noites de volta.',
-    images: ['/img/og.png'],
+    images: ['/img/og.jpg'],
     locale: 'pt_BR',
     type: 'website',
   },

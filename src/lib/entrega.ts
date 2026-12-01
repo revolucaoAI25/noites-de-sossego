@@ -5,7 +5,7 @@ import { marca } from '@/config/oferta';
 
 export const siteUrl = () => (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
 
-const segredo = () => process.env.ENTREGA_SECRET || '';
+const segredo = () => process.env.ENTREGA_SECRET || process.env.ADMIN_PASSWORD || '';
 
 /** e: e-mail · n: nome · o: pedido · b: order bumps comprados */
 export type Acesso = { e: string; n?: string; o?: string; b?: string[] };
