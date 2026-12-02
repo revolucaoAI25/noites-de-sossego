@@ -66,6 +66,8 @@ ROT = {
         gancho='SEU BEBÊ NÃO DORME NO BERÇO\nNEM A **NOITE INTEIRA**?',
         texto='Se o seu bebê não dorme no berço, ou acorda a noite inteira, esse vídeo é pra você. É ninar por meia hora e ele acordar no segundo em que encosta no colchão. É levantar três, quatro, cinco vezes por noite. É ele só pegar no sono na sua cama, e você toda torta, com medo de se mexer. E no dia seguinte vem a conta: sem paciência, sem tempo pra você, sem tempo pro casal. Isso tem solução. E não, você não vai precisar deixar ele chorando sozinho. Não vai precisar parar de amamentar. E não importa se ele tem quatro meses ou dois anos, ou se você já tentou de tudo. O Protocolo Berço em 7 Noites é o passo a passo completo pra o seu bebê dormir a noite inteira no próprio berço em 7 noites. Com o Método das 3 Transições, adaptações pros 4 perfis de sono e pra cada idade, e três bônus: o diário, o checklist do quarto e o mapa do sono. Tudo por dezenove e noventa, direto no seu celular. Toque em Saiba Mais e garanta seu acesso agora.'),
 }
+ROT['N09B'] = dict(ROT['N09'], nome='Completão sem preço', estrutura=ROT['N09']['estrutura'].replace(' → preço', ''),
+                   texto=ROT['N09']['texto'].replace('Tudo por dezenove e noventa, direto no seu celular. ', ''))
 
 # fala por extenso -> legenda em algarismos
 NUMS = [('três, quatro, cinco vezes', '3, 4, 5 vezes'), ('quatro meses', '4 meses'), ('dois anos', '2 anos'), ('Catorze meses', '14 meses'), ('três da manhã', '3h da manhã'), ('cinco, seis vezes', '5, 6 vezes'), ('cinco vezes', '5 vezes'), ('dezenove e noventa', 'R$ 19,90'),

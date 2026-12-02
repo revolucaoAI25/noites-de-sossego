@@ -87,4 +87,5 @@ CENAS = {
           'Protocolo', 'próprio', 'berço', '7', 'noites.', 'Transições,', 'bônus:', 'R$ 19,90,', 'acesso'],
    fx=[('L03', 1.0, 1.4, 'e ele acordar', 0.25)]),
 }
-
+CENAS['N09B'] = dict(CENAS['N09'], produto=[('O Protocolo', 'capa', None), ('Com o Método', 'transicoes', None), ('adaptações', 'paginas', None),
+                                         ('idade, e', 'bonus', ['o diário,', 'o checklist', 'o mapa']), ('Toque em', 'final', None)])
