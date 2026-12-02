@@ -59,9 +59,15 @@ ROT = {
         estrutura='emoção (a mãe) → virada (falta um caminho) → produto completo → preço → CTA',
         gancho='QUANDO FOI A ÚLTIMA VEZ QUE\nVOCÊ **DORMIU A NOITE TODA**?',
         texto='Quando foi a última vez que você dormiu a noite toda? Tomou um café quente? Um banho sem pressa? Quando o bebê não dorme, ninguém na casa descansa. E não é falta de amor nem de esforço. Falta um caminho. O Protocolo Berço em 7 Noites te dá esse caminho, noite por noite, com o Método das 3 Transições, os quatro perfis de sono e três bônus pra acompanhar tudo. Por apenas dezenove e noventa, direto no seu celular. Toque em Saiba Mais e comece hoje à noite.'),
+    # 9) O completão: dor detalhada → tem solução → objeções → promessa forte → produto → acesso
+    'N09': dict(
+        nome='Completão',
+        estrutura='dor (berço + noite inteira) e implicações → tem solução → quebra de objeções → promessa → produto completo → preço → acesso',
+        gancho='SEU BEBÊ NÃO DORME NO BERÇO\nNEM A **NOITE INTEIRA**?',
+        texto='Se o seu bebê não dorme no berço, ou acorda a noite inteira, esse vídeo é pra você. É ninar por meia hora e ele acordar no segundo em que encosta no colchão. É levantar três, quatro, cinco vezes por noite. É ele só pegar no sono na sua cama, e você toda torta, com medo de se mexer. E no dia seguinte vem a conta: sem paciência, sem tempo pra você, sem tempo pro casal. Isso tem solução. E não, você não vai precisar deixar ele chorando sozinho. Não vai precisar parar de amamentar. E não importa se ele tem quatro meses ou dois anos, ou se você já tentou de tudo. O Protocolo Berço em 7 Noites é o passo a passo completo pra o seu bebê dormir a noite inteira no próprio berço em 7 noites. Com o Método das 3 Transições, adaptações pros 4 perfis de sono e pra cada idade, e três bônus: o diário, o checklist do quarto e o mapa do sono. Tudo por dezenove e noventa, direto no seu celular. Toque em Saiba Mais e garanta seu acesso agora.'),
 }
 
 # fala por extenso -> legenda em algarismos
-NUMS = [('Catorze meses', '14 meses'), ('três da manhã', '3h da manhã'), ('cinco, seis vezes', '5, 6 vezes'), ('cinco vezes', '5 vezes'), ('dezenove e noventa', 'R$ 19,90'),
+NUMS = [('três, quatro, cinco vezes', '3, 4, 5 vezes'), ('quatro meses', '4 meses'), ('dois anos', '2 anos'), ('Catorze meses', '14 meses'), ('três da manhã', '3h da manhã'), ('cinco, seis vezes', '5, 6 vezes'), ('cinco vezes', '5 vezes'), ('dezenove e noventa', 'R$ 19,90'),
         ('catorze meses', '14 meses'), ('quatro perfis', '4 perfis'), ('dois minutos', '2 minutos'), ('três etapas', '3 etapas'),
         ('três bônus', '3 bônus')]

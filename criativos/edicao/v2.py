@@ -301,7 +301,7 @@ def montar(cid, fmts=('916', '45')):
                 cam.append(Camada(im, x, yy if yy >= 10 else 10, g0 + 0.18 * k + 0.1, g1, fin=0.2, dy=0, escala0=0.6)); sf.append((g0 + 0.18 * k + 0.1, 'tap'))
         for a, b, txt in spec.get('chips', []):
             t0, t1 = q(a) - 0.03, q(b) - 0.05
-            im = chip(txt); cam.append(Camada(im, 0, (300 if fmt == '916' else 40), t0, t1, cx=True, escala0=0.9)); sf.append((t0, 'pop'))
+            im = chip(txt, spec.get('chip_tam', 44)); cam.append(Camada(im, 0, (300 if fmt == '916' else 40), t0, t1, cx=True, escala0=0.9)); sf.append((t0, 'pop'))
         if spec.get('phone'):
             a = spec['phone']; t0 = q(a) - 0.03
             cam.append(Camada(moldura_celular().crop((0, off, W, off + hh)), 0, 0, t0, T + 1, fin=0, fout=0, dy=0))
